@@ -119,3 +119,7 @@
 ## 2026-11-19 12:31 (status report chart: stand-by count instead of pending)
 
 - `plot_report`: the right-of-bar annotation now shows `| <N> stand-by` (was pending; misread request). Inside-segment count labels unchanged.
+
+## 2026-12-12 18:08 (README: --chapter all --recent example)
+
+- README `build_figures` examples: added `python build_figures.py --chapter all --recent -w`. Docs only; the combination already worked (no code change).

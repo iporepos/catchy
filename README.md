@@ -202,6 +202,7 @@ python build_figures.py --chapter 3 --collection "main text" -w # main text figu
 python build_figures.py --chapter 3 --collection box -w         # box figures (PNG output)
 python build_figures.py --chapter 3 --recent -w                 # SVGs modified in the last 24 hours
 python build_figures.py --chapter 3 --recent 48 -w              # SVGs modified in the last 48 hours
+python build_figures.py --chapter all --recent -w               # recent SVGs across all chapters
 ```
 
 > [!WARNING]

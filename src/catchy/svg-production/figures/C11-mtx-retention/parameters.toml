@@ -1,0 +1,98 @@
+# C11-mtx-retention: soil curves of sand, silt and clay, in linear scale.
+# layout comes from the note (2R1C on 2026-12-14).
+
+[figure]
+id = "C11-mtx-retention"
+size = "S"              # from the user in chat: "same system as travel"; the note still says M
+plot_height = 47.34     # 2:3 height to width, as in C11-mtx-travel
+
+# No author data for this figure. The curves are computed by make_data.py from the van
+# Genuchten equations of Chapter 10 with the values of its Table 10.3 (alpha in 1/cm,
+# k_s in cm/d).
+[soils.sand]
+theta_r = 0.049
+theta_s = 0.361
+alpha = 0.0361
+n = 4.319
+k_s = 1549.6
+
+[soils.silt]
+theta_r = 0.071
+theta_s = 0.478
+alpha = 0.0060
+n = 1.693
+k_s = 35.9
+
+[soils.clay]
+theta_r = 0.175
+theta_s = 0.539
+alpha = 0.0148
+n = 1.200
+k_s = 24.7
+
+# Authors' points of Figure 10.20a, used only to check the computed conductivity.
+[check]
+file = "Chapter 10/10.20 a,b/Figure 10.20a/Figure 10.20a.csv"
+source = "authors"
+
+# No colours are named in the text; the hues follow the T0 draft.
+# Conductivity is cut at 100 cm/d, as in the draft (sand reaches 1549.6 at saturation).
+
+[panels.a]
+title = "Water retention"
+x = { label = "Water content (m^{3} m^{−3})", min = 0, max = 0.6, step = 0.1, decimals = 1 }
+y = { label = "Suction head (m)", min = 0, max = 10, step = 2 }
+key = {}
+[[panels.a.series]]
+id = "sand"
+label = "Sand"
+data = { file = "curves_computed.csv", source = "derived" }
+x = "theta_sand"
+y = "suction_m"
+color = "#7b4fa3"
+line = "smooth"
+[[panels.a.series]]
+id = "silt"
+label = "Silt"
+data = { file = "curves_computed.csv", source = "derived" }
+x = "theta_silt"
+y = "suction_m"
+color = "#2f9467"
+line = "smooth"
+[[panels.a.series]]
+id = "clay"
+label = "Clay"
+data = { file = "curves_computed.csv", source = "derived" }
+x = "theta_clay"
+y = "suction_m"
+color = "#4a9bd1"
+line = "smooth"
+
+[panels.b]
+title = "Hydraulic conductivity"
+x = { label = "Water content (m^{3} m^{−3})", min = 0, max = 0.6, step = 0.1, decimals = 1 }
+y = { label = "Hydraulic conductivity (cm d^{−1})", min = 0, max = 100, step = 20 }
+[[panels.b.series]]
+id = "sand"
+label = "Sand"
+data = { file = "curves_computed.csv", source = "derived" }
+x = "theta_sand"
+y = "k_sand"
+color = "#7b4fa3"
+line = "smooth"
+[[panels.b.series]]
+id = "silt"
+label = "Silt"
+data = { file = "curves_computed.csv", source = "derived" }
+x = "theta_silt"
+y = "k_silt"
+color = "#2f9467"
+line = "smooth"
+[[panels.b.series]]
+id = "clay"
+label = "Clay"
+data = { file = "curves_computed.csv", source = "derived" }
+x = "theta_clay"
+y = "k_clay"
+color = "#4a9bd1"
+line = "smooth"

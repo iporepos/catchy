@@ -1,0 +1,30 @@
+# C11-mtx-derivation: control volume, fluxes and storage behind the Richards equation.
+# size and layout come from the note (S, 0 on 2026-12-14): no letters or titles.
+# SCHEMATIC, no data, meant as a base for manual editing. z points DOWNWARDS, as in the sketch;
+# the equations of the book have z upwards (the caption has an open author note about it).
+# The head is h, as in Eq. 10.69 (the sketch has phi). All positions are in mm.
+
+[figure]
+id = "C11-mtx-derivation"
+plot_height = 52.5
+
+[panels.a]
+left = 0.15
+surface = 3.3           # height above the soil surface, holds names and symbols
+volume_width = 42.0
+column_gap = 2.0
+cube_x = 8.0            # left edge of the front face
+cube_top = 18.0         # front face, below the soil surface
+cube_side = 16.0
+cube_shift = 6.0
+cube_rise = 4.5
+flux = [1.0, 0.65]     # at the surface and at the bottom, relative
+head = [0.9, 0.25]
+slope_at = 0.6
+[panels.a.colors]
+face = "#f1dcd6"
+light = "#f7e9e5"
+dark = "#e5c5bc"
+edge = "#b5472f"
+flux = "#1f6fb4"
+head = "#4d4d4d"

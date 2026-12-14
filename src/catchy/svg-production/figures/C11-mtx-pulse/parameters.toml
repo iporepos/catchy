@@ -1,0 +1,25 @@
+# C11-mtx-pulse: an infiltration pulse losing water to roots on its way to the groundwater.
+# size and layout come from the note (M, 0 on 2026-12-14): no letters or titles.
+# SCHEMATIC, no data, meant as a base for manual editing. The curves are computed with Eqs.
+# 11.44 to 11.53: moisture falls linearly in time, flux falls linearly with depth, and the
+# pulse keeps its thickness d. Depth is relative to the critical depth zc.
+
+[figure]
+id = "C11-mtx-pulse"
+plot_height = 68.0
+
+[panels.a]
+left = 2.2
+surface = 12.0          # height above the soil surface, holds names and symbols (mm)
+column_gap = 5.0
+columns = [30, 50, 34]  # relative widths
+thickness = 0.18
+exponent = 2.0          # c of Eq. 11.48. The book gives 4 to 12; 2 resembles the sketch more
+times = { t0 = 0.0, t1 = 0.27, t2 = 0.62 }   # relative to theta0 / Ur
+split = 0.68            # depth of the arrows for net flux and root uptake
+[panels.a.colors]
+line = "#1f6fb4"
+pulse = "#d2e2f1"
+storm = "#8fb8d8"
+rain = "#5b5bd6"
+rain_pale = "#dcdcf6"

@@ -1,0 +1,58 @@
+# C11-mtx-peak: solute concentration without and with decay (worked example 11.4).
+# size and layout are read from the figure note (M, 1R3C on 2026-12-14).
+
+[figure]
+id = "C11-mtx-peak"
+plot_height = 28.0      # mm; frames come out about 28 mm wide, so close to square
+
+# The chapter text names the colours: "without (purple) and with (green) decay".
+# Tones are provisional (no palette.svg yet).
+[series.without]
+column = "C_without_decay_g_m3"
+label = "Without decay"
+color = "#7b4fa3"
+color_source = "chapter text (purple)"
+line = "smooth"
+
+[series.with]
+column = "C_with_decay_g_m3"
+label = "With decay"
+color = "#2f9467"
+color_source = "chapter text (green)"
+line = "smooth"
+
+# Panel a: the authors' file (Figure11-31-1_...csv) is empty, it only holds the text "x".
+# The profile is computed by make_data.py from the book's equation and parameters.
+[derive]
+mass = 0.5              # M0/A, g/m2
+theta = 0.2
+velocity = 5.8e-7       # v_p, m/s
+dispersion = 5.8e-8     # D_L, m2/s
+decay_time = 1.3e6      # tau_d, s (15 days, rounded as in the book; reproduces panel b's file)
+                        # The T0 draft used 2.6e6 s (30 days) in panel a, against the book text.
+time = 2592000.0        # 30 days, s
+depth_max = 4.0         # m
+check_depth = 2.5       # m, depth of panel b, used to validate the equation
+
+[panels.a]
+title = "Concentration profile"
+data = { file = "profile_computed.csv", source = "derived" }
+column = "depth_m"
+x = { label = "Depth (m)", min = 0, max = 4, step = 1 }
+y = { label = "Concentration (g m^{−3})", min = 0, max = 2.5, step = 0.5, decimals = 1 }
+
+[panels.b]
+title = "Breakthrough curve"
+data = { file = "Chapter 11/Figure11-31-2_BreakThroughCurve_WithAndWithoutDecay.csv", source = "authors" }
+column = "time_days"
+x = { label = "Time (days)", min = 0, max = 120, step = 40 }
+y = { label = "Concentration (g m^{−3})", min = 0, max = 1.6, step = 0.4, decimals = 1 }
+
+# Plotted as sent. The file was made with D_L = 5.8e-8 m2/s (Pe = 250), but the text
+# says Pe stays 25 (D_L = 5.8e-7), which would give lower and wider curves.
+[panels.c]
+title = "Fast macropore flow"
+data = { file = "Chapter 11/Figure11-31-3_BreakThroughCurve_FastMacropore_WithAndWithoutDecay.csv", source = "authors" }
+column = "time_days"
+x = { label = "Time (days)", min = 0, max = 12, step = 3 }
+y = { label = "Concentration (g m^{−3})", min = 0, max = 5, step = 1 }

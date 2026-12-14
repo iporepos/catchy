@@ -1,0 +1,46 @@
+# C11-mtx-stochastic: travel time density and its product with the contaminant mass.
+# size and layout come from the note (S, 2R1C on 2026-12-14).
+
+[figure]
+id = "C11-mtx-stochastic"
+plot_height = 38.0
+
+# Panel a is a schematic drafted by figure.py, to be fine-tuned by hand (asked in chat).
+# Its time axis starts at and has the same scale as the axis of panel b, but it is calendar
+# time, while panel b shows travel time. Only the events are chosen here, following the
+# sketch (medium, large, small). depth is relative to the mean. Travel times (1 / depth) and
+# arriving masses (exp(-travel time)) follow from Eqs. 11.68 and 11.73 with the scales
+# implied by the panel b file (B / mean depth = 1, decay time = 1).
+[panels.a]
+title = "Stochastic contaminant model"
+height = 48.4
+rain = "rain"
+mass = "#b5472f"
+events = [
+    { time = 0.4, depth = 1.25 },
+    { time = 1.9, depth = 2.5 },
+    { time = 2.9, depth = 0.8 },
+]
+
+# The caption names the colours: purple and green. The file is an example without units.
+[panels.b]
+title = "Travel time distribution"
+x = { label = "Travel time", min = 0, max = 5, step = 1 }
+y = { label = "Density", min = 0, max = 0.6, step = 0.2, decimals = 1 }
+key = {}
+[[panels.b.series]]
+id = "density"
+label = "Travel time density"
+data = { file = "Chapter 11/Figure11-32_TravelTimeDistribution_And_Product.csv", source = "authors" }
+x = "x"
+y = "f"
+color = "#7b4fa3"
+line = "smooth"
+[[panels.b.series]]
+id = "product"
+label = "Density × contaminant mass"
+data = { file = "Chapter 11/Figure11-32_TravelTimeDistribution_And_Product.csv", source = "authors" }
+x = "x"
+y = "f_x_m"
+color = "#2f9467"
+line = "smooth"

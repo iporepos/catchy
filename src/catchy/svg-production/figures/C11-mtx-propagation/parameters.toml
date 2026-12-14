@@ -1,0 +1,225 @@
+# C11-mtx-propagation: wetting fronts from the Richards equation, every 2 hours.
+# size and layout come from the note (S, 1R2C on 2026-12-14).
+
+[figure]
+id = "C11-mtx-propagation"
+plot_height = 44.0
+
+# The files give depth as 0 (surface) to -4 m (water table). The book puts z = 0 at the
+# top, positive downwards, so depth is shown as 0 to 4 m.
+# No colours are named: one blue that darkens with time.
+
+[panels.a]
+title = "Sand"
+x = { label = "Water content (m^{3} m^{−3})", min = 0, max = 0.5, step = 0.1, decimals = 1 }
+y = { label = "Depth (m)", min = 4, max = 0, step = -1 }
+[[panels.a.series]]
+id = "0h"
+data = { file = "Chapter 11/Figure11-16_WettingFrontPropagation_Sand.csv", source = "authors" }
+x = "water_content_theta"
+y = "depth_m"
+y_scale = -1
+where = { time_hours = 0 }
+color = "#b9d6ee"
+line = "detailed"
+[[panels.a.series]]
+id = "2h"
+data = { file = "Chapter 11/Figure11-16_WettingFrontPropagation_Sand.csv", source = "authors" }
+x = "water_content_theta"
+y = "depth_m"
+y_scale = -1
+where = { time_hours = 2 }
+color = "#a8c6e1"
+line = "detailed"
+[[panels.a.series]]
+id = "4h"
+data = { file = "Chapter 11/Figure11-16_WettingFrontPropagation_Sand.csv", source = "authors" }
+x = "water_content_theta"
+y = "depth_m"
+y_scale = -1
+where = { time_hours = 4 }
+color = "#98b7d4"
+line = "detailed"
+[[panels.a.series]]
+id = "6h"
+data = { file = "Chapter 11/Figure11-16_WettingFrontPropagation_Sand.csv", source = "authors" }
+x = "water_content_theta"
+y = "depth_m"
+y_scale = -1
+where = { time_hours = 6 }
+color = "#87a7c7"
+line = "detailed"
+[[panels.a.series]]
+id = "8h"
+data = { file = "Chapter 11/Figure11-16_WettingFrontPropagation_Sand.csv", source = "authors" }
+x = "water_content_theta"
+y = "depth_m"
+y_scale = -1
+where = { time_hours = 8 }
+color = "#7698ba"
+line = "detailed"
+[[panels.a.series]]
+id = "10h"
+data = { file = "Chapter 11/Figure11-16_WettingFrontPropagation_Sand.csv", source = "authors" }
+x = "water_content_theta"
+y = "depth_m"
+y_scale = -1
+where = { time_hours = 10 }
+color = "#6688ac"
+line = "detailed"
+[[panels.a.series]]
+id = "12h"
+data = { file = "Chapter 11/Figure11-16_WettingFrontPropagation_Sand.csv", source = "authors" }
+x = "water_content_theta"
+y = "depth_m"
+y_scale = -1
+where = { time_hours = 12 }
+color = "#55789f"
+line = "detailed"
+[[panels.a.series]]
+id = "14h"
+data = { file = "Chapter 11/Figure11-16_WettingFrontPropagation_Sand.csv", source = "authors" }
+x = "water_content_theta"
+y = "depth_m"
+y_scale = -1
+where = { time_hours = 14 }
+color = "#446992"
+line = "detailed"
+[[panels.a.series]]
+id = "16h"
+data = { file = "Chapter 11/Figure11-16_WettingFrontPropagation_Sand.csv", source = "authors" }
+x = "water_content_theta"
+y = "depth_m"
+y_scale = -1
+where = { time_hours = 16 }
+color = "#335985"
+line = "detailed"
+[[panels.a.series]]
+id = "18h"
+data = { file = "Chapter 11/Figure11-16_WettingFrontPropagation_Sand.csv", source = "authors" }
+x = "water_content_theta"
+y = "depth_m"
+y_scale = -1
+where = { time_hours = 18 }
+color = "#234a78"
+line = "detailed"
+[[panels.a.series]]
+id = "20h"
+data = { file = "Chapter 11/Figure11-16_WettingFrontPropagation_Sand.csv", source = "authors" }
+x = "water_content_theta"
+y = "depth_m"
+y_scale = -1
+where = { time_hours = 20 }
+color = "#123a6b"
+line = "detailed"
+
+[panels.b]
+title = "Silt"
+x = { label = "Water content (m^{3} m^{−3})", min = 0, max = 0.5, step = 0.1, decimals = 1 }
+y = { label = "", min = 4, max = 0, step = -1 }
+key = { side = "left", header = "Time (h)" }
+[[panels.b.series]]
+id = "0h"
+label = "0"
+data = { file = "Chapter 11/Figure11-16_WettingFrontPropagation_Silt.csv", source = "authors" }
+x = "water_content_theta"
+y = "depth_m"
+y_scale = -1
+where = { time_hours = 0 }
+color = "#b9d6ee"
+line = "detailed"
+[[panels.b.series]]
+id = "2h"
+data = { file = "Chapter 11/Figure11-16_WettingFrontPropagation_Silt.csv", source = "authors" }
+x = "water_content_theta"
+y = "depth_m"
+y_scale = -1
+where = { time_hours = 2 }
+color = "#a8c6e1"
+line = "detailed"
+[[panels.b.series]]
+id = "4h"
+label = "4"
+data = { file = "Chapter 11/Figure11-16_WettingFrontPropagation_Silt.csv", source = "authors" }
+x = "water_content_theta"
+y = "depth_m"
+y_scale = -1
+where = { time_hours = 4 }
+color = "#98b7d4"
+line = "detailed"
+[[panels.b.series]]
+id = "6h"
+data = { file = "Chapter 11/Figure11-16_WettingFrontPropagation_Silt.csv", source = "authors" }
+x = "water_content_theta"
+y = "depth_m"
+y_scale = -1
+where = { time_hours = 6 }
+color = "#87a7c7"
+line = "detailed"
+[[panels.b.series]]
+id = "8h"
+label = "8"
+data = { file = "Chapter 11/Figure11-16_WettingFrontPropagation_Silt.csv", source = "authors" }
+x = "water_content_theta"
+y = "depth_m"
+y_scale = -1
+where = { time_hours = 8 }
+color = "#7698ba"
+line = "detailed"
+[[panels.b.series]]
+id = "10h"
+data = { file = "Chapter 11/Figure11-16_WettingFrontPropagation_Silt.csv", source = "authors" }
+x = "water_content_theta"
+y = "depth_m"
+y_scale = -1
+where = { time_hours = 10 }
+color = "#6688ac"
+line = "detailed"
+[[panels.b.series]]
+id = "12h"
+label = "12"
+data = { file = "Chapter 11/Figure11-16_WettingFrontPropagation_Silt.csv", source = "authors" }
+x = "water_content_theta"
+y = "depth_m"
+y_scale = -1
+where = { time_hours = 12 }
+color = "#55789f"
+line = "detailed"
+[[panels.b.series]]
+id = "14h"
+data = { file = "Chapter 11/Figure11-16_WettingFrontPropagation_Silt.csv", source = "authors" }
+x = "water_content_theta"
+y = "depth_m"
+y_scale = -1
+where = { time_hours = 14 }
+color = "#446992"
+line = "detailed"
+[[panels.b.series]]
+id = "16h"
+label = "16"
+data = { file = "Chapter 11/Figure11-16_WettingFrontPropagation_Silt.csv", source = "authors" }
+x = "water_content_theta"
+y = "depth_m"
+y_scale = -1
+where = { time_hours = 16 }
+color = "#335985"
+line = "detailed"
+[[panels.b.series]]
+id = "18h"
+data = { file = "Chapter 11/Figure11-16_WettingFrontPropagation_Silt.csv", source = "authors" }
+x = "water_content_theta"
+y = "depth_m"
+y_scale = -1
+where = { time_hours = 18 }
+color = "#234a78"
+line = "detailed"
+[[panels.b.series]]
+id = "20h"
+label = "20"
+data = { file = "Chapter 11/Figure11-16_WettingFrontPropagation_Silt.csv", source = "authors" }
+x = "water_content_theta"
+y = "depth_m"
+y_scale = -1
+where = { time_hours = 20 }
+color = "#123a6b"
+line = "detailed"

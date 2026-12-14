@@ -1,0 +1,51 @@
+# C11-mtx-infiltration: Green-Ampt worked example, loamy sand.
+# size and layout come from the note (S, 0 on 2026-12-14): one plot, no letter or title.
+
+[figure]
+id = "C11-mtx-infiltration"
+plot_height = 40.0
+
+# The file gives amounts per 10-minute interval, at the interval midpoints (-5 to 105).
+# The infiltration capacity is infinite at 5 min, so its line starts at 15 min.
+# The caption names the colours: blue, dashed green, light green, orange.
+[panels.a]
+x = { label = "Time (min)", min = 0, max = 100, step = 20, range = [-5, 105] }
+y = { label = "Fluxes (mm per 10 min)", min = 0, max = 50, step = 10 }
+key = { side = "left", columns = 2 }
+[[panels.a.series]]
+id = "precipitation"
+label = "Precipitation"
+data = { file = "Chapter 11/Figure11-20-1_GreenAmptModel_LoamySand.csv", source = "authors" }
+x = "time_mins"
+y = "precipitation_mm_10min"
+color = "#3f5fc4"
+line = "smooth"
+straight = true
+[[panels.a.series]]
+id = "runoff"
+label = "Surface runoff"
+data = { file = "Chapter 11/Figure11-20-1_GreenAmptModel_LoamySand.csv", source = "authors" }
+x = "time_mins"
+y = "surf_runoff_mm_10min"
+color = "#d9772b"
+line = "smooth"
+straight = true
+[[panels.a.series]]
+id = "infiltration"
+label = "Actual infiltration"
+data = { file = "Chapter 11/Figure11-20-1_GreenAmptModel_LoamySand.csv", source = "authors" }
+x = "time_mins"
+y = "actual_inf_mm_10min"
+color = "#9ccc4a"
+line = "smooth"
+straight = true
+[[panels.a.series]]
+id = "capacity"
+label = "Infiltration capacity"
+data = { file = "Chapter 11/Figure11-20-1_GreenAmptModel_LoamySand.csv", source = "authors" }
+x = "time_mins"
+y = "inf_capacity_mm_10min"
+color = "#2f7d3a"
+line = "smooth"
+straight = true
+dash = "0.9,0.9"

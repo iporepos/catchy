@@ -264,6 +264,25 @@ python report_status.py --sort chapter    # numeric chapter order
 
 ---
 
+### `open_figure`
+
+Opens the canonical SVG of one figure in Inkscape, straight from the vault. `--produced` also
+opens the version made by `svg-production`, in a second window. If the name is not found,
+nothing opens: a warning lists up to five close names, each as a command ready to run.
+
+```bash
+python open_figure.py --figure <NAME> [--produced]
+
+# examples
+python open_figure.py --figure "C10-mtx-equilibrium"              # canonical SVG
+python open_figure.py --figure "C10-mtx-equilibrium" --produced   # canonical + produced
+```
+
+> [!NOTE]
+> The script writes nothing, but the canonical SVG is opened in place: saving in Inkscape changes the file in the vault.
+
+---
+
 ### `update_notes`
 
 Synchronises YAML front-matter fields in figure note files with values derived

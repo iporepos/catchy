@@ -1,0 +1,75 @@
+# C10-mtx-equilibrium: equilibrium profiles of soil water for three vertical fluxes.
+# SCHEMATIC in appearance, but the curves are computed: Eq. 10.77 is integrated upwards from
+# the water table with the Van Genuchten relations (Eq. 10.67). Content and arrangement
+# follow the draft: zero flux on three small axes, then total potential and soil moisture for
+# upward (dashed), zero and two downward fluxes.
+# As in the book, z and the flux are positive upwards.
+
+[figure]
+id = "C10-mtx-equilibrium"
+# Evaluated, because the note has no layout (confirmed in chat 2026-12-14): the draft has three
+# parts and the text cites them as (a) zero flux and (b,c) potential and moisture. The caption
+# describes five parts; the draft is followed, not the caption. Size M is in the note.
+layout = "1R3C"
+plot_height = 41.5
+
+# loam of Carsel and Parrish (1988): theta, 1/cm, -, cm per day.
+# height: soil surface above the water table (cm)
+[soil]
+theta_r = 0.078
+theta_s = 0.43
+alpha = 0.036
+n = 1.56
+ks = 24.96
+height = 150.0
+
+# suction: matric suction at the surface divided by the height; 1 is hydrostatic (no flux).
+# The flux that gives it is solved for and printed.
+[cases]
+up = { name = "Upward", suction = 1.8, line = "smooth", dash = "1.2,0.8" }
+zero = { name = "Zero", suction = 1, line = "strong" }
+mild = { suction = 0.72, line = "smooth" }
+down = { name = "Downward", suction = 0.45, line = "strong" }
+
+[colors]
+up = "#d9822b"
+zero = "#4d4d4d"
+mild = "#1f6fb4"
+down = "#1f6fb4"
+water = "#1f6fb4"
+
+# parts: positions in mm from the left edge of the plot. "zero" is the value at the water
+# table and "at_surface" the one at the soil surface.
+[panels.a]
+title = "Zero flux"
+foot = 3.0              # space for the text below the water table
+top = 1.13              # upper end of the z axis; the soil surface is at 1
+parts = [
+    { symbol = "z", axis = [0, 11], zero = 0, at_surface = 8, color = "gravity", sign = "+", sign_dx = -1.5 },
+    { symbol = "Ψ_{m}", axis = [12.5, 23.5], zero = 21, at_surface = 13, color = "matric", sign = "−", sign_dx = 1.5 },
+    { symbol = "h", axis = [25, 34], zero = 26.8, at_surface = 26.8, color = "total", note = "Const." },
+]
+[panels.a.colors]
+gravity = "#4d4d4d"
+matric = "#b5472f"
+total = "#1f6fb4"
+water = "#1f6fb4"
+
+# shift: moves the name of each curve sideways (mm)
+[panels.b]
+title = "Total potential"
+value = "head"
+symbol = "h"
+foot = 3.0              # space for the axis symbol below
+top = 1.13
+limits = [-0.85, 0.75]
+shift = { up = 2.5, zero = 0, down = 0 }
+
+[panels.c]
+title = "Soil moisture"
+value = "theta"
+symbol = "θ"
+foot = 3.0
+top = 1.13
+limits = [0, 0.4816]
+shift = { up = -4.4, zero = 0, down = 5.0 }

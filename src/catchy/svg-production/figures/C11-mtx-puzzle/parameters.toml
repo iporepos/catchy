@@ -1,0 +1,36 @@
+# C11-mtx-puzzle: recharge at Rollesbroich (wetter) and Selhausen (drier).
+# size and layout come from the note (M, 2R1C on 2026-12-14).
+
+[figure]
+id = "C11-mtx-puzzle"
+plot_height = 24.0
+
+# Both panels share the same y scale: the contrast between the sites is the message.
+# The caption names no colours, and both series are the same variable, so one colour.
+[panels.a]
+title = "Rollesbroich"
+x = { label = "", min = 2013, max = 2019, step = 1 }
+y = { label = "Recharge (mm d^{−1})", min = -5, max = 25, step = 5, range = [-5, 25.5] }
+[[panels.a.series]]
+id = "recharge"
+data = { file = "Chapter 11/Figure11-2-1_GroundwaterRecharge_Rollesbroich_DIGITIZED.csv", source = "authors" }
+x = "date"
+x_date = true
+y = "recharge_mm-d"
+color = "#1f6fb4"
+line = "noisy"
+straight = true
+
+[panels.b]
+title = "Selhausen"
+x = { label = "Year", min = 2013, max = 2019, step = 1 }
+y = { label = "Recharge (mm d^{−1})", min = -5, max = 25, step = 5, range = [-5, 25.5] }
+[[panels.b.series]]
+id = "recharge"
+data = { file = "Chapter 11/Figure11-2-2_GroundwaterRecharge_Selhausen_DIGITIZED.csv", source = "authors" }
+x = "date"
+x_date = true
+y = "recharge_mm-d"
+color = "#1f6fb4"
+line = "noisy"
+straight = true

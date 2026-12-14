@@ -1,0 +1,122 @@
+# C11-mtx-diurnal: energy and water balance of a snowpack on two days.
+# size and layout come from the note (M, 0 on 2026-12-14): no letters or titles.
+# SCHEMATIC: there is no data. Every curve goes through a few control points read from the
+# authors' sketch; edit the points to change a shape. Processes at rest run along zero. Positive energy warms the snowpack.
+
+[figure]
+id = "C11-mtx-diurnal"
+plot_height = 36.0
+grid = "2x2"
+
+[panels.a]
+schematic = true
+name = "Day 1"
+key = { columns = 2 }
+x = { label = "", min = 0, max = 24, step = 6 }
+y = { label = "Energy balance (W m^{−2})", min = -200, max = 600, step = 200 }
+[[panels.a.series]]
+id = "shortwave"
+label = "Short-wave"
+points = [[0, 0], [6.8, 0], [9.1, 215], [12.4, 400], [15.6, 215], [17.7, 0], [24, 0]]
+color = "#e3b000"
+line = "strong"
+[[panels.a.series]]
+id = "longwave"
+label = "Long-wave"
+points = [[0, -95], [3, -100], [6, -40], [9, 70], [13, 120], [15, 80], [17, -10], [19, -70], [21, -100], [24, -95]]
+color = "neutral"
+line = "smooth"
+[[panels.a.series]]
+id = "sensible"
+label = "Sensible heat"
+points = [[0, -45], [3, -50], [6, -10], [9, 70], [12.5, 125], [15, 115], [17.5, 50], [20, -20], [22, -55], [24, -75]]
+color = "temperature"
+line = "smooth"
+[[panels.a.series]]
+id = "latent"
+label = "Latent heat"
+points = [[0, -40], [2, -65], [5, -50], [9, -40], [13, -32], [18, -40], [24, -50]]
+color = "#2a9d9d"
+line = "smooth"
+
+[panels.b]
+schematic = true
+name = "Day 2 (warmer)"
+x = { label = "", min = 0, max = 24, step = 6 }
+y = { label = "", min = -200, max = 600, step = 200 }
+[[panels.b.series]]
+id = "shortwave"
+points = [[0, 0], [6, 0], [8.5, 310], [12, 550], [15, 330], [17, 0], [24, 0]]
+color = "#e3b000"
+line = "strong"
+[[panels.b.series]]
+id = "longwave"
+points = [[0, -45], [3, -48], [6, 50], [9, 155], [11.5, 175], [14, 100], [17, 0], [20, -40], [24, -50]]
+color = "neutral"
+line = "smooth"
+[[panels.b.series]]
+id = "sensible"
+points = [[0, 35], [3, 45], [6, 105], [10, 200], [12, 205], [15, 170], [19, 110], [24, 55]]
+color = "temperature"
+line = "smooth"
+[[panels.b.series]]
+id = "latent"
+points = [[0, -50], [2, -65], [6, -35], [11, -20], [15, -25], [19, -55], [24, -80]]
+color = "#2a9d9d"
+line = "smooth"
+
+# Blue areas below zero: heat the pack still needs before melt can leave it (cold content) and
+# refreezing at night, as in the sketch. Outflow on day 2 starts abruptly (sharp front, as the
+# text says) and its volume equals the melt.
+[panels.c]
+schematic = true
+key = {}
+notes = [["Cold pack", 4.0, -1.75], ["Refreezing", 20.6, -1.1], ["No outflow", 12.2, -0.75]]
+x = { label = "Hour of the day", min = 0, max = 24, step = 6 }
+y = { label = "Water balance (mm h^{−1})", min = -2, max = 6, step = 2 }
+[[panels.c.series]]
+id = "cold"
+points = [[0, 0], [0.01, -1.2], [3, -1.1], [5.5, -0.6], [7.5, 0]]
+color = "snow"
+line = "smooth"
+fill = true
+[[panels.c.series]]
+id = "refreezing"
+points = [[17, 0], [18.5, -0.25], [21, -0.4], [23.99, -0.45], [24, 0]]
+color = "snow"
+line = "smooth"
+fill = true
+[[panels.c.series]]
+id = "melt"
+label = "Melt"
+points = [[0, 0], [7.5, 0], [10, 0.8], [13, 1.5], [15, 1.1], [17, 0], [24, 0]]
+color = "streamflow"
+line = "smooth"
+[[panels.c.series]]
+id = "outflow"
+label = "Outflow"
+points = [[0, 0], [24, 0]]
+color = "#10355f"
+line = "strong"
+
+[panels.d]
+schematic = true
+notes = [["Isothermal pack", 5.2, -0.95]]
+x = { label = "Hour of the day", min = 0, max = 24, step = 6 }
+y = { label = "", min = -2, max = 6, step = 2 }
+[[panels.d.series]]
+id = "cold"
+points = [[0, 0], [0.01, -0.25], [3, -0.2], [6, 0]]
+color = "snow"
+line = "smooth"
+fill = true
+[[panels.d.series]]
+id = "melt"
+points = [[0, 0], [6, 0], [8.7, 2.2], [11.8, 4], [14.3, 2], [16, 0], [24, 0]]
+color = "streamflow"
+line = "smooth"
+[[panels.d.series]]
+id = "outflow"
+points = [[0, 0], [13.5, 0], [13.9, 3.6], [15.1, 5.4], [17.8, 2.8], [21.3, 0], [24, 0]]
+color = "#10355f"
+line = "strong"

@@ -1,6 +1,8 @@
 
 # custom ignores
 config.local.json
+.local.*
+*.local.toml
 tests/data/outputs
 bench*
 outputs/
@@ -220,3 +222,7 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# svg-production: shared helpers (re-include; matched by lib/ and catalog*)
+!src/catchy/svg-production/lib/
+!src/catchy/svg-production/lib/catalog.py

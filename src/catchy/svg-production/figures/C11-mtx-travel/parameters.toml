@@ -1,0 +1,75 @@
+# C11-mtx-travel: travel time to the groundwater table, from the authors' model output.
+# size and layout come from the note (S, 2R1C on 2026-12-14).
+
+[figure]
+id = "C11-mtx-travel"
+plot_height = 47.26     # 2:3 height to width, as asked in the review (frames are 70.89 mm wide)
+
+# The chapter text names one colour: "the red line" in panel a is Ur = 1.
+# The other hues follow the T0 draft. Curves are cut at 200 days, as in the draft.
+
+[panels.a]
+title = "Effect of infiltration rate"
+x = { label = "Infiltration rate (mm d^{−1})", min = 0, max = 20, step = 5, decimals = 0 }
+y = { label = "Travel time (days)", min = 0, max = 200, step = 50 }
+key = { header = "Root water uptake (mm d^{−1} m^{−1})" }
+[[panels.a.series]]
+id = "1"
+label = "0.001"
+data = { file = "Chapter 11/Figure11-24-1_TravelTime-vs-InfiltrationRate.csv", source = "authors" }
+x = "infiltration_rate_mm_d"
+y = "travel_time_d"
+where = { root_uptake_mm_d_m = 0.001 }
+color = "#2f9467"
+line = "smooth"
+[[panels.a.series]]
+id = "2"
+label = "0.5"
+data = { file = "Chapter 11/Figure11-24-1_TravelTime-vs-InfiltrationRate.csv", source = "authors" }
+x = "infiltration_rate_mm_d"
+y = "travel_time_d"
+where = { root_uptake_mm_d_m = 0.5 }
+color = "#d9a02b"
+line = "smooth"
+[[panels.a.series]]
+id = "3"
+label = "1"
+data = { file = "Chapter 11/Figure11-24-1_TravelTime-vs-InfiltrationRate.csv", source = "authors" }
+x = "infiltration_rate_mm_d"
+y = "travel_time_d"
+where = { root_uptake_mm_d_m = 1 }
+color = "#c0392b"
+line = "smooth"
+
+[panels.b]
+title = "Effect of root water uptake"
+x = { label = "Root water uptake (mm d^{−1} m^{−1})", min = 0, max = 2, step = 0.5, decimals = 1 }
+y = { label = "Travel time (days)", min = 0, max = 200, step = 50 }
+key = { header = "Infiltration rate (mm d^{−1})" }
+[[panels.b.series]]
+id = "1"
+label = "5"
+data = { file = "Chapter 11/Figure11-24-1_TravelTime-vs-RootWaterUptake.csv", source = "authors" }
+x = "root_uptake_mm_d_m"
+y = "travel_time_d"
+where = { infiltration_rate_mm_d = 5 }
+color = "#6fb6dc"
+line = "smooth"
+[[panels.b.series]]
+id = "2"
+label = "10"
+data = { file = "Chapter 11/Figure11-24-1_TravelTime-vs-RootWaterUptake.csv", source = "authors" }
+x = "root_uptake_mm_d_m"
+y = "travel_time_d"
+where = { infiltration_rate_mm_d = 10 }
+color = "#1f6fb4"
+line = "smooth"
+[[panels.b.series]]
+id = "3"
+label = "15"
+data = { file = "Chapter 11/Figure11-24-1_TravelTime-vs-RootWaterUptake.csv", source = "authors" }
+x = "root_uptake_mm_d_m"
+y = "travel_time_d"
+where = { infiltration_rate_mm_d = 15 }
+color = "#7b4fa3"
+line = "smooth"

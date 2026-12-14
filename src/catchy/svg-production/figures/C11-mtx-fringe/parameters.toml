@@ -1,0 +1,39 @@
+# C11-mtx-fringe: moisture and pressure around the groundwater table, and suction curves.
+# size and layout come from the note (S, 0 on 2026-12-14): no letters or titles.
+# SCHEMATIC, no data, meant as a base for manual editing. Shapes read from the authors' sketch.
+# The caption fixes one colour: red is the infiltration event.
+
+[figure]
+id = "C11-mtx-fringe"
+plot_height = 85.5
+
+[panels.a]
+left = 3.5
+foot = 3.0              # space for the axis symbol below
+heading = 2.65
+depth = 52.0            # height of the upper plots (mm)
+row_gap = 4.0
+column_gap = 4.0
+table = 0.78            # depths, relative
+fringe_top = 0.66
+raised_table = 0.73
+saturation = 0.75
+entry = -0.3            # pressure at the top of the fringe, relative to p0
+# [depth, moisture]
+equilibrium = [[0, 0.1], [0.2, 0.18], [0.42, 0.36], [0.56, 0.56], [0.66, 0.75], [0.8, 0.751], [1, 0.752]]
+early = [[0, 0.42], [0.12, 0.41], [0.2, 0.34], [0.27, 0.26], [0.34, 0.285]]
+later = [[0.34, 0.285], [0.41, 0.38], [0.48, 0.6], [0.54, 0.71], [0.61, 0.75], [0.66, 0.751]]
+# [depth, pressure]: hydrostatic below the top of the fringe
+pressure = [[0.42, -0.37], [0.54, -0.36], [0.66, -0.3], [0.72, -0.15], [0.78, 0], [0.86, 0.2], [1, 0.55]]
+# [moisture, suction]; below the air entry value each curve drops to p0 at saturation.
+# The sketch has a question mark at the clay curve: to be confirmed by the authors.
+suction = [
+    { name = "Sand", name_at = [0.3, 0.42], color = "line", points = [[0.05, 0.96], [0.1, 0.78], [0.25, 0.63], [0.48, 0.5], [0.62, 0.4], [0.68, 0.26]] },
+    { name = "Clay", name_at = [0.72, 0.84], color = "clay", points = [[0.3, 0.97], [0.5, 0.92], [0.68, 0.82], [0.78, 0.66], [0.82, 0.46]] },
+]
+[panels.a.colors]
+line = "#1f6fb4"
+table = "#1f6fb4"
+raised = "#c0392b"
+fringe = "#e3edf6"
+clay = "#7a5c3e"

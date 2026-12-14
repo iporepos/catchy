@@ -1,0 +1,49 @@
+# C11-mtx-upscaling: from the resolved soil profile to a lumped store with a closure relation.
+# size and layout come from the note (L, 1R3C on 2026-12-14).
+# SCHEMATIC, no data: shapes read from the authors' sketch. Symbols follow the book's caption:
+# i for infiltration and r_g,m for matrix recharge (the sketch has f and qs).
+
+[figure]
+id = "C11-mtx-upscaling"
+plot_height = 55.6
+columns = [1.15, 1, 1]
+
+# Vertical positions in mm from the top of the plot, horizontal ones from its left edge.
+[panels.a]
+title = "Vertically resolved"
+surface = 10.0
+table = 47.0
+water = "#d2e2f1"
+table_color = "#1f6fb4"
+flux_color = "#1f6fb4"
+flux_x = 13.5
+zero = 7.0
+theta_width = 30.0
+# [depth, moisture]; light lines are earlier positions of the wetting front
+profiles = [
+    { color = "#e0a597", line = "detailed", points = [[0, 0.66], [0.08, 0.6], [0.16, 0.42], [0.24, 0.25], [0.32, 0.18], [0.4, 0.165]] },
+    { color = "#d2806d", line = "detailed", points = [[0, 0.68], [0.14, 0.64], [0.24, 0.46], [0.33, 0.28], [0.42, 0.19], [0.5, 0.165]] },
+    { color = "#b5472f", line = "strong", points = [[0, 0.7], [0.2, 0.69], [0.31, 0.6], [0.4, 0.4], [0.49, 0.23], [0.6, 0.165], [0.84, 0.17], [0.92, 0.3], [1, 0.74]] },
+]
+
+[panels.b]
+title = "Integrated over depth"
+surface = 10.0
+table = 47.0
+water = "#d2e2f1"
+table_color = "#1f6fb4"
+flux_color = "#1f6fb4"
+flux_x = 24.0
+store = [11.0, 37.0]
+color = "#b5472f"
+fill = "#f1dcd6"
+
+# The loop runs anticlockwise, as in the sketch: for the same average moisture, recharge is
+# larger while the soil drains than while it wets up. Bezier points as [moisture, recharge].
+[panels.c]
+title = "Closure relationship"
+left = 4.6
+foot = 2.2         # space for the symbol of the horizontal axis
+color = "#1f6fb4"
+loop = [[0.12, 0.1], [0.3, 0.06], [0.86, 0.62], [0.93, 0.8], [0.99, 0.98], [0.83, 0.99], [0.7, 0.88], [0.5, 0.71], [0.02, 0.16], [0.12, 0.1]]
+heads = [[0, 0.55], [6, 0.35]]    # arrowheads: first point of the segment, position along it

@@ -1,0 +1,174 @@
+# C11-mtx-contrasting: hourly evaporation at four sites, and its seasonal variation.
+# size and layout come from the note (L, 0 on 2026-12-14): no letters or titles; site names
+# go inside the plots.
+
+[figure]
+id = "C11-mtx-contrasting"
+plot_height = 21.0
+grid = "4x2"
+columns = [3.3, 1]
+
+# Hourly records. make_data.py reduces them to the daily maximum, which looks the same at
+# print size and keeps the SVG light.
+[sites]
+morgan = "Chapter 11/Figure11-12-1_MorganMonrow.csv"
+donaldson = "Chapter 11/Figure11-12-1_Donaldson.csv"
+kendall = "Chapter 11/Figure11-12-1_Kendall.csv"
+tonzi = "Chapter 11/Figure11-12-1_TonziRanch.csv"
+
+# All sites share the same vertical scales, so they can be compared directly (the draft used
+# a different scale per site). The caption names no colours: evaporation has its usual
+# orange, potential evaporation is dashed grey. Seasonal values were digitized by the authors.
+
+[panels.a]
+name = "Morgan Monroe"
+x = { label = "", min = 2001, max = 2007, step = 1 }
+y = { label = "Evaporation (mm h^{−1})", label_rows = 4, min = 0, max = 1.2, step = 0.4, decimals = 1 }
+[[panels.a.series]]
+id = "evaporation"
+data = { file = "morgan_outline.csv", source = "derived" }
+x = "year"
+y = "evaporation_mm_h"
+color = "evaporation"
+line = "noisy"
+fill = true
+
+[panels.b]
+x = { label = "", min = 2, max = 12, step = 2, labels = ["F", "A", "J", "A", "O", "D"], range = [1, 12] }
+y = { label = "Evaporation (mm month^{−1})", label_rows = 4, min = 0, max = 150, step = 50 }
+[[panels.b.series]]
+id = "potential"
+label = "Potential evaporation"
+data = { file = "Chapter 11/Figure11-12-2_ET-and-PE_MorganMonrow_DIGITIZED.csv", source = "authors" }
+x = "date_PE"
+y = "PE_mm-month"
+x_month = true
+color = "neutral"
+line = "smooth"
+straight = true
+dash = "0.9,0.9"
+[[panels.b.series]]
+id = "actual"
+label = "Evaporation"
+data = { file = "Chapter 11/Figure11-12-2_ET-and-PE_MorganMonrow_DIGITIZED.csv", source = "authors" }
+x = "date_ET"
+y = "ET_mm-month"
+x_month = true
+color = "evaporation"
+line = "smooth"
+straight = true
+
+[panels.c]
+name = "Donaldson"
+x = { label = "", min = 2001, max = 2005, step = 1 }
+y = { label = "", min = 0, max = 1.2, step = 0.4, decimals = 1 }
+[[panels.c.series]]
+id = "evaporation"
+data = { file = "donaldson_outline.csv", source = "derived" }
+x = "year"
+y = "evaporation_mm_h"
+color = "evaporation"
+line = "noisy"
+fill = true
+
+[panels.d]
+x = { label = "", min = 2, max = 12, step = 2, labels = ["F", "A", "J", "A", "O", "D"], range = [1, 12] }
+y = { label = "", min = 0, max = 150, step = 50 }
+[[panels.d.series]]
+id = "potential"
+label = "Potential evaporation"
+data = { file = "Chapter 11/Figure11-12-2_ET-and-PE_Donaldson_DIGITIZED.csv", source = "authors" }
+x = "date_PE"
+y = "PE_mm-month"
+x_month = true
+color = "neutral"
+line = "smooth"
+straight = true
+dash = "0.9,0.9"
+[[panels.d.series]]
+id = "actual"
+label = "Evaporation"
+data = { file = "Chapter 11/Figure11-12-2_ET-and-PE_Donaldson_DIGITIZED.csv", source = "authors" }
+x = "date_ET"
+y = "ET_mm-month"
+x_month = true
+color = "evaporation"
+line = "smooth"
+straight = true
+
+[panels.e]
+name = "Kendall"
+x = { label = "", min = 2004, max = 2008, step = 1 }
+y = { label = "", min = 0, max = 1.2, step = 0.4, decimals = 1 }
+[[panels.e.series]]
+id = "evaporation"
+data = { file = "kendall_outline.csv", source = "derived" }
+x = "year"
+y = "evaporation_mm_h"
+color = "evaporation"
+line = "noisy"
+fill = true
+
+[panels.f]
+x = { label = "", min = 2, max = 12, step = 2, labels = ["F", "A", "J", "A", "O", "D"], range = [1, 12] }
+y = { label = "", min = 0, max = 150, step = 50 }
+[[panels.f.series]]
+id = "potential"
+label = "Potential evaporation"
+data = { file = "Chapter 11/Figure11-12-2_ET-and-PE_Kendall_DIGITIZED.csv", source = "authors" }
+x = "date_PE"
+y = "PE_mm-month"
+x_month = true
+color = "neutral"
+line = "smooth"
+straight = true
+dash = "0.9,0.9"
+[[panels.f.series]]
+id = "actual"
+label = "Evaporation"
+data = { file = "Chapter 11/Figure11-12-2_ET-and-PE_Kendall_DIGITIZED.csv", source = "authors" }
+x = "date_ET"
+y = "ET_mm-month"
+x_month = true
+color = "evaporation"
+line = "smooth"
+straight = true
+
+[panels.g]
+name = "Tonzi Ranch"
+x = { label = "Year", min = 2002, max = 2005, step = 1 }
+y = { label = "", min = 0, max = 1.2, step = 0.4, decimals = 1 }
+[[panels.g.series]]
+id = "evaporation"
+data = { file = "tonzi_outline.csv", source = "derived" }
+x = "year"
+y = "evaporation_mm_h"
+color = "evaporation"
+line = "noisy"
+fill = true
+
+[panels.h]
+x = { label = "Month", min = 2, max = 12, step = 2, labels = ["F", "A", "J", "A", "O", "D"], range = [1, 12] }
+y = { label = "", min = 0, max = 150, step = 50 }
+key = {}
+[[panels.h.series]]
+id = "potential"
+label = "Potential evaporation"
+data = { file = "Chapter 11/Figure11-12-2_ET-and-PE_TonziRanch_DIGITIZED.csv", source = "authors" }
+x = "PE_date"
+y = "PE_mm-month"
+x_month = true
+color = "neutral"
+line = "smooth"
+straight = true
+dash = "0.9,0.9"
+[[panels.h.series]]
+id = "actual"
+label = "Evaporation"
+data = { file = "Chapter 11/Figure11-12-2_ET-and-PE_TonziRanch_DIGITIZED.csv", source = "authors" }
+x = "ET_date"
+y = "ET_mm-month"
+x_month = true
+color = "evaporation"
+line = "smooth"
+straight = true

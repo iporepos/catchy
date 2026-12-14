@@ -1,0 +1,40 @@
+# C11-mtx-symmetry: climate and soil control of infiltration and evaporation.
+# size and layout come from the note (M, 0 on 2026-12-14): no letters or titles.
+# SCHEMATIC, no data. Symbols follow the book's caption (i, E, r, p), not the sketch (f, e, q).
+# Rates are relative to the rainfall rate p = 1. After ponding and after the energy-controlled
+# stage, both curves fall with 1 / sqrt(time) (the same law, which gives the symmetry), and the
+# runoff is computed as r = p - i.
+
+[figure]
+id = "C11-mtx-symmetry"
+plot_height = 72.2
+
+[panels.a]
+left = 2.9
+band = 10.0        # heights in mm
+main = 39.2
+runoff = 14.0
+gap = 3.0
+ponding = 1.8      # times, in arbitrary units
+rain_end = 5.0
+energy_end = 8.6
+end = 13.0
+potential = 0.65   # potential evaporation relative to p
+conductivity = 0.05
+arrows = { rain = 5, evaporation = 8 }
+notes = [                                  # text, time, rate, anchor
+    ["Rainfall controlled", 0.12, 0.74, "start"],
+    ["Soil controlled (ponded)", 2.28, 0.9, "start"],
+    ["Energy controlled", 5.2, -0.58, "start"],
+    ["Soil controlled", 10.0, -0.58, "start"],
+]
+trends = [["Soil wetting up", 2.0, 4.6, 0.2], ["Soil drying down", 8.9, 11.5, 0.2]]
+[panels.a.colors]
+rain = "rain"
+rain_pale = "#e6e6f9"
+evaporation = "evaporation"
+evaporation_pale = "#f8e6d5"
+infiltration = "streamflow"
+infiltration_pale = "#d2e2f1"
+runoff = "#10355f"
+runoff_pale = "#cfd7df"

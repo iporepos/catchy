@@ -1,0 +1,36 @@
+# C11-mtx-actual: hourly evaporation over two weeks of drying, 14 to 27 October 1961.
+# size and layout come from the note (S, 0 on 2026-12-14).
+# INTERIM DATA: the authors have not sent a file (their note says "Add data from HOAL"), so
+# the curve is traced from the draft scan by trace.py. Replace it when the data arrives.
+
+[figure]
+id = "C11-mtx-actual"
+plot_height = 44.0
+
+# Pixel positions read from the draft scan, which is slightly skewed.
+[trace]
+image = "chapter11/T0/C11-mtx-actual_T0.jpeg"
+threshold = 150
+line_width = 3.0
+tolerance = 0.8
+first_day = 14
+# ticks of the lower axis, every 12 hours from 14 October 0 h to 28 October 0 h
+x_ticks = [135, 173, 215, 255.5, 296, 337.5, 378.5, 420.5, 460.5, 502.5, 544, 586, 627, 668.5, 710, 751, 795, 833.5, 874.5, 917, 958, 997.5, 1039.5, 1081, 1121, 1161, 1200.5, 1239, 1278]
+# ticks of the left and right axes, every 0.1 mm/h from 0 to 1
+y_max = 1.0
+y_left = [442, 401.5, 359.5, 319.5, 278.5, 237.5, 195.5, 153.5, 113.5, 73.5, 33]
+y_right = [437, 398.3, 357.3, 317.3, 277.7, 237.3, 195, 154.7, 115.3, 77, 36]
+# centre of the lower axis line, which sags
+zero_line = [[135, 442], [560, 442.5], [760, 443], [900, 443.3], [1060, 442.5], [1160, 440.5], [1278, 437]]
+
+[panels.a]
+x = { label = "Day of October 1961", min = 14, max = 28, step = 2 }
+y = { label = "Evaporation (mm h^{−1})", min = 0, max = 1, step = 0.2, decimals = 1 }
+[[panels.a.series]]
+id = "evaporation"
+data = { file = "evaporation_traced.csv", source = "derived" }
+x = "day"
+y = "evaporation_mm_h"
+color = "evaporation"
+line = "smooth"
+straight = true

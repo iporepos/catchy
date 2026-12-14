@@ -1,0 +1,87 @@
+# C11-mtx-local: compartments of the aggregated local model and its typical results.
+# size and layout come from the note (M, 1R2C on 2026-12-14).
+# SCHEMATIC, no data: shapes read from the authors' sketch. Compartments and symbols follow the
+# book's model (Eqs. 11.80 to 11.88): stores S, theta1 and theta2; fluxes p, p_net, i, r_u,
+# r_g,m, r_g,p, E_I, E_s and E_t. The sketch has an older notation (Sc, Ssn, F, f, rmp, rg).
+
+[figure]
+id = "C11-mtx-local"
+plot_height = 72.0
+columns = [57, 65]
+
+[panels.a]
+title = "Fluxes and storages"
+boxes = [8.0, 41.0]      # mm from the left edge; all vertical positions in mm from the top
+surface = 25.0
+table = 63.0
+water = "#d2e2f1"
+table_color = "#1f6fb4"
+stores = [
+    { id = "canopy-snow", symbol = "S", top = 11.0, bottom = 19.0, at = [23.0, 16.0], color = "#6b8e23", fill = "#e6ecd9" },
+    { id = "surface-soil", symbol = "θ_{1}", top = 25.0, bottom = 34.0, at = [23.0, 31.0], color = "#b5472f", fill = "#f1dcd6" },
+    { id = "deeper-soil", symbol = "θ_{2}", top = 34.0, bottom = 56.0, at = [23.0, 47.0], color = "#b5472f", fill = "#f7e9e5" },
+]
+fluxes = [
+    { id = "precipitation", symbol = "p", x = 14.5, from = 2.0, to = 11.0, label = 5.0, color = "rain" },
+    { id = "net-precipitation", symbol = "p_{net}", x = 14.5, from = 17.0, to = 24.4, label = 22.8, color = "rain" },
+    { id = "infiltration", symbol = "i", x = 17.5, from = 25.4, to = 31.0, label = 29.6, color = "#1f6fb4" },
+    { id = "recharge-upper", symbol = "r_{u}", x = 17.5, from = 32.2, to = 39.5, label = 38.4, color = "#1f6fb4" },
+    { id = "recharge-matrix", symbol = "r_{g,m}", x = 17.5, from = 52.0, to = 62.6, label = 60.4, color = "#1f6fb4" },
+    { id = "recharge-preferential", symbol = "r_{g,p}", x = 10.5, from = 25.4, to = 62.6, label = 60.4, color = "#1f6fb4", dash = true },
+    { id = "evaporation-interception", symbol = "E_{I}", x = 28.0, from = 16.0, to = 3.0, label = 5.0, color = "evaporation" },
+    { id = "evaporation-soil", symbol = "E_{s}", x = 32.0, from = 30.0, to = 3.0, label = 5.0, color = "evaporation" },
+    { id = "transpiration", symbol = "E_{t}", x = 36.0, from = 45.0, to = 3.0, label = 5.0, color = "#3a8d3a" },
+]
+lateral = [
+    { id = "surface-runoff", name = "Runoff", y = 23.6, from = 41.6, to = 50.5, name_at = [41.8, 22.2], color = "#10355f" },
+    { id = "groundwater-flow", name = "Groundwater", y = 68.3, from = 24.0, to = 33.0, name_at = [9.0, 69.1], color = "#1f6fb4" },
+]
+depths = [
+    { id = "thickness-1", symbol = "l_{1}", x = 4.5, top = 25.0, bottom = 34.0 },
+    { id = "thickness-2", symbol = "l_{2}", x = 4.5, top = 34.0, bottom = 56.0 },
+]
+
+# The caption mentions contrasting soils, but the sketch has one line per plot: one soil is drawn.
+[panels.b]
+title = "Typical results"
+left = 4.4
+foot = 2.4         # space for the time symbol
+row_gap = 1.8
+end = 6            # days
+[[panels.b.rows]]
+id = "precipitation"
+symbol = "p"
+name = "Precipitation"
+colors = ["rain", "#dcdcf6"]
+steps = [
+    [0.55, 1.15, [0.2, 0.35, 0.28, 0.4, 0.18, 0.1]],
+    [2.0, 3.0, [0.35, 1.0, 0.6, 0.45, 0.75, 0.5, 0.62, 0.3, 0.22, 0.12]],
+    [5.1, 5.45, [0.15, 0.5, 0.65, 0.3]],
+]
+[[panels.b.rows]]
+id = "storage"
+symbol = "θ"
+name = "Soil moisture"
+colors = ["#b5472f", "#f1dcd6"]
+points = [[0, 0.16], [0.55, 0.2], [0.95, 0.46], [1.3, 0.5], [2.0, 0.3], [2.2, 0.72], [2.45, 0.84], [2.9, 0.8], [3.6, 0.5], [4.4, 0.24], [5.1, 0.12], [5.45, 0.36], [5.7, 0.34], [6, 0.26]]
+[[panels.b.rows]]
+id = "evaporation"
+symbol = "E"
+name = ""
+colors = ["evaporation", "#f8e6d5"]
+potential = 0.85
+actual = [0.42, 0.5, 0.62, 0.5, 0.3, 0.26]   # limit by soil moisture, per day
+actual_color = "#a85a12"
+symbols = [["E_{p}", 0.66, 0.68], ["E", 0.8, 0.28]]
+[[panels.b.rows]]
+id = "runoff"
+symbol = "q_{s}"
+name = "Surface runoff"
+colors = ["#10355f", "#cfd7df"]
+points = [[0, 0], [0.6, 0], [0.9, 0.26], [1.2, 0.16], [1.7, 0], [2.05, 0], [2.25, 0.96], [2.6, 0.58], [3.2, 0.26], [3.9, 0], [5.15, 0], [5.4, 0.1], [5.75, 0], [6, 0]]
+[[panels.b.rows]]
+id = "recharge"
+symbol = "r_{g}"
+name = "Groundwater recharge"
+colors = ["streamflow", "#d2e2f1"]
+points = [[0, 0], [0.9, 0], [1.15, 0.24], [1.4, 0], [2.3, 0], [2.62, 0.9], [2.9, 0.4], [3.3, 0], [6, 0]]

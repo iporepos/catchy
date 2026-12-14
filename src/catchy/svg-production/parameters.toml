@@ -1,0 +1,23 @@
+# Global parameters shared by all figures (tracked, anonymous).
+# Real paths go in parameters.local.toml (git-ignored), which overrides this file.
+
+[vault]
+root = ""            # book chapters folder (figure notes + sidecars); read-only
+
+[book]
+root = ""            # most recent book LaTeX source (Chapter_NN.tex); read-only.
+                     # Always taken from here; never search for a "newest" copy elsewhere.
+                     # Figures appear as \figplaceholder{<id>}{<id>}{caption} and are
+                     # cited with \Cref{<id>}, so the note `name` is the figure label.
+
+[data]
+root = ""            # folder with data sent by the authors; read-only
+
+[select]
+status = "stand-by"  # raw note value; "stand-by", "pending", ... (concluded is never worked)
+chapter = ""         # optional, e.g. "C05"; empty = all chapters
+category = ""        # optional note `category` (e.g. "data-based"); empty = all
+ids = []             # optional explicit list of C<nn>-mtx-<name> ids; overrides the filters
+
+[figure]
+id = ""              # used by single-figure scripts

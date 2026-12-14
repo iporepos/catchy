@@ -1,0 +1,99 @@
+# C11-mtx-distribution: interception loss for different storm counts and canopy capacities.
+# size and layout come from the note (M, 1R2C on 2026-12-14).
+
+[figure]
+id = "C11-mtx-distribution"
+plot_height = 44.0
+
+# Panel a is a schematic drafted by figure.py, to be fine-tuned by hand (asked in chat).
+# Top: exponential density of event depth (Eq. 11.6), depths relative to the mean.
+# Bottom: one event as bars. Rain fills the canopy up to capacity (filled) and the rest is
+# net precipitation (pale), the threshold model of the text (Eq. 11.4). Bar depths follow the sketch and have
+# no units; capacity equals the first three bars.
+[panels.a]
+title = "Event precipitation"
+left = 2.8
+rain = "rain"
+net_rain = "#d3d3f3"
+range = 4.6
+bars = [0.8, 2.6, 1.8, 2.0, 1.1, 0.6]
+capacity = 5.2
+
+# Curves darken with the scaled capacity. The caption asks for red points.
+[panels.b]
+title = "Scaled interception loss"
+x = { label = "Number of events per year", min = 0, max = 200, step = 50 }
+y = { label = "Scaled interception loss (−)", min = 0, max = 0.5, step = 0.1, decimals = 1, range = [0, 0.505] }
+key = { side = "left", header = "Scaled interception capacity (−)" }
+[[panels.b.series]]
+id = "smax-0.0035"
+label = "0.0035"
+data = { file = "Chapter 11/Figure11-6-2_scaledInterception_scaledSmax_nstorms.csv", source = "authors" }
+x = "n_storms"
+y = "i_loss_scaled"
+where = { smax_scaled = 0.0035, series = "line" }
+color = "#103563"
+line = "smooth"
+[[panels.b.series]]
+id = "smax-0.0030"
+label = "0.0030"
+data = { file = "Chapter 11/Figure11-6-2_scaledInterception_scaledSmax_nstorms.csv", source = "authors" }
+x = "n_storms"
+y = "i_loss_scaled"
+where = { smax_scaled = 0.0030, series = "line" }
+color = "#2a4f79"
+line = "smooth"
+[[panels.b.series]]
+id = "smax-0.0025"
+label = "0.0025"
+data = { file = "Chapter 11/Figure11-6-2_scaledInterception_scaledSmax_nstorms.csv", source = "authors" }
+x = "n_storms"
+y = "i_loss_scaled"
+where = { smax_scaled = 0.0025, series = "line" }
+color = "#43688f"
+line = "smooth"
+[[panels.b.series]]
+id = "smax-0.0020"
+label = "0.0020"
+data = { file = "Chapter 11/Figure11-6-2_scaledInterception_scaledSmax_nstorms.csv", source = "authors" }
+x = "n_storms"
+y = "i_loss_scaled"
+where = { smax_scaled = 0.0020, series = "line" }
+color = "#5c82a4"
+line = "smooth"
+[[panels.b.series]]
+id = "smax-0.0015"
+label = "0.0015"
+data = { file = "Chapter 11/Figure11-6-2_scaledInterception_scaledSmax_nstorms.csv", source = "authors" }
+x = "n_storms"
+y = "i_loss_scaled"
+where = { smax_scaled = 0.0015, series = "line" }
+color = "#769cba"
+line = "smooth"
+[[panels.b.series]]
+id = "smax-0.0010"
+label = "0.0010"
+data = { file = "Chapter 11/Figure11-6-2_scaledInterception_scaledSmax_nstorms.csv", source = "authors" }
+x = "n_storms"
+y = "i_loss_scaled"
+where = { smax_scaled = 0.0010, series = "line" }
+color = "#90b5d0"
+line = "smooth"
+[[panels.b.series]]
+id = "smax-0.0005"
+label = "0.0005"
+data = { file = "Chapter 11/Figure11-6-2_scaledInterception_scaledSmax_nstorms.csv", source = "authors" }
+x = "n_storms"
+y = "i_loss_scaled"
+where = { smax_scaled = 0.0005, series = "line" }
+color = "#a9cfe6"
+line = "smooth"
+[[panels.b.series]]
+id = "cases"
+data = { file = "Chapter 11/Figure11-6-2_scaledInterception_scaledSmax_nstorms.csv", source = "authors" }
+x = "n_storms"
+y = "i_loss_scaled"
+where = { series = "dots" }
+color = "#c0392b"
+line = "smooth"
+marker = true

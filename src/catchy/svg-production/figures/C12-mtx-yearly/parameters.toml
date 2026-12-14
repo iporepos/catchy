@@ -1,0 +1,58 @@
+# C12-mtx-yearly: recharge and lateral flow on a hillslope over a year.
+# Approved on 2026-12-14.
+# Size comes from the note. The note has no layout (2026-12-14); evaluated from the draft:
+# two plots on top of each other, called upper panel in the text.
+
+[figure]
+id = "C12-mtx-yearly"
+layout = "2R1C"
+
+# SCHEMATIC, no data. Colours are named in the caption: red is the surface, green the shallow
+# subsurface, blue the deep aquifer.
+
+[panels.a]
+title = "Recharge"
+foot = 2.5
+[[panels.a.parts]]
+kind = "plot"
+top = 0
+height = 26
+names = ["t", "r"]
+texts = [["Winter", 0.02, 0.93], ["Summer", 0.47, 0.93, "middle"], ["Winter", 0.9, 0.93, "middle"]]
+key_at = [0.68, 5]
+key = [["Into perched aquifer", "#c0392b", "smooth"], ["From perched to deep aquifer", "#2f9467", "strong"]]
+[[panels.a.parts.curves]]
+pulses = [[0.02, 0.4], [0.07, 0.32], [0.105, 0.2], [0.165, 0.52], [0.23, 0.28], [0.335, 0.26], [0.343, 0.5], [0.63, 0.16], [0.685, 0.52], [0.76, 0.78], [0.768, 0.6], [0.815, 0.24], [0.822, 0.72], [0.875, 0.62], [0.883, 0.24], [0.92, 0.74], [0.927, 0.36]]
+width = 0.007
+color = "#c0392b"
+line = "detailed"
+fill = "#f3d9d5"
+[[panels.a.parts.curves]]
+points = [[0, 0.3], [0.018, 0.24], [0.026, 0.38], [0.045, 0.33], [0.066, 0.27], [0.076, 0.33], [0.11, 0.29], [0.16, 0.25], [0.172, 0.52], [0.2, 0.38], [0.24, 0.22], [0.29, 0.1], [0.335, 0.05], [0.35, 0.24], [0.375, 0.13], [0.42, 0.06], [0.5, 0.04], [0.6, 0.03], [0.69, 0.04], [0.71, 0.1], [0.75, 0.05], [0.773, 0.36], [0.8, 0.27], [0.818, 0.22], [0.835, 0.48], [0.872, 0.3], [0.888, 0.42], [0.915, 0.38], [0.928, 0.62], [0.945, 0.55], [0.96, 0.66], [1, 0.54]]
+color = "#2f9467"
+line = "smooth"
+
+[panels.b]
+title = "Lateral flow"
+foot = 2.5
+[[panels.b.parts]]
+kind = "plot"
+top = 0
+height = 26
+names = ["t", "q"]
+key_at = [0.68, 1]
+key = [["Saturation excess overland flow", "#c0392b", "smooth"], ["Perched groundwater", "#2f9467", "strong"], ["Deep groundwater", "groundwater_line", "strong"]]
+[[panels.b.parts.curves]]
+pulses = [[0.03, 0.26], [0.08, 0.24], [0.165, 0.34], [0.825, 0.44], [0.872, 0.34], [0.915, 0.62], [0.922, 0.15]]
+width = 0.007
+color = "#c0392b"
+line = "detailed"
+fill = "#f3d9d5"
+[[panels.b.parts.curves]]
+points = [[0, 0.36], [0.02, 0.28], [0.03, 0.38], [0.05, 0.34], [0.08, 0.31], [0.09, 0.34], [0.13, 0.28], [0.16, 0.24], [0.18, 0.37], [0.21, 0.31], [0.25, 0.18], [0.3, 0.09], [0.343, 0.05], [0.352, 0.24], [0.375, 0.13], [0.42, 0.05], [0.48, 0.02], [0.6, 0.01], [0.7, 0.02], [0.755, 0.06], [0.767, 0.3], [0.79, 0.24], [0.82, 0.21], [0.838, 0.42], [0.87, 0.34], [0.89, 0.46], [0.918, 0.42], [0.94, 0.7], [0.96, 0.68], [1, 0.58]]
+color = "#2f9467"
+line = "smooth"
+[[panels.b.parts.curves]]
+points = [[0, 0.26], [0.15, 0.25], [0.3, 0.19], [0.45, 0.14], [0.6, 0.115], [0.72, 0.145], [0.85, 0.23], [1, 0.35]]
+color = "groundwater_line"
+line = "strong"

@@ -1,0 +1,107 @@
+# C12-mtx-sensitivity: saturation area and water table for different storms.
+# Approved on 2026-12-14.
+# Size comes from the note. The note has no layout (2026-12-14); evaluated from the draft:
+# two columns, (a) and (b), each with rainfall, saturation area and hillslope.
+
+[figure]
+id = "C12-mtx-sensitivity"
+layout = "1R2C"
+
+# SCHEMATIC, no data. Navy (the canonical blue) and teal replace the red and green of the draft (asked
+# for by the user on 2026-12-14): neither caption nor text names colours. Navy is the intense or the
+# second storm, teal the weak or the first one. p is the book's symbol for rainfall (the draft has P).
+
+[panels.a]
+title = "Intensity and duration"
+left = 0.4
+[[panels.a.parts]]
+kind = "plot"
+top = 0
+height = 17
+names = ["t", "p"]
+curves = [
+    # equal areas: same total depth in both storms, as in the text (0.64 x 0.4156 = 0.28 x 0.95)
+    { points = [[0, 0], [0, 0.4156], [0.64, 0.4156], [0.64, 0], [1, 0]], straight = true, color = "#2a9d9d", line = "strong", fill = "#2a9d9d", shade = 0.15 },
+    { points = [[0, 0], [0, 0.95], [0.28, 0.95], [0.28, 0], [1, 0]], straight = true, color = "blue", line = "strong", fill = "blue", shade = 0.15 },
+]
+[[panels.a.parts]]
+kind = "plot"
+top = 20.2
+height = 17
+names = ["t", "A"]
+symbols = [["1", 0.12, 0.12, "end"], ["2", 0.27, 0.12]]
+measures = [[0.28, 0.44, 0.86, "t_{c} − t_{sat}"]]
+guides = [[0.28, 0.8, 1], [0.44, 0, 1]]
+curves = [
+    { points = [[0, 0], [0.25, 0], [0.25, 0.5], [0.64, 0.5], [0.76, 0], [1, 0]], straight = true, color = "#2a9d9d", line = "strong" },
+    { points = [[0, 0], [0.14, 0], [0.14, 0.78], [0.28, 0.78], [0.44, 0], [1, 0]], straight = true, color = "blue", line = "strong" },
+]
+[[panels.a.parts]]
+kind = "scene"
+top = 42.6
+height = 28
+symbols = [["1", 0.36, 0.69, "middle"], ["2", 0.5, 0.52, "middle"]]
+# soil, groundwater below the lower water table, and the extra water below the higher one;
+# the fills are transparent, so the areas meet at their edges (sampled curves)
+areas = [
+    { top = [[0, 0.6], [1, 0.03]], foot = [[0, 0], [1, 0]], color = "bedrock", straight = true },   # bedrock
+    { top = [[0, 0.97], [1, 0.4]], foot = [[0, 0.6], [1, 0.03]], color = "soil", straight = true },
+    { top = [[0.0, 0.6], [0.0248, 0.604], [0.0495, 0.6081], [0.0743, 0.6122], [0.099, 0.6163], [0.1238, 0.6204], [0.1486, 0.6245], [0.1733, 0.6285], [0.1981, 0.6323], [0.2229, 0.6361], [0.2476, 0.6397], [0.25, 0.64], [0.2724, 0.6431], [0.2971, 0.6464], [0.3219, 0.6496], [0.3467, 0.6527], [0.3714, 0.6557], [0.3962, 0.6587], [0.421, 0.6616], [0.4457, 0.6646], [0.4705, 0.6676], [0.4952, 0.6706], [0.52, 0.6736], [1, 0.4]], foot = [[0, 0.6], [0.65, 0.5995], [1, 0.4]], color = "groundwater_added", straight = true },
+    { top = [[0, 0.6], [0.65, 0.5995], [1, 0.4]], foot = [[0, 0.6], [1, 0.03]], color = "groundwater_fill", straight = true },
+]
+lines = [
+    { points = [[0, 0.97], [1, 0.4]], color = "soil_line", line = "smooth", straight = true },
+    { points = [[0, 0.6], [1, 0.03]], color = "soil_line", line = "smooth", straight = true, hatch = true },
+    { points = [[0, 0.6], [0.65, 0.5995]], color = "#2a9d9d", line = "strong", straight = true },
+    { points = [[0, 0.6], [0.25, 0.64], [0.52, 0.6736]], color = "blue", line = "strong" },
+    { points = [[0.52, 0.6736], [1, 0.4]], color = "blue", line = "strong", straight = true },
+    { points = [[0.65, 0.5995], [1, 0.4]], color = "#2a9d9d", line = "strong", straight = true, dash = "1.2,1.2" },
+]
+
+[panels.b]
+title = "Consecutive storms"
+left = 0.4
+[[panels.b.parts]]
+kind = "plot"
+top = 0
+height = 17
+names = ["t", "p"]
+symbols = [["2", 0.32, 0.08, "end"], ["3", 0.5, 0.08]]
+measures = [[0.16, 0.43, 0.78, "t_{c}"]]
+guides = [[0.16, 0.6, 0.88], [0.43, 0.6, 0.88]]
+curves = [
+    { points = [[0, 0], [0.02, 0], [0.02, 0.6], [0.16, 0.6], [0.16, 0], [0.34, 0]], straight = true, color = "#2a9d9d", line = "strong", fill = "#2a9d9d", shade = 0.15 },
+    { points = [[0.34, 0], [0.34, 0.6], [0.48, 0.6], [0.48, 0], [1, 0]], straight = true, color = "blue", line = "strong", fill = "blue", shade = 0.15 },
+]
+[[panels.b.parts]]
+kind = "plot"
+top = 20.2
+height = 17
+names = ["t", "A"]
+measures = [[0.16, 0.43, 0.86, "t_{c}"]]
+guides = [[0.16, 0, 0.96], [0.43, 0, 0.96]]
+curves = [
+    { points = [[0, 0], [0.34, 0]], straight = true, color = "#2a9d9d", line = "strong" },
+    { points = [[0.34, 0], [0.43, 0.66], [0.48, 0.66], [0.6, 0], [1, 0]], straight = true, color = "blue", line = "strong" },
+]
+[[panels.b.parts]]
+kind = "scene"
+top = 42.6
+height = 28
+symbols = [["3", 0.5, 0.57, "middle"], ["2", 0.82, 0.19, "middle"], ["A", 0.93, 0.57, "middle"]]
+# soil, groundwater below the lower water table, and the extra water below the higher one;
+# the fills are transparent, so the areas meet at their edges (sampled curves)
+areas = [
+    { top = [[0, 0.6], [1, 0.03]], foot = [[0, 0], [1, 0]], color = "bedrock", straight = true },   # bedrock
+    { top = [[0, 0.97], [1, 0.4]], foot = [[0, 0.6], [1, 0.03]], color = "soil", straight = true },
+    { top = [[0.0, 0.6], [0.025, 0.5972], [0.05, 0.5945], [0.075, 0.5918], [0.1, 0.5892], [0.125, 0.5866], [0.15, 0.584], [0.175, 0.5814], [0.2, 0.5787], [0.225, 0.5759], [0.25, 0.5731], [0.275, 0.5701], [0.3, 0.5669], [0.325, 0.5635], [0.35, 0.56], [0.375, 0.5559], [0.4, 0.5512], [0.425, 0.5459], [0.45, 0.5402], [0.475, 0.5343], [0.5, 0.5284], [0.525, 0.5225], [0.55, 0.5169], [0.575, 0.5117], [0.6, 0.507], [0.625, 0.5031], [0.65, 0.5], [0.65, 0.5], [0.675, 0.4976], [0.7, 0.4955], [0.725, 0.4937], [0.75, 0.492], [0.775, 0.4904], [0.8, 0.4888], [0.825, 0.4872], [0.85, 0.4855], [1, 0.4]], foot = [[0, 0.6], [0.3, 0.429], [0.325, 0.4233], [0.35, 0.4177], [0.375, 0.4122], [0.4, 0.4066], [0.425, 0.4011], [0.45, 0.3956], [0.475, 0.39], [0.5, 0.3843], [0.525, 0.3785], [0.55, 0.3725], [0.575, 0.3664], [0.6, 0.36], [0.625, 0.3534], [0.65, 0.3466], [0.675, 0.3395], [0.7, 0.3323], [0.725, 0.3249], [0.75, 0.3174], [0.775, 0.3098], [0.8, 0.3021], [0.825, 0.2943], [0.85, 0.2865], [0.875, 0.2786], [0.9, 0.2708], [0.925, 0.263], [0.95, 0.2552], [0.975, 0.2476], [1.0, 0.24]], color = "groundwater_added", straight = true },
+    { top = [[0.3, 0.429], [0.6, 0.36], [1, 0.24]], foot = [[0.3, 0.429], [1, 0.03]], color = "groundwater_fill" },
+]
+lines = [
+    { points = [[0, 0.97], [1, 0.4]], color = "soil_line", line = "smooth", straight = true },
+    { points = [[0, 0.6], [1, 0.03]], color = "soil_line", line = "smooth", straight = true, hatch = true },
+    { points = [[0.3, 0.429], [0.6, 0.36], [1, 0.24]], color = "#2a9d9d", line = "strong" },
+    { points = [[0.855, 0.5326], [0.995, 0.4529]], color = "neutral", line = "detailed", straight = true },   # saturated length, a brace in the draft
+    { points = [[0, 0.6], [0.35, 0.56], [0.65, 0.5], [0.85, 0.4855]], color = "blue", line = "strong" },
+    { points = [[0.85, 0.4855], [1, 0.4]], color = "blue", line = "strong", straight = true },
+]

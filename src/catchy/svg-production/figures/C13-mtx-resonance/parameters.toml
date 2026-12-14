@@ -1,0 +1,124 @@
+# C13-mtx-resonance: storm duration against catchment response time.
+# FIRST PASS (2026-12-14).
+# The note has no size and no layout (2026-12-14). Size M: a table of small, simple plots. Layout 0:
+# the draft and caption have no letters, and the plots are only read together.
+
+[figure]
+id = "C13-mtx-resonance"
+size = "M"
+layout = "0"
+
+# SCHEMATIC. The flows are the convolution of the storms with the responses (make_data.py). Each row
+# has its own scale of Q, because a large catchment collects water from a larger area.
+# Symbols follow the book: p and u_c (the draft has i and u_f).
+
+[derive]
+short = [0.08, 0.06, 1.0]      # start, duration and intensity of the storms
+long = [0.08, 0.45, 0.35]
+fast = [0.012, 2.5]            # storage time and number of reservoirs
+slow = [0.11, 2.2]
+
+[panels.a]
+foot = 2.6
+
+[[panels.a.parts]]
+kind = "plot"
+top = 7.9
+height = 14
+at = [0.4, 0.7]
+inset = 4.5
+names = ["t", "p"]
+y = [0, 1.1]
+beside = [["Short storm", -15.6, 1.49], ["(convective)", -15.6, 1.23]]
+curves = [
+    { data = { file = "flow.csv", source = "derived" }, x = "t", y = "p_short", color = "rain_line", line = "smooth", fill = "rain_fill", straight = true },
+]
+
+[[panels.a.parts]]
+kind = "plot"
+top = 7.9
+height = 14
+at = [0.7, 1]
+inset = 4.5
+names = ["t", "p"]
+y = [0, 1.1]
+beside = [["Long storm", -15.6, 1.49], ["(synoptic)", -15.6, 1.23]]
+curves = [
+    { data = { file = "flow.csv", source = "derived" }, x = "t", y = "p_long", color = "rain_line", line = "smooth", fill = "rain_fill", straight = true },
+]
+
+[[panels.a.parts]]
+kind = "plot"
+top = 28
+height = 20
+at = [0.165, 0.4]
+inset = 4.5
+names = ["t", "u_{c}"]
+y = [0, 1.25]
+beside = [["Fast response", -38.8, 0.68], ["Small catchment", -38.8, 0.48], ["or overland flow", -38.8, 0.3]]
+curves = [
+    { data = { file = "flow.csv", source = "derived" }, x = "t", y = "u_fast", color = "neutral", line = "smooth", fill = "#4d4d4d22" },
+]
+
+[[panels.a.parts]]
+kind = "plot"
+top = 28
+height = 20
+at = [0.4, 0.7]
+inset = 4.5
+names = ["t", "Q"]
+y = [0, 1.25]
+name = "Resonance"
+curves = [
+    { data = { file = "flow.csv", source = "derived" }, x = "t", y = "fast_short", color = "flow_line", line = "smooth", fill = "flow_fill" },
+]
+
+[[panels.a.parts]]
+kind = "plot"
+top = 28
+height = 20
+at = [0.7, 1]
+inset = 4.5
+names = ["t", "Q"]
+y = [0, 1.25]
+curves = [
+    { data = { file = "flow.csv", source = "derived" }, x = "t", y = "fast_long", color = "flow_line", line = "smooth", fill = "flow_fill" },
+]
+
+[[panels.a.parts]]
+kind = "plot"
+top = 53.5
+height = 20
+at = [0.165, 0.4]
+inset = 4.5
+names = ["t", "u_{c}"]
+y = [0, 1.25]
+beside = [["Slow response", -38.8, 0.68], ["Large catchment", -38.8, 0.48], ["or subsurface flow", -38.8, 0.3]]
+curves = [
+    { data = { file = "flow.csv", source = "derived" }, x = "t", y = "u_slow", color = "neutral", line = "smooth", fill = "#4d4d4d22" },
+]
+
+[[panels.a.parts]]
+kind = "plot"
+top = 53.5
+height = 20
+at = [0.4, 0.7]
+inset = 4.5
+names = ["t", "Q"]
+y = [0, 1.25]
+curves = [
+    { data = { file = "flow.csv", source = "derived" }, x = "t", y = "slow_short", color = "flow_line", line = "smooth", fill = "flow_fill" },
+]
+
+[[panels.a.parts]]
+kind = "plot"
+top = 53.5
+height = 20
+at = [0.7, 1]
+inset = 4.5
+names = ["t", "Q"]
+y = [0, 1.25]
+name = "Resonance"
+curves = [
+    { data = { file = "flow.csv", source = "derived" }, x = "t", y = "slow_long", color = "flow_line", line = "smooth", fill = "flow_fill" },
+]

@@ -1,0 +1,93 @@
+# C13-mtx-nonlinearity: spatial variation of K_s and P_d, and the event runoff coefficient.
+# FIRST PASS (2026-12-14).
+# The note has no size and no layout (2026-12-14). Size M: four panels with symbols. Layout from the
+# draft: two columns, each with a pdf above its runoff coefficient; (a) and (b) left, (c) and (d)
+# right, as in the caption.
+
+[figure]
+id = "C13-mtx-nonlinearity"
+size = "M"
+layout = "2R2C"
+
+# SCHEMATIC, computed by make_data.py from Eq. 13.3 of the book. Symbols follow the book: C_Q and P_d
+# (the draft has r_c and P). K_s and P_d are relative to their means. The positions of the guides,
+# arrows and symbols are the values that make_data.py prints.
+# Arrows: change of C_Q one standard deviation below and above the mean, as in the draft.
+
+[derive]
+epsilon = 0.72      # of Eq. 13.3; large enough for the effective P_d to exceed the mean, as in the caption
+deviation = 0.45     # standard deviation of K_s and P_d, relative to the mean
+upper = 2.4         # end of the axes, relative to the mean
+samples = 25        # circles
+
+[panels.a]
+title = "Hydraulic conductivity"
+foot = 2.6
+
+[[panels.a.parts]]
+kind = "plot"
+top = 0
+height = 14
+x = [0, 2.4]
+names = ["K_{s}", "f"]
+guides = [[1, 0, 1]]
+curves = [
+    { data = { file = "pdf.csv", source = "derived" }, x = "t", y = "f", color = "neutral", line = "smooth", fill = "#4d4d4d22" },
+]
+
+[panels.c]
+title = "Event precipitation"
+foot = 2.6
+
+[[panels.c.parts]]
+kind = "plot"
+top = 0
+height = 14
+x = [0, 2.4]
+names = ["P_{d}", "f"]
+guides = [[1, 0, 1]]
+curves = [
+    { data = { file = "pdf.csv", source = "derived" }, x = "t", y = "f", color = "rain_line", line = "smooth", fill = "rain_fill" },
+]
+
+[panels.b]
+title = "Runoff coefficient"
+foot = 4.6
+
+[[panels.b.parts]]
+kind = "plot"
+top = 0
+height = 30
+x = [0, 2.4]
+y = [0, 0.42]
+names = ["K_{s}", "C_{Q}"]
+guides = [[1, 0, 0.04], [0.806, 0, 0.0923]]
+arrows = [[0.55, 0.04, 0.55, 0.203, "#c0392b"], [1.45, 0.04, 1.45, 0.0, "#c0392b"]]
+symbols = [["K_{s}", 0.98, -0.0714, "bar"], ["K_{s,eff}", 0.806, -0.0714, "end"]]
+curves = [
+    { data = { file = "ks.csv", source = "derived" }, x = "t", y = "c", color = "blue", line = "smooth" },
+    { points = [[0.45, 0.04], [1.55, 0.04]], straight = true, color = "#c0392b", line = "detailed" },
+    { points = [[0, 0.0923], [0.806, 0.0923]], straight = true, color = "#666666", line = "noisy", dash = "0.48,0.48" },
+]
+markers = { data = { file = "ks_dots.csv", source = "derived" }, x = "t", y = "c", color = "blue" }
+
+[panels.d]
+title = "Runoff coefficient"
+foot = 4.6
+
+[[panels.d.parts]]
+kind = "plot"
+top = 0
+height = 30
+x = [0, 2.4]
+y = [0, 0.31]
+names = ["P_{d}", "C_{Q}"]
+guides = [[1, 0, 0.04], [1.1, 0, 0.0616]]
+arrows = [[0.55, 0.04, 0.55, 0.0, "#c0392b"], [1.45, 0.04, 1.45, 0.136, "#c0392b"]]
+symbols = [["P_{d}", 0.83, -0.0527, "bar"], ["P_{d,eff}", 1.1, -0.0527, "start"]]
+curves = [
+    { data = { file = "pd.csv", source = "derived" }, x = "t", y = "c", color = "blue", line = "smooth" },
+    { points = [[0.45, 0.04], [1.55, 0.04]], straight = true, color = "#c0392b", line = "detailed" },
+    { points = [[0, 0.0616], [1.1, 0.0616]], straight = true, color = "#666666", line = "noisy", dash = "0.48,0.48" },
+]
+markers = { data = { file = "pd_dots.csv", source = "derived" }, x = "t", y = "c", color = "blue" }

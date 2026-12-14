@@ -1,0 +1,96 @@
+# C13-mtx-continuum: from the stream network to regional maps of discharge.
+# FIRST PASS (2026-12-14).
+# Size comes from the note (M). The note has no layout (2026-12-14); evaluated from the draft: a 2 x 2
+# grid. The text cites the maps as (b) and (d).
+
+[figure]
+id = "C13-mtx-continuum"
+layout = "2R2C"
+
+# SCHEMATIC, no data. Green: 1 km2, red: 100 km2 (colours of the draft). Q as asked for in the note.
+# (c) is only a rough outline of catchments in the draft, so it is left for a manual drawing.
+
+[panels.a]
+title = "Stream network"
+foot = 0
+
+[[panels.a.parts]]
+kind = "scene"
+top = 0
+height = 40
+lines = [
+    { points = [[0.403, 0.986], [0.427, 0.871], [0.468, 0.73]], straight = true, color = "flow_line", line = "smooth" },
+    { points = [[0.427, 0.871], [0.263, 0.737]], straight = true, color = "flow_line", line = "smooth" },
+    { points = [[0.604, 0.745], [0.816, 0.644], [0.997, 0.59]], straight = true, color = "flow_line", line = "smooth" },
+    { points = [[0.7, 0.842], [0.7, 0.709]], straight = true, color = "flow_line", line = "smooth" },
+    { points = [[0.816, 0.644], [0.563, 0.496]], straight = true, color = "flow_line", line = "smooth" },
+    { points = [[0.212, 0.651], [0.263, 0.385]], straight = true, color = "flow_line", line = "smooth" },
+    { points = [[0.433, 0.522], [0.341, 0.417], [0.137, 0.299], [0.126, 0.0]], straight = true, color = "flow_line", line = "smooth" },
+    { points = [[0.075, 0.428], [0.137, 0.299]], straight = true, color = "flow_line", line = "smooth" },
+    { points = [[0.447, 0.327], [0.556, 0.151], [0.696, 0.0]], straight = true, color = "flow_line", line = "smooth" },
+    { points = [[0.341, 0.299], [0.488, 0.259]], straight = true, color = "flow_line", line = "smooth" },
+    { points = [[0.768, 0.338], [0.556, 0.151]], straight = true, color = "flow_line", line = "smooth" },
+]
+dots = [[0.355, 0.813, "#2f9467"], [0.7, 0.77, "#2f9467"], [0.655, 0.55, "#2f9467"], [0.075, 0.428, "#2f9467"], [0.341, 0.417, "#2f9467"], [0.423, 0.277, "#2f9467"], [0.693, 0.273, "#2f9467"], [0.915, 0.615, "#c0392b"], [0.128, 0.054, "#c0392b"], [0.652, 0.048, "#c0392b"]]
+symbols = [["Q_{1}", 0.325, 0.823, "end"], ["Q_{1}", 0.73, 0.77], ["Q_{1}", 0.675, 0.47], ["Q_{1}", 0.055, 0.478, "end"], ["Q_{1}", 0.361, 0.337], ["Q_{1}", 0.423, 0.177, "middle"], ["Q_{1}", 0.723, 0.233], ["Q_{100}", 0.905, 0.515, "middle"], ["Q_{100}", 0.168, 0.044], ["Q_{100}", 0.692, 0.048]]
+
+[panels.b]
+title = "Map for 1 km² catchments"
+foot = 0
+
+[[panels.b.parts]]
+kind = "scene"
+top = 0
+height = 40
+arrows = [[-0.125, 0.5, -0.015, 0.5, "#2f9467"]]
+areas = [
+    { top = [[0, 1], [1, 1]], foot = [[0, 0], [1, 0]], color = "#f6f8e6", straight = true },
+    { top = [[0.0, 0.655], [0.217, 0.793], [0.406, 1.0]], foot = [[0.0, 0], [0.406, 0]], color = "#e6f1d9" },
+    { top = [[0.406, 1], [1, 1]], foot = [[0.406, 0], [1, 0]], color = "#e6f1d9", straight = true },
+    { top = [[0.0, 0.472], [0.406, 0.672], [0.689, 0.834], [0.862, 1.0]], foot = [[0.0, 0], [0.862, 0]], color = "#d2e8cf" },
+    { top = [[0.862, 1], [1, 1]], foot = [[0.862, 0], [1, 0]], color = "#d2e8cf", straight = true },
+    { top = [[0.0, 0.172], [0.28, 0.283], [0.531, 0.524], [0.783, 0.748], [1.0, 0.886]], foot = [[0.0, 0], [1.0, 0]], color = "#b5d9c0" },
+    { top = [[0.368, 0.0], [0.531, 0.179], [0.72, 0.276], [1.0, 0.317]], foot = [[0.368, 0], [1.0, 0]], color = "#94c5b1" },
+]
+lines = [
+    { points = [[0.0, 0.655], [0.217, 0.793], [0.406, 1.0]], color = "#2f9467", line = "smooth" },
+    { points = [[0.0, 0.472], [0.406, 0.672], [0.689, 0.834], [0.862, 1.0]], color = "#2f9467", line = "smooth" },
+    { points = [[0.0, 0.172], [0.28, 0.283], [0.531, 0.524], [0.783, 0.748], [1.0, 0.886]], color = "#2f9467", line = "smooth" },
+    { points = [[0.368, 0.0], [0.531, 0.179], [0.72, 0.276], [1.0, 0.317]], color = "#2f9467", line = "smooth" },
+]
+symbols = [["Q_{1}", 0.05, 0.82], ["Q_{1}", 0.1, 0.64], ["Q_{1}", 0.3, 0.46], ["Q_{1}", 0.5, 0.28], ["Q_{1}", 0.78, 0.12]]
+
+[panels.c]
+title = "Catchment boundaries"
+foot = 0
+
+[[panels.c.parts]]
+kind = "placeholder"
+name = "Outlines of the catchments"
+top = 0
+height = 40
+
+[panels.d]
+title = "Map for 100 km² catchments"
+foot = 0
+
+[[panels.d.parts]]
+kind = "scene"
+top = 0
+height = 40
+arrows = [[-0.115, 0.5, -0.015, 0.5, "#c0392b"]]
+areas = [
+    { top = [[0, 1], [1, 1]], foot = [[0, 0], [1, 0]], color = "#fdf3d8", straight = true },
+    { top = [[0.0, 0.747], [0.271, 0.806], [0.481, 1.0]], foot = [[0.0, 0], [0.481, 0]], color = "#f9e0c5" },
+    { top = [[0.481, 1], [1, 1]], foot = [[0.481, 0], [1, 0]], color = "#f9e0c5", straight = true },
+    { top = [[0.0, 0.411], [0.4, 0.474], [0.561, 0.625], [0.658, 0.789], [0.819, 0.938], [0.965, 1.0]], foot = [[0.0, 0], [0.965, 0]], color = "#efc6b8" },
+    { top = [[0.965, 1], [1, 1]], foot = [[0.965, 0], [1, 0]], color = "#efc6b8", straight = true },
+    { top = [[0.545, 0.0], [0.723, 0.197], [1.0, 0.368]], foot = [[0.545, 0], [1.0, 0]], color = "#dfa9a6" },
+]
+lines = [
+    { points = [[0.0, 0.747], [0.271, 0.806], [0.481, 1.0]], color = "#c0392b", line = "smooth" },
+    { points = [[0.0, 0.411], [0.4, 0.474], [0.561, 0.625], [0.658, 0.789], [0.819, 0.938], [0.965, 1.0]], color = "#c0392b", line = "smooth" },
+    { points = [[0.545, 0.0], [0.723, 0.197], [1.0, 0.368]], color = "#c0392b", line = "smooth" },
+    { points = [[-0.14, 1.35], [-0.115, 1.35], [-0.115, 0.5], [-0.08, 0.5]], straight = true, color = "#c0392b", line = "smooth" },
+]
+symbols = [["Q_{100}", 0.08, 0.87], ["Q_{100}", 0.2, 0.56], ["Q_{100}", 0.5, 0.26], ["Q_{100}", 0.8, 0.08]]

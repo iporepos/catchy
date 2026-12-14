@@ -13,7 +13,8 @@ Each ``[panels.<letter>]`` has ``x`` and ``y`` axis tables, a ``series`` list
 and optionally ``title``, ``name`` (text inside the plot) and ``key``. A series
 has ``id``, ``data``, ``x``, ``y`` (columns), ``color`` (hex, or a name in
 ``[colors]``), ``line``, and optionally ``label``, ``where`` (column values to
-keep), ``x_date``, ``x_month``, ``dash``, ``straight``, ``fill`` and ``marker``.
+keep), ``x_date``, ``x_month``, ``dash``, ``straight``, ``fill``,
+``shade`` (opacity of a fill down to zero), ``shade_color``, ``marker`` and ``key_box`` (upright box in the key).
 
 A schematic series has ``points`` (a few control points) instead of ``data``.
 ``schematic = true`` in a panel gives open axes with arrows instead of a frame.
@@ -27,7 +28,13 @@ magenta border and is left for a manual drawing. A schematic panel is drawn by
 a function of the figure's own script, passed to :func:`build`; ``left`` reserves
 space for its symbols between the title's start and the frame, and ``foot`` below
 the frame. Any panel can
-set its own ``height``; the default is ``[figure] plot_height``.
+set its own ``height``; the default is ``[figure] plot_height``. A panel with
+``parts`` holds several plots or drawings, see :mod:`lib.parts`.
+
+``[figure] side_titles`` puts letters and titles left of the plots instead of above
+them, in a column with that much room (mm) for the titles, so that rows can sit close
+together (``[figure] row_gap``). ``head`` in a panel then reserves space above its row.
+This works for panels with ``parts``.
 
 Key functions
 -------------
@@ -45,7 +52,7 @@ import numpy as np
 import pandas as pd
 from lxml import etree
 
-from . import catalog, config as cfg, io, layout, plot
+from . import catalog, config as cfg, io, layout, parts, plot
 
 
 def to_year(values):
@@ -74,6 +81,11 @@ def read_series(s, config, style):
     :rtype: dict
     """
     color = style["colors"].get(s["color"], s["color"])
+    if "shade_color" in s:
+        s = {**s, "shade_color": style["colors"].get(s["shade_color"], s["shade_color"])}
+    if "points" in s and (s.get("straight") or s.get("marker") or s.get("fill")):
+        x, y = np.array(s["points"], float).T
+        return {**s, "x": x, "y": y, "color": color}
     if "points" in s:
         x, y = plot.sample_curve(s["points"])
         corners = [s["points"][i][0] for i in plot.get_corners(s["points"])]
@@ -101,6 +113,7 @@ def build(config, drawings=None):
     :type config: dict
     :param drawings: Functions drawing schematic panels, by panel letter. Each is
         called with the parent element, the panel table, the frame box and the style.
+        In a panel with ``parts`` they are drawn on top of these.
     :type drawings: dict or None
     :returns: Path of the SVG.
     :rtype: pathlib.Path
@@ -128,11 +141,20 @@ def build(config, drawings=None):
         ps["title_hang"] = 0
 
     drawings = drawings or {}
-    half = ps["frame_stroke"] / 2
+    for p in panels.values():
+        if "parts" in p:
+            p.setdefault("left", parts.get_left(p, style))
+            p.setdefault("foot", parts.get_foot(p, style))
+            p.setdefault("height", parts.get_height(p))
+    half, beside = ps["frame_stroke"] / 2, fig.get("side_titles", 0)
+    row_gap = fig.get("row_gap", canvas["row_gap"])
+    if beside and not all("parts" in p for p in panels.values()):
+        raise SystemExit(f"{fig['id']}: side_titles needs panels with parts")
     lefts = [ps["title_hang"] + p.get("left", 0) if "y" not in p else plot.left_block(p["y"], style) for p in panels.values()]
+    lefts = [left + beside for left in lefts]
     cells = layout.get_cells(grid, width, canvas["side"], canvas["column_gap"], lefts, half, fig.get("columns"))
     head = half
-    if lettered:
+    if lettered and not beside:
         head += (plot.ASCENT + plot.DESCENT) * ps["title_size"] + ps["letter_offset"]
 
     tops, feet, heights, y = [], [], [], canvas["top"]
@@ -140,11 +162,12 @@ def build(config, drawings=None):
         axes = [p["x"] for p, c in zip(panels.values(), cells) if c["row"] == row and "x" in p]
         foot = max(plot.xlabel_drop(a, style) + (plot.DESCENT * ps["axis_label_size"] if a["label"] else 0) for a in axes) if axes else 0
         foot = max([foot] + [p.get("foot", 0) for p, c in zip(panels.values(), cells) if c["row"] == row])
-        heights.append(max(p.get("height", fig["plot_height"]) for p, c in zip(panels.values(), cells) if c["row"] == row))
+        y += max(p.get("head", 0) for p, c in zip(panels.values(), cells) if c["row"] == row)
+        heights.append(max(p.get("height", fig.get("plot_height", 0)) for p, c in zip(panels.values(), cells) if c["row"] == row))
         tops.append(y + head)
         feet.append(foot)
-        y += head + heights[-1] + foot + canvas["row_gap"]
-    height = layout.even_height(y - canvas["row_gap"] + canvas["bottom"], canvas["height_step"])
+        y += head + heights[-1] + foot + row_gap
+    height = layout.even_height(y - row_gap + canvas["bottom"], canvas["height_step"])
 
     svg = etree.Element(f"{{{plot.NS}}}svg", nsmap={None: plot.NS}, version="1.1",
                         width=f"{width}mm", height=f"{height}mm", viewBox=f"0 0 {width} {height}")
@@ -152,12 +175,20 @@ def build(config, drawings=None):
     files = {}
     for (letter, panel), cell in zip(panels.items(), cells):
         box = (cell["frame_x"], tops[cell["row"]], cell["frame_width"], heights[cell["row"]])
-        if letter in drawings:
+        if letter in drawings or "parts" in panel:
             g = plot.add_group(root, f"plot-{letter}")
-            drawings[letter](g, panel, box, style)
-            if lettered:
+            if "parts" in panel:
+                parts.draw_parts(g, letter, panel, box, style, lambda s: read_series(s, config, style))
+            if letter in drawings:
+                drawings[letter](g, panel, box, style)
+            if beside:
+                # capitals start level with the top of the frame
+                level = box[1] - half + (plot.CAP + plot.DESCENT) * ps["title_size"] + ps["letter_offset"]
+                plot.add_title(g, letter, panel["title"], cell["x"], level, style)
+            elif lettered:
                 plot.add_title(g, letter, panel["title"], cell["x"], box[1] - half, style)
-            print(f"schematic: panel {letter}, drawn without data")
+            if "parts" not in panel:
+                print(f"schematic: panel {letter}, drawn without data")
             continue
         if panel.get("placeholder"):
             x, y = cell["x"] + ps["title_hang"], tops[cell["row"]] - half
@@ -173,7 +204,7 @@ def build(config, drawings=None):
         g = plot.draw_panel(root, letter, panel, series, box, cell["x"], style)
         if "key" in panel:
             key = panel["key"]
-            entries = [(s["label"], s["color"], s["line"], s.get("dash")) for s in series if s.get("label")]
+            entries = [(s["label"], s["color"], s["line"], s.get("dash"), s.get("key_box")) for s in series if s.get("label")]
             left = box[0] + half + ps["tick_length"] + 1 if key.get("side", "right") == "left" else None
             plot.draw_key(g, entries, box[0] + box[2] - half - 1, box[1] + half + 1 + key.get("down", 0),
                           style, left, key.get("columns", 1), key.get("header"))

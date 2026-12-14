@@ -88,3 +88,17 @@ storage = "#6b8e23"
 vegetation = "#3a8d3a"
 groundwater = "#7a5c3e"
 neutral = "#4d4d4d"
+# Canonical colours given by the user (2026-12-14). Eight digits: the last two are the opacity.
+# First used in C12-mtx-dynamics; the names above stay until the other figures are changed.
+soil = "#ede6e2"
+soil_line = "#483737"       # ground surface and outline of the soil
+bedrock = "#bab7c0"         # solid bedrock
+groundwater_fill = "#378bab61"
+groundwater_solid = "#3e7099"   # solid groundwater fill
+groundwater_line = "#28479f"    # standard water table line
+groundwater_added = "#3e709999"   # derived from groundwater_solid: water that an event adds above the old water table
+blue = "#28479f"            # generic blue, same as the water table line
+rain_line = "#6050bf"       # purple-blue, mostly for rain
+rain_fill = "#c6bbe274"
+flow_line = "#6a91c7"       # flow lines and open water
+flow_fill = "#376eab61"

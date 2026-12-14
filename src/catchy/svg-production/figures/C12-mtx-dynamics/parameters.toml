@@ -1,0 +1,270 @@
+# C12-mtx-dynamics: rainfall, outflow and water table during a hillslope experiment.
+# The plots on the right are approved; the 3D views are a first version (2026-12-14).
+# Size comes from the note. The note has no layout (2026-12-14); evaluated from the draft:
+# two moments on top of each other, each with a 3D view and three plots.
+
+[figure]
+id = "C12-mtx-dynamics"
+layout = "2R1C"
+
+# The 3D views use the data of the authors. The plots on the right do not yet: outflow traced by
+# trace.py, rain, moments and water table read by eye from the draft (approximate).
+# The section is as tall as the rain and flow plots together with their gap (asked for by the user).
+# The bedrock fill goes from the base down to the frame, 1.2 mm (0.624 m) below zero.
+# The groundwater fill goes on past the outer wells with the slope of the last two, down to the
+# base and to the toe; only the line between the wells is in the draft.
+# The dark red line marks the moment of the panel (black in the draft and "vertical black line" in
+# the caption; changed by the user so that it is not taken for an axis).
+# Rain and flow are in mm per hour, flow with zero on the frame, rain with
+# its zero line just above the ticks, so that the dry periods stay visible; they share one frame side, unit and date axis (asked for by the user).
+# The section has plain soil and groundwater fills instead of the soil moisture raster of the draft. The caption has three moments (a, b, c);
+# the draft only has the first and the last one.
+
+[trace]
+image = "chapter12/T0/C12-mtx-dynamics_T0.jpeg"
+# pixels of the two flow plots; the black line of the current time (skip) hides the curve, so
+# the gap of the first plot is filled from the second one
+[[trace.plots]]
+columns = [528, 887]
+rows = [105, 156]
+skip = [594, 603]
+day = [572.3, 4.0, 17.18]    # pixel, its day, pixels per day
+flow = [161.7, 41.8]         # pixel of zero, pixels per mm/h
+[[trace.plots]]
+columns = [534, 887]
+rows = [525, 576]
+skip = [644, 654]
+day = [576.6, 4.0, 17.1]
+flow = [581.5, 41.6]
+
+# Data of the authors (Minseok and Peter), used for the 3D views (make_data.py, figure.py)
+[wells]
+data = { file = "Chapter 12/Minseok_Peter_Fig12.12/Data(East)_export.xlsx", source = "authors" }
+# the first well has the name of the fourth one (3 m, -1.5 m); its values match the point at 1 m
+# of the draft, in the middle of the slope
+first = [1, 0]
+
+[view]
+data = { file = "Chapter 12/Minseok_Peter_Fig12.12/LEO-DEM.csv", source = "authors" }
+shape = [60, 24]          # rows along the slope (upper end first), columns across
+cell = 0.5                # m; taken from the 30 m of the slope
+datum = 4.0               # height of the terrain at which the base is zero, as in the draft
+soil = 1.0                # thickness of the soil (m)
+stretch = 3               # soil and water depths are drawn three times deeper ("x 3" in the draft)
+length = 30
+width = 11
+# no hanging layout here: the view runs under the panel letter to the edge (asked for by the user)
+left = 5.1                # mm to the left of the title
+# nothing of the view passes this width, so a clean rectangle can be cut around it (asked for by
+# the user); the labels of the plots on the right start 1 mm further
+space = 57.8              # mm
+foot = 7                  # mm used below the plots on the right, next to their axis labels
+margin_left = 5.95
+margin_right = 1.7        # for the last tick label
+margin_bottom = 3.4
+# directions on the page of 1 m down the slope, across it and upwards; measured from the draft
+axis_x = [14.5, 10.4]
+axis_y = [19.7, -8.8]
+axis_z = [0, -20.2]
+mesh = 1                  # m
+mesh_stroke = 0.1
+well_radius = 0.3
+note = ["Soil and water", "depths ×3"]
+x = { label = "Distance (m)", min = 0, max = 30, step = 10, at = 15, shift = [-4, 5] }
+y = { label = "Width (m)", min = -5, max = 5, step = 5, at = 0, shift = [0, 5.8] }
+z = { label = "Height (m)", min = 0, max = 8, step = 2, at = 4, shift = [-4, 0] }
+# canonical colours by name (style.toml); the end wall, the toe and the front of the water are
+# darker tones, the surface of the base is a lighter one
+colors = { soil = "soil", soil_end = "#e1d8d3", base = "#dddbe0", mesh = "#bab7c0", cut = "bedrock", cut_toe = "#a5a1ad", water = "groundwater_fill", water_face = "#3e709999", water_line = "groundwater_line", outline = "soil_line" }
+
+[panels.a]
+title = "After a rainfall pulse"
+left = 0
+[[panels.a.parts]]
+kind = "data"
+top = 0
+height = 9
+at = [0.42, 1]
+inset = 10.5
+name = "Rain"
+name_side = "right"
+now = 5.55
+now_color = "#8b1a1a"
+x = { label = "", min = 4, max = 22, step = 3, range = [1.3, 22.4], labels = ["", "", "", "", "", "", ""] }
+y = { label = "mm h^{−1}", label_down = 9.5, min = 0, max = 20, step = 10, range = [0, 27], pad = [1.5, 0] }
+[[panels.a.parts.series]]
+id = "rain"
+points = [[1.34, 0], [1.34, 0], [1.34, 12.5], [1.5, 12.5], [1.5, 0], [1.73, 0], [1.73, 12.5], [1.89, 12.5], [1.89, 0], [4.81, 0], [4.81, 12.5], [4.91, 12.5], [4.91, 0], [4.91, 0], [4.91, 25], [4.97, 25], [4.97, 0], [5.26, 0], [5.26, 12.5], [5.42, 12.5], [5.42, 0], [8.33, 0], [8.33, 12.5], [8.5, 12.5], [8.5, 0], [8.71, 0], [8.71, 12.5], [8.89, 12.5], [8.89, 0], [11.82, 0], [11.82, 12.5], [11.97, 12.5], [11.97, 0], [12.24, 0], [12.24, 12.5], [12.42, 12.5], [12.42, 0], [15.33, 0], [15.33, 12.5], [15.46, 12.5], [15.46, 0], [15.74, 0], [15.74, 12.5], [15.89, 12.5], [15.89, 0], [18.8, 0], [18.8, 12.5], [18.98, 12.5], [18.98, 0], [19.25, 0], [19.25, 12.5], [19.4, 12.5], [19.4, 0], [22.3, 0]]
+color = "rain_line"
+shade_color = "rain_fill"
+line = "smooth"
+straight = true
+[[panels.a.parts]]
+kind = "data"
+top = 10
+height = 9
+at = [0.42, 1]
+inset = 10.5
+name = "Flow"
+name_side = "right"
+now = 5.55
+now_color = "#8b1a1a"
+x = { label = "Days", min = 4, max = 22, step = 3, range = [1.3, 22.4] }
+y = { label = "", min = 0, max = 1, step = 0.5, labels = ["0", "", "1"], range = [0, 1.35], pad = [0, 0] }
+[[panels.a.parts.series]]
+id = "flow"
+data = { file = "flow_traced.csv", source = "derived" }
+x = "day"
+y = "flow_mm_h"
+color = "flow_line"
+shade_color = "flow_fill"
+line = "smooth"
+straight = true
+[[panels.a.parts]]
+kind = "data"
+top = 25.6
+height = 19
+at = [0.42, 1]
+inset = 10.5
+x = { label = "Distance (m)", min = 30, max = 0, step = -10 }
+y = { label = "Height (m)", min = 0, max = 8, step = 2, range = [0, 9], pad = [1.2, 0.5] }
+[[panels.a.parts.series]]
+id = "bedrock"
+points = [[30, 5.9], [18, 3.2], [0, 0.1], [0, -0.624], [30, -0.624]]
+color = "bedrock"
+line = "smooth"
+straight = true
+fill = true
+[[panels.a.parts.series]]
+id = "soil"
+points = [[30, 8.9], [20, 6.5], [0, 3.1], [0, 0.1], [18, 3.2], [30, 5.9]]
+color = "soil"
+line = "smooth"
+straight = true
+fill = true
+[[panels.a.parts.series]]
+id = "groundwater"
+points = [[23.75, 4.49], [17, 3.9], [13, 3.55], [7, 2.85], [3, 2.25], [1, 1.65], [0, 1.35], [0, 0.1], [18, 3.2]]
+color = "groundwater_fill"
+line = "smooth"
+straight = true
+fill = true
+[[panels.a.parts.series]]
+id = "outline"
+points = [[30, 8.9], [20, 6.5], [0, 3.1], [0, 0.1], [18, 3.2], [30, 5.9], [30, 8.9]]
+color = "soil_line"
+line = "detailed"
+straight = true
+[[panels.a.parts.series]]
+id = "table"
+points = [[17, 3.9], [13, 3.55], [7, 2.85], [3, 2.25], [1, 1.65]]
+color = "groundwater_line"
+line = "smooth"
+straight = true
+[[panels.a.parts.series]]
+id = "wells"
+points = [[17, 3.9], [13, 3.55], [7, 2.85], [3, 2.25], [1, 1.65]]
+color = "groundwater_line"
+line = "smooth"
+marker = true
+radius = 0.4
+
+[panels.b]
+title = "Before the next rainfall pulse"
+left = 0
+[[panels.b.parts]]
+kind = "data"
+top = 0
+height = 9
+at = [0.42, 1]
+inset = 10.5
+name = "Rain"
+name_side = "right"
+now = 8.27
+now_color = "#8b1a1a"
+x = { label = "", min = 4, max = 22, step = 3, range = [1.3, 22.4], labels = ["", "", "", "", "", "", ""] }
+y = { label = "mm h^{−1}", label_down = 9.5, min = 0, max = 20, step = 10, range = [0, 27], pad = [1.5, 0] }
+[[panels.b.parts.series]]
+id = "rain"
+points = [[1.34, 0], [1.34, 0], [1.34, 12.5], [1.5, 12.5], [1.5, 0], [1.73, 0], [1.73, 12.5], [1.89, 12.5], [1.89, 0], [4.81, 0], [4.81, 12.5], [4.91, 12.5], [4.91, 0], [4.91, 0], [4.91, 25], [4.97, 25], [4.97, 0], [5.26, 0], [5.26, 12.5], [5.42, 12.5], [5.42, 0], [8.33, 0], [8.33, 12.5], [8.5, 12.5], [8.5, 0], [8.71, 0], [8.71, 12.5], [8.89, 12.5], [8.89, 0], [11.82, 0], [11.82, 12.5], [11.97, 12.5], [11.97, 0], [12.24, 0], [12.24, 12.5], [12.42, 12.5], [12.42, 0], [15.33, 0], [15.33, 12.5], [15.46, 12.5], [15.46, 0], [15.74, 0], [15.74, 12.5], [15.89, 12.5], [15.89, 0], [18.8, 0], [18.8, 12.5], [18.98, 12.5], [18.98, 0], [19.25, 0], [19.25, 12.5], [19.4, 12.5], [19.4, 0], [22.3, 0]]
+color = "rain_line"
+shade_color = "rain_fill"
+line = "smooth"
+straight = true
+[[panels.b.parts]]
+kind = "data"
+top = 10
+height = 9
+at = [0.42, 1]
+inset = 10.5
+name = "Flow"
+name_side = "right"
+now = 8.27
+now_color = "#8b1a1a"
+x = { label = "Days", min = 4, max = 22, step = 3, range = [1.3, 22.4] }
+y = { label = "", min = 0, max = 1, step = 0.5, labels = ["0", "", "1"], range = [0, 1.35], pad = [0, 0] }
+[[panels.b.parts.series]]
+id = "flow"
+data = { file = "flow_traced.csv", source = "derived" }
+x = "day"
+y = "flow_mm_h"
+color = "flow_line"
+shade_color = "flow_fill"
+line = "smooth"
+straight = true
+[[panels.b.parts]]
+kind = "data"
+top = 25.6
+height = 19
+at = [0.42, 1]
+inset = 10.5
+x = { label = "Distance (m)", min = 30, max = 0, step = -10 }
+y = { label = "Height (m)", min = 0, max = 8, step = 2, range = [0, 9], pad = [1.2, 0.5] }
+[[panels.b.parts.series]]
+id = "bedrock"
+points = [[30, 5.9], [18, 3.2], [0, 0.1], [0, -0.624], [30, -0.624]]
+color = "bedrock"
+line = "smooth"
+straight = true
+fill = true
+[[panels.b.parts.series]]
+id = "soil"
+points = [[30, 8.9], [20, 6.5], [0, 3.1], [0, 0.1], [18, 3.2], [30, 5.9]]
+color = "soil"
+line = "smooth"
+straight = true
+fill = true
+[[panels.b.parts.series]]
+id = "groundwater"
+points = [[16.75, 2.985], [13, 2.8], [7, 2.2], [3, 1.7], [1, 1.3], [0, 1.1], [0, 0.1]]
+color = "groundwater_fill"
+line = "smooth"
+straight = true
+fill = true
+[[panels.b.parts.series]]
+id = "outline"
+points = [[30, 8.9], [20, 6.5], [0, 3.1], [0, 0.1], [18, 3.2], [30, 5.9], [30, 8.9]]
+color = "soil_line"
+line = "detailed"
+straight = true
+# the water table of panel a, for comparison (asked for by the user; not in the draft)
+[[panels.b.parts.series]]
+id = "previous"
+points = [[17, 3.9], [13, 3.55], [7, 2.85], [3, 2.25], [1, 1.65]]
+color = "groundwater_line"
+line = "detailed"
+straight = true
+dash = "0.6,0.8"
+[[panels.b.parts.series]]
+id = "table"
+points = [[17, 3.0], [13, 2.8], [7, 2.2], [3, 1.7], [1, 1.3]]
+color = "groundwater_line"
+line = "smooth"
+straight = true
+[[panels.b.parts.series]]
+id = "wells"
+points = [[17, 3.0], [13, 2.8], [7, 2.2], [3, 1.7], [1, 1.3]]
+color = "groundwater_line"
+line = "smooth"
+marker = true
+radius = 0.4

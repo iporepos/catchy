@@ -1,0 +1,74 @@
+# C12-mtx-clearing: streamflow of two paired catchments after forest clearing.
+# FIRST PASS (2026-12-14).
+# Size comes from the note. The note has no layout (2026-12-14); evaluated from the draft:
+# a map and, next to it, two time series on top of each other.
+
+[figure]
+id = "C12-mtx-clearing"
+layout = "1R2C"
+columns = [1, 1.35]
+
+# Author data for the streamflow; hues as in the draft. The map is left for later.
+
+[panels.a]
+title = "Catchments"
+placeholder = true
+
+[panels.b]
+title = "Annual streamflow"
+[[panels.b.parts]]
+kind = "data"
+top = 0
+height = 32
+key_left = true
+x = { label = "", min = 1974, max = 1998, step = 4 }
+y = { label = "Streamflow (mm year^{−1})", min = 0, max = 800, step = 200, range = [0, 830] }
+[[panels.b.parts.series]]
+id = "salmon"
+label = "Salmon (forest)"
+data = { file = "Chapter 12/Figure12-25-2_AnnualStreamflow_mm_SalmonAndWightsCatchments_AndDifference.csv", source = "authors" }
+x = "wy"
+y = "Salmon_mm_year"
+color = "#c0392b"
+line = "smooth"
+straight = true
+[[panels.b.parts.series]]
+id = "salmon-points"
+data = { file = "Chapter 12/Figure12-25-2_AnnualStreamflow_mm_SalmonAndWightsCatchments_AndDifference.csv", source = "authors" }
+x = "wy"
+y = "Salmon_mm_year"
+color = "#c0392b"
+line = "smooth"
+marker = true
+[[panels.b.parts.series]]
+id = "wights"
+label = "Wights (cleared)"
+data = { file = "Chapter 12/Figure12-25-2_AnnualStreamflow_mm_SalmonAndWightsCatchments_AndDifference.csv", source = "authors" }
+x = "wy"
+y = "Wights_mm_year"
+color = "#2a9d9d"
+line = "smooth"
+straight = true
+[[panels.b.parts.series]]
+id = "wights-points"
+data = { file = "Chapter 12/Figure12-25-2_AnnualStreamflow_mm_SalmonAndWightsCatchments_AndDifference.csv", source = "authors" }
+x = "wy"
+y = "Wights_mm_year"
+color = "#2a9d9d"
+line = "smooth"
+marker = true
+[[panels.b.parts]]
+kind = "data"
+top = 38
+height = 24
+name = "Wights minus Salmon"
+x = { label = "Year", min = 1974, max = 1998, step = 4 }
+y = { label = "Difference (mm year^{−1})", min = 0, max = 600, step = 200, range = [-40, 600] }
+[[panels.b.parts.series]]
+id = "difference"
+data = { file = "Chapter 12/Figure12-25-2_AnnualStreamflow_mm_SalmonAndWightsCatchments_AndDifference.csv", source = "authors" }
+x = "wy"
+y = "Difference"
+color = "neutral"
+line = "smooth"
+straight = true

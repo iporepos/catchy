@@ -343,3 +343,277 @@
 - Added `src/catchy/open_figure.py`: `--figure <name>` opens the canonical SVG from the vault in Inkscape; `--produced` also opens the one in `svg-production/outputs`. README entry added. No other code changed.
 - Names come from the figure notes, so SVG files without a note (old versions) are ignored. A name that is not found gives up to 5 close names, compared by the short name, and opens nothing.
 - Inkscape runs as a single program: when it is already open, new files appear as windows of the running session.
+
+## 2026-12-14 14:26 (svg-production: C11-mtx-phase with panels)
+
+- `C11-mtx-phase` rebuilt with layout 1R2C (M, 126 x 72 mm), asked for by the user: (a) in phase, (b) out of phase, as in the draft, the caption and the text. Same curves. The note still has layout 0; the override is in the figure's `.toml`. Frames moved right (0.36 and 0.22 mm) so the axis lines start exactly under the visible start of the titles. Approved on 2026-12-14 14:27.
+
+## 2026-12-14 15:07 (svg-production: symbols follow the book)
+
+- New rule in `svg-production/CLAUDE.md`: variable names come from the chapter's text and equations, even when the draft uses others. Every change is reported and noted in the figure's `.toml`.
+- `C11-mtx-pulse` keeps i and i0 for the flux (the draft has f and f0), confirmed by the user. Note added to its `.toml`; the figure did not change.
+
+## 2026-12-14 15:26 (svg-production: chapter 12, first pass)
+
+- First drafts of the eleven stand-by figures, not approved yet: `C12-mtx-` clearing (L, 1R2C), combination (M, 1R3C), connection (S, 3R1C), dynamics (M, 2R1C), interaction (M, 1R2C), response (S, 1R2C), routing (M, 3R1C), scale (L, 1R3C), sensitivity (M, 1R2C), stormflow (M, 2R2C), yearly (M, 2R1C). The notes have no layout; these were evaluated from the drafts.
+- Left as placeholders for later: clearing map, dynamics 3D views (and its moisture raster), scale 3D hillslope, stormflow map and nitrate raster.
+- New `lib/parts.py` draws panels made of several parts from the `.toml`; `lib/figure.py` calls it. Five concluded figures rebuilt identical.
+- Data: clearing and response from the authors; routing computed by its `make_data.py` and checked against Table 12.1; dynamics (`trace.py`) and stormflow read from the drafts, approximate.
+- For the authors: response data give months while the caption says 1 day; the routing outflow for 800 m folds over itself, "not strictly correct" in the text; dynamics has three moments in the caption and two in the draft; stormflow letters differ between text and draft, and its second water table has no label or date.
+- `C12-mtx-connectivity` and `C12-mtx-spring` are "pending plots", not included.
+
+## 2026-12-14 15:58 (svg-production: chapter 12, the two pending plots)
+
+- First drafts, asked for by the user, not approved yet: `C12-mtx-connectivity` (L, 1R2C, 172 x 88 mm) and `C12-mtx-spring` (M, 4R1C, 126 x 140 mm). Layouts evaluated from the drafts; their notes are still "pending plots". This replaces the last line of the 15:26 entry.
+- Interim data: no author files, so all curves are traced from the drafts by each figure's `trace.py` (approximate). In connectivity the saturation area from 12:00 to about 12:30 is a straight line, because the red arrow of the draft hides it.
+- Photos (two and four) are placeholders. Waiting for the authors: Dusan's help with connectivity; Muschalla's data, a photo from Graz and the period for spring (d).
+
+## 2026-12-14 16:00 (svg-production: C12-mtx-yearly at size S)
+
+- `C12-mtx-yearly` rebuilt at size S (83.5 x 70 mm, was M, 126 x 72 mm), asked for by the user, whose note now says S. Same curves, texts and layout. Not approved yet.
+
+## 2026-12-14 16:02 (svg-production: merged bars)
+
+- `C12-mtx-yearly`: the red series is now one stepped outline with a pale fill, resting on zero between the bars, like the earlier rain plots. Bars that nearly touch share an edge. Asked for by the user; same bar positions and heights.
+- Done in `lib/parts.py` (`pulses`), so the rain plots of `C12-mtx-scale` (c) changed the same way. No other figure uses it.
+
+## 2026-12-14 16:03 (svg-production: joined bars in scale and yearly)
+
+- `C12-mtx-scale` (c): rain redrawn as joined bars per event, as in the draft (clusters), each just before the flow peak it causes. Heights are schematic. Flow curves unchanged.
+- `C12-mtx-yearly`: the three close pairs that still had a thin gap are joined (bars moved by 0.005 to 0.009 of the time axis). Both asked for by the user; not approved yet.
+
+## 2026-12-14 16:03 (svg-production: approvals in chapter 12)
+
+- Approved by the user: `C12-mtx-yearly`, and the rain plots of `C12-mtx-scale` (c). The rest of scale is still a first draft, with the 3D hillslope (a) as a placeholder.
+
+## 2026-12-14 16:06 (svg-production: fills in the sections of C12-mtx-interaction)
+
+- `C12-mtx-interaction`, row A of both panels: pale brown for the soil, pale blue for the saturated zone below the water table, stronger blue for the stream and for the water the event adds (bank storage, recharge). Asked for by the user; not approved yet.
+- Left of the stream the saturated zone is drawn level with the initial stage (t_0); the draft shows no water table there.
+- `lib/parts.py`: areas of a scene accept `span`, which cuts them at two positions. combination, scale and sensitivity rebuilt identical.
+
+## 2026-12-14 16:10 (svg-production: C12-mtx-interaction approved)
+
+- `C12-mtx-interaction` approved by the user with the filled sections, as it is (no line from the "Bank storage" label to its wedge).
+
+## 2026-12-14 16:16 (svg-production: C12-mtx-routing revised)
+
+- `C12-mtx-routing` (M, 126 x 86 mm, was 104): the caption gives (a), (b), (c) to the rows, so they stay; the slope lengths are headings above the two columns. Plots closer, with shared axis labels; (b) lower (18 mm) and with 11 characteristic lines, one every 10 min of inflow.
+- The outflow no longer folds back in time, as the user asked about: it has the steep front (shock) described in the text, placed by conservation of volume (800 m: at 68.0 min, from 1 to 10.7; 160 m: at 25.6 min, from 1 to 2.6). The fold of the draft stays as a thin dashed line. Assumes the slope already carries the base flow before the start. Not approved yet.
+- For the authors: the text says the hydrograph in the figure is "not strictly correct", which now only holds for the dashed part.
+- `lib/plot.py`: empty tick labels write no text element. All other figures of chapter 12 and five of chapter 11 rebuilt.
+
+## 2026-12-14 16:24 (svg-production: front path in C12-mtx-routing)
+
+- `C12-mtx-routing` (b): path of the steep front added, asked for by the user. It forms at about 64 m and 16.7 min and reaches 800 m at 68.0 min. The characteristic lines stop where they meet it; in the draft they cross. One line added at 0 min (12 in total), to show slow water caught by the front.
+- Check in `make_data.py`: speed of the front at the outlet 0.294 m/s from its path, 0.295 m/s from conservation of water (160 m: 0.196 and 0.197). Not approved yet.
+- For the authors: the text says faster flow overtakes slower flow "for the hillslope of 800 m"; in (b) the lines now merge into the front. The caption does not mention the front.
+
+## 2026-12-14 16:27 (svg-production: side titles, C12-mtx-routing)
+
+- `C12-mtx-routing` (M, 126 x 72 mm, was 86): panel letters and titles now stand in a column left of the plots, and the three rows are 1 mm apart, asked for by the user. Plots narrower (45 mm each, were 55); legends shortened. Same curves. Not approved yet.
+- `lib/figure.py`: new `[figure] side_titles` and `row_gap`, and `head` in a panel, for panels with `parts`. The other twelve figures of chapter 12 and five of chapter 11 rebuilt identical.
+
+## 2026-12-14 16:31 (svg-production: C12-mtx-routing, crossing flow lines and fills)
+
+- `C12-mtx-routing` (M, 126 x 72 mm), asked for by the user: (b) is now "Propagation" (was "Characteristics"); both of its plots show the slope base (black, at 160 and 800 m), thin blue flow lines every 5 min of inflow that cross freely, and the steep front in navy on top. This replaces the dashed lines that stopped at the front.
+- Inflow and outflow have a light transparent fill down to zero. Plots 47 mm wide. Not approved yet.
+- For the authors: the caption says the characteristic lines are dashed; they are thin blue lines now. The only dashed line is the outflow without a front, in (c).
+- `lib/plot.py`: `shade` for a series; `lib/parts.py`: `key_down`. The other twelve figures of chapter 12 and five of chapter 11 rebuilt identical.
+
+## 2026-12-14 16:32 (svg-production: C12-mtx-routing approved)
+
+- `C12-mtx-routing` approved by the user. Open for the authors: the caption (dashed lines, no mention of the front) and the "not strictly correct" sentence in the text.
+
+## 2026-12-14 16:35 (svg-production: fills in stormflow and sensitivity)
+
+- `C12-mtx-stormflow` (a): soil in pale brown and groundwater in pale blue below the water table of 1 June, down to the frame. `C12-mtx-sensitivity`: soil, groundwater below the lower water table, and a stronger blue for the extra water below the higher one. Same colours as interaction. Asked for by the user; not approved yet.
+- `C12-mtx-sensitivity`: navy and teal replace the red and green of the draft, which neither caption nor text names. Navy is the intense or second storm, teal the weak or first one. All storms have a light transparent fill. A thin line marks the saturated length A in (b), a brace in the draft.
+- For the authors: the text says both storms of (a) have the same total depth; the draft does not draw them with equal areas, and neither does the figure.
+- `lib/sketch.py` and `lib/parts.py`: `shade` (opacity) for filled straight curves. The other figures of chapter 12 and five of chapter 11 rebuilt identical.
+
+## 2026-12-14 16:41 (svg-production: equal storms in C12-mtx-sensitivity)
+
+- `C12-mtx-sensitivity` (a): the long storm is lowered from 0.5 to 0.4156, so both storms have the same area (total depth), as the text says. Asked for by the user. The runoff p A (t_r - t_sat) stays larger for the intense storm, also as in the text. This settles the note to the authors of the previous entry.
+
+## 2026-12-14 16:42 (svg-production: bedrock in C12-mtx-sensitivity)
+
+- `C12-mtx-sensitivity`: light grey fill for the bedrock below both hillslopes, asked for by the user. Not approved yet.
+
+## 2026-12-14 16:43 (svg-production: bedrock in C12-mtx-stormflow)
+
+- `C12-mtx-stormflow` (a): light grey bedrock below the perched layer, as in sensitivity, asked for by the user. The groundwater fill now lies between the water table of 1 June and the bedrock.
+- Correction of the earlier entries: the brown line of the draft is read as the top of the bedrock (base of the perched layer), not as a second water table. It has no legend in the draft, and the water table thins out onto it upslope, as the text says for June. Drawn black. To be confirmed by the authors.
+- Labels "Flat" and "Steep" added to the two hillslopes, as in the draft; panel (d) uses the same names. Not approved yet.
+
+## 2026-12-14 16:44 (svg-production: C12-mtx-sensitivity approved)
+
+- `C12-mtx-sensitivity` approved by the user. The profile of `C12-mtx-stormflow` (a) is not approved yet.
+
+## 2026-12-14 16:47 (svg-production: location map in C12-mtx-stormflow)
+
+- `C12-mtx-stormflow` (b): the magenta placeholder is replaced by a minimal map of Australia: land, state borders and the site. No scale bar, north arrow, cities or state names. More can be added later; not approved yet.
+- Data: Natural Earth 1:50m states (already on disk), projected to Australian Albers (EPSG:3577). New `make_data.py` writes `map.csv` under `outputs/`; islands under 1500 km2 are left out. The real folder is in the figure's own git-ignored `parameters.local.toml` (`[map] root`).
+- Site at 31.833 S, 116.133 E, the locator given in chapter 12 (problem 4C). Red as the Susannah Brook circles in (d).
+- The map is drawn by the figure's `figure.py`; nothing changed in `lib/`.
+
+## 2026-12-14 16:50 (svg-production: base map in C12-mtx-stormflow)
+
+- `C12-mtx-stormflow` (b): the Natural Earth I base map (1:50m, land cover colours with shaded relief) replaces the flat grey land, asked for by the user. Projected like the outlines by `make_data.py` and embedded in the SVG as a JPEG, cut to the coast with a clip path.
+- `extent` in the figure's `parameters.toml`: `"land"` (current) or `"frame"`, which also shows the ocean and the neighbouring islands. Not approved yet.
+- A Windows variable `PROJ_LIB`, set by another program (VTP), breaks `rasterio` projections. `make_data.py` ignores it for its own run; the system setting is untouched.
+
+## 2026-12-14 16:50 (svg-production: whole-frame base map in C12-mtx-stormflow)
+
+- `C12-mtx-stormflow` (b): the user chose the base map over the whole frame (`extent = "frame"`), with ocean and neighbouring islands.
+
+## 2026-12-14 16:53 (svg-production: traced profile in C12-mtx-stormflow)
+
+- `C12-mtx-stormflow` (a): land surface, water table and bedrock are traced from the draft by the new `trace.py` (approximate; tables under `outputs/`), with a rounded stream channel from a few hand-set points. Checked as an overlay on the draft. Added "Shallow well" in the key and "Stream" with a dashed line at 0 m, as in the draft. Not approved yet.
+- Axis ticks of the draft are slightly uneven (up to 4 m along the slope); the outer ones are used. Wells moved by about 1 m to the same scale. Beyond about 115 m the draft hides the water table under the bedrock line; it is assumed to reach the bedrock at about 129 m.
+- `lib/plot.py` and `lib/figure.py`: `key_box = true` in a series draws an upright box in the key instead of a line. The other twelve figures of chapter 12 and five of chapter 11 rebuilt identical.
+
+## 2026-12-14 16:55 (svg-production: stormflow (a) and (b) approved)
+
+- `C12-mtx-stormflow`: the profile (a) and the map (b) are approved by the user. Panel (c), the nitrate raster, is next: same size as (a), because both share the distance axis.
+
+## 2026-12-14 17:00 (svg-production: nitrate raster in C12-mtx-stormflow)
+
+- `C12-mtx-stormflow` (c): the placeholder is replaced by the nitrate field, rebuilt from the colours of the draft by the new `trace_raster.py` (values in mg/L in `nitrate.npz` under `outputs/`, approximate). About 29% of the raster was under ink and is filled from its neighbours. Not approved yet.
+- Colour map `lapaz` (Crameri), reversed, chosen by the user; `cmap` in `parameters.toml` changes it. Colour bar with the geometry of `templates/maps.svg`, from 1 to 8 mg/L: the draft goes from 0 to 10 but has one colour above 7.75, so the arrows stand for lower and higher values.
+- Same frame and distance axis as (a). Zone names and limits redrawn as text and paths. The grey block of the draft is left empty (read as missing data) and its arrow is left out (not explained anywhere); both for the authors to confirm. The labels 1 Oct and 1 Nov continue the draft's scale.
+- The figure grows from 106 to 116 mm for the colour bar. No placeholders left in it. Nothing changed in `lib/` for this.
+
+## 2026-12-14 17:01 (svg-production: contours in C12-mtx-stormflow)
+
+- `C12-mtx-stormflow` (c): thin light grey contours every 1 mg/L from 2 to 8, asked for by the user. They are computed from the rebuilt values, slightly smoothed, not copied from the printed contours; levels, colour and width are in `parameters.toml`. Zone names moved a few metres to sit between them. Not approved yet.
+
+## 2026-12-14 17:03 (svg-production: stormflow (c) approved)
+
+- `C12-mtx-stormflow`: the nitrate raster (c) is approved by the user, as (a) and (b) before. Only (d), the removal plot, is still as in the first pass.
+
+## 2026-12-14 17:04 (svg-production: fills in C12-mtx-combination)
+
+- `C12-mtx-combination`: pale brown soil and light grey bedrock added to the three hillslopes, same colours as sensitivity and stormflow. Asked for by the user. Not approved yet.
+
+## 2026-12-14 17:05 (svg-production: C12-mtx-combination approved)
+
+- `C12-mtx-combination` approved by the user with two fixes: H_i ≈ 1 in (c), as in the book text, instead of the draft's ~, and the figure is 58 mm high instead of 60 (less empty space at the bottom).
+
+## 2026-12-14 17:06 (svg-production: more room in C12-mtx-combination (b))
+
+- `C12-mtx-combination` (b): the soil layer is thinner, so there are 6.2 mm above the land surface (2.9 before) and 4.8 mm of bedrock (2.4 before). Asked for by the user, who will add a tree by hand. Same figure height.
+
+## 2026-12-14 17:08 (svg-production: rain and flow merged in C12-mtx-dynamics)
+
+- `C12-mtx-dynamics`: in both panels the rain plot sits directly on the flow plot and they share the date axis; no date labels under the rain. Asked for by the user. They also share the unit (mm h^-1, missing before), have their names inside, and the line of the current time runs through both. Rain got its pale fill. The figure is 102 mm high instead of 110. Not approved yet.
+- `lib/parts.py`: `now` (strong vertical line) and `label_down` (shared y label) for data parts. The other twelve figures of chapter 12 and five of chapter 11 rebuilt identical.
+
+## 2026-12-14 17:10 (svg-production: rain, flow and snapshot line in C12-mtx-dynamics)
+
+- `C12-mtx-dynamics`, asked for by the user: the line of the moment shown is dark red (#8b1a1a) instead of black, so it is not taken for an axis; zero sits on the floor of the rain and flow plots, which are stretched to their largest values; rain has a thicker line (0.3) and both have a fill. The flow plot is taller, so the figure is 108 mm high. Not approved yet.
+- For the authors: the caption says "the vertical black line indicates the time in the experiment"; it must become dark red.
+- `lib/plot.py`: `pad` in a y axis replaces the inner padding below and above. `lib/parts.py`: `now_color`. Eleven other figures of chapter 12 and five of chapter 11 rebuilt identical; `C12-mtx-connectivity` differs only by rounding in the fourth decimal (0.0001 mm).
+
+## 2026-12-14 17:11 (svg-production: equal rain and flow plots in C12-mtx-dynamics)
+
+- `C12-mtx-dynamics`, asked for by the user: rain and flow plots have the same height (9 mm), the 0.5 tick of the flow keeps no label, and the rain plot has no padding below zero, so the white gridline no longer crosses the ticks. The figure is back to 102 mm. Not approved yet.
+
+## 2026-12-14 17:13 (svg-production: zero floor of the rain in C12-mtx-dynamics)
+
+- `C12-mtx-dynamics`: the zero line of the rain is visible again, 1.5 mm above the frame and clear of the ticks. This is what the user meant, and it replaces the zero padding of the previous entry. Not approved yet.
+
+## 2026-12-14 17:14 (svg-production: gap and soil fill in C12-mtx-dynamics)
+
+- `C12-mtx-dynamics`, asked for by the user: 1 mm between the rain and flow plots, same plot sizes and figure height, so the date label is closer to the section. The section is soil (#efe6da) above the water table and groundwater (#d2e2f1) below it. Past the outer wells the groundwater fill is extrapolated with the slope of the last two wells; the line itself stops at the wells, as in the draft. Not approved yet.
+
+## 2026-12-14 17:16 (svg-production: water table line and height axis in C12-mtx-dynamics)
+
+- `C12-mtx-dynamics`, asked for by the user: the water table is a line of 0.3 mm (was 0.4) without dots, and the height axis goes from 0 to 6 m (was 0 to 9), which cuts the upper part of the hillslope from 17 m upslope. Trial, not approved yet.
+
+## 2026-12-14 17:17 (svg-production: taller section with bedrock in C12-mtx-dynamics)
+
+- `C12-mtx-dynamics`, asked for by the user: the water table plot is 19 mm high, the same as the rain and flow plots together with their gap; the full hillslope is shown again (replaces the cut at 6 m); the area below the base has the bedrock fill (#d6d4d1) down to the frame. The figure is 116 mm high. Not approved yet.
+- For the authors: the Landscape Evolution Observatory is a built hillslope, so what lies under its soil is the base of the structure, not natural bedrock.
+
+## 2026-12-14 17:19 (svg-production: small dots and previous water table in C12-mtx-dynamics)
+
+- `C12-mtx-dynamics`, asked for by the user: the dots of the wells are back, smaller (radius 0.4 mm instead of 0.6), and panel (b) shows the water table of panel (a) as a thin dashed line (0.2 mm). The dashed line is not in the draft, so the caption should mention it. Not approved yet.
+- `lib/plot.py`: optional `radius` (mm) for series with `marker`. The other twelve figures of chapter 12 and five of chapter 11 rebuilt identical.
+
+## 2026-12-14 17:26 (svg-production: 3D water table views in C12-mtx-dynamics)
+
+- `C12-mtx-dynamics`: plots on the right approved by the user. The two placeholders are replaced by 3D views drawn as paths from the authors' data (folder `Chapter 12/Minseok_Peter_Fig12.12`, named by the user): terrain grid `LEO-DEM.csv` (60 x 24 cells) and 15 wells in `Data(East)_export.xlsx`. `make_data.py` takes the wells at the two marked moments (5 December 09:15, 8 December 08:00). First version, not approved yet.
+- As in the draft, soil and water depths are drawn three times deeper; checked against the data (soil 1 m, drawn as 3 m). The section on the right has the same stretch, without saying so.
+- The table also has the measured rain and discharge per minute and the soil moisture sensors. The traced flow differs 0.015 mm/h on average from the measured one. The red lines (day 5.55 and 8.27) were read from the draft; the marked moments are day 5.39 and 8.33.
+- For the authors: the first well has the same name as the fourth (3 m, -1.5 m); placed at 1 m, 0 m because its values match that point of the draft.
+- `lib/figure.py`: a drawing function can be added to a panel with `parts`. The other twelve figures of chapter 12 and five of chapter 11 rebuilt identical.
+
+## 2026-12-14 17:30 (svg-production: larger 3D views in C12-mtx-dynamics)
+
+- `C12-mtx-dynamics`: the 3D views are 16 % larger and run to the left edge of the figure, under the panel letter (no hanging layout for them; asked for by the user, who is happy with the data and the result). Figure size unchanged, 126 x 116 mm.
+- The user will give the colours of the 3D views later; they are all in `colors` under `[view]` in the figure's `parameters.toml`.
+
+## 2026-12-14 17:34 (svg-production: canonical bedrock colour)
+
+- Canonical bedrock colour given by the user: #bab7c0, stored as `bedrock` in `style.toml`. Applied in `C12-mtx-dynamics`: section and side of the 3D block; the base surface (#dddbe0) and the toe (#a5a1ad) are lighter and darker tones of it. Other figures unchanged.
+
+## 2026-12-14 17:34 (svg-production: canonical colours)
+
+- Canonical colours given by the user, stored in `style.toml` `[colors]`: soil #ede6e2, soil_line #483737, groundwater_fill #378bab at 38 %, groundwater_line #3e7099, blue (generic) #28479f, rain_line #6050bf, rain_fill #c6bbe2 at 45 %, flow_line (and open water) #6a91c7, flow_fill #376eab at 38 %. The user listed #3e7099 as a second "groundwater fill"; taken as the line.
+- Applied in `C12-mtx-dynamics` only. The old names (rain, streamflow, groundwater) and the other figures keep their colours until the user asks.
+- `lib/plot.py`: fills with eight digits carry their opacity, and `shade_color` gives the fill under a line its own colour. The other twelve figures of chapter 12 and five of chapter 11 rebuilt identical.
+
+## 2026-12-14 17:38 (svg-production: canonical colours in chapter 12)
+
+- The canonical colours are now in all chapter 12 figures, and recorded as a rule in `svg-production/CLAUDE.md` (asked for by the user). Only colours changed, except in `C12-mtx-interaction` and `C12-mtx-sensitivity`: their water areas were cut to meet at the edges, because the new fills are transparent.
+- `groundwater_added` (#3e7099 at 60 %) is derived, not given by the user: water that an event adds above the old water table. In `C12-mtx-response` the four levels are tones of the groundwater line. In `C12-mtx-spring` (d) the areas are opaque versions.
+- Kept: red, green and blue hues named in the caption of `C12-mtx-yearly`; red and teal of `C12-mtx-clearing`; teal of `C12-mtx-sensitivity`; purple inflow of `C12-mtx-routing` (it is not rain); nitrate colours and red site in `C12-mtx-stormflow`.
+- `lib/parts.py`: fills may be colour names, hatches take the colour of their line, water table triangles use `groundwater_line`. Five chapter 11 figures rebuilt identical.
+- `C12-mtx-dynamics`, asked for by the user: date axis label is "Days"; everything of the 3D views stays left of 58.1 mm, 1 mm clear of the plots on the right, so a clean rectangle can be cut around them (views 2 % smaller).
+
+## 2026-12-14 17:40 (svg-production: water table line corrected)
+
+- The user corrected the groundwater colours: #28479f is the standard water table line (`groundwater_line`), and #3e7099 is the solid groundwater fill (`groundwater_solid`). This replaces the earlier reading of #3e7099 as the line. Applied in all chapter 12 figures with groundwater; `C12-mtx-response` uses tones of the new blue, the seepage area in `C12-mtx-spring` (d) the solid fill.
+
+## 2026-12-14 17:41 (svg-production: flow fill in C12-mtx-spring)
+
+- `C12-mtx-spring`, asked for by the user: the flow of the three springs (a to c) has the canonical flow fill down to zero. Not approved yet.
+
+## 2026-12-14 17:41 (svg-production: fills in C12-mtx-connection)
+
+- `C12-mtx-connection`, asked for by the user: both recharge curves are filled down to the zero floor, (b) with its own green at the opacity of the canonical fills, (c) with the canonical groundwater fill. Not approved yet.
+
+## 2026-12-14 17:42 (svg-production: zero gap kept)
+
+- Decided by the user: `C12-mtx-spring` keeps the gap between zero and the frame, also with the fills.
+
+## 2026-12-14 17:43 (svg-production: side titles in C12-mtx-spring)
+
+- `C12-mtx-spring`, asked for by the user: letters and titles stand left of the plots (`side_titles`, as in `C12-mtx-routing`), rows 1 mm apart. Height 110 mm instead of 140; plots keep their 24 mm height but are narrower, photo areas 26 x 24.2 mm instead of 32 x 24.2.
+- Follows from that: (a) to (c) share the month labels below (c), and the key of (d) is stacked because three columns no longer fit. Not approved yet.
+
+## 2026-12-14 17:44 (svg-production: months in every panel of C12-mtx-spring)
+
+- `C12-mtx-spring`, asked for by the user: (a), (b) and (c) each have their own month labels again. This replaces the shared labels below (c).
+
+## 2026-12-14 17:46 (svg-production: fills in C12-mtx-connectivity)
+
+- `C12-mtx-connectivity`, asked for by the user: the three series of (a) are filled down to zero with the canonical rain, groundwater and flow fills. Not approved yet.
+
+## 2026-12-14 17:47 (svg-production: no fill under the cumulative curve)
+
+- `C12-mtx-connectivity`, asked for by the user: the cumulative precipitation has no fill; saturation area and runoff keep theirs.
+
+## 2026-12-14 18:06 (svg-production: flow fill in C12-mtx-scale)
+
+- `C12-mtx-scale`, asked for by the user: the three flow curves of (c) are filled down to zero with the canonical flow fill. Not approved yet.
+
+## 2026-12-14 19:23 (svg-production: first pass of chapter 13)
+
+- New rule given by the user: a missing `size` is decided by us. S: one topic, small components, simple curves. M: the most common, several panels without much detail. L: mostly horizontal, with a lot of information, never for two simple themes. Recorded in `svg-production/CLAUDE.md`, section 4.
+- First pass of the 12 stand-by figures, none approved yet. Sizes decided: S `basinschematic`, `puzzle`; M `convolution`, `exchange`, `nesting`, `nonlinearity`, `resonance`, `skewness`, `structures`; L `coarsegraining`. From the notes: M `continuum`, L `hysteresis`.
+- Placeholders for complex panels (asked for by the user): `coarsegraining` (a) and (b, with its five small plots in place), `continuum` (c), `convolution` (a) and (b), `nesting` (a), `structures` plan views in (a) and (b).
+- Curves are computed by each figure's `make_data.py` with the new `lib/synthetic.py`, so that panels agree (same storms, same volumes). `convolution` uses the book's numbers and the c_k (0.14 m/s) and D (1.98 m2/s) recovered from the authors' fitted distribution at 590 m; the base of the hillslope triangle (7500 s) is assumed. `nesting` and `puzzle` are invented series until there are measurements.
+- Symbols changed to the book's: p (draft P or i), C_Q and P_d (r_c, P), u_h and f_c (Q), u_c (u_f), T_r (T).
+- `lib/parts.py`: `dots`, `markers`, `arrows`, `areas` between curves and curves from derived data. Chapter 12 (13 figures) and five chapter 11 figures rebuilt identical.

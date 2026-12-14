@@ -1,0 +1,157 @@
+# C13-mtx-convolution: rainfall, hillslope and channel responses combined by convolution.
+# FIRST PASS (2026-12-14).
+# The note has no size and no layout (2026-12-14). Size M: six panels in two columns. Layout from the
+# draft and caption: (a) and (b) drawings, (c) and (d) inputs, (e) and (f) responses.
+
+[figure]
+id = "C13-mtx-convolution"
+size = "M"
+layout = "3R2C"
+
+# Computed by make_data.py with the numbers of the chapter. c_k and D are those behind the authors'
+# fitted distribution at 590 m (Figure13-16-2_EstimatedDistributions.csv), recovered exactly.
+# ESTIMATED: the hillslope response u_h is a symmetric triangle; the book gives only its time to
+# peak (3750 s), so its base of 7500 s is an assumption.
+# u_n,distrib rises above the plot in the first seconds (inflow right at the outlet); it is cut there.
+# The unit hydrographs and the flow have different units, so they get a plot each (one in the draft).
+
+[derive]
+celerity = 0.14          # m/s
+dispersion = 1.98        # m2/s
+length = 590             # m, channel
+area = 177000            # m2
+blocks = [4, 2, 3]       # mm in 10 minutes each
+peak = 3750              # s, 150 m at 0.04 m/s
+
+[panels.a]
+title = "Concentrated inflow"
+foot = 0
+
+[[panels.a.parts]]
+kind = "placeholder"
+name = "Channel with upstream inflow"
+top = 0
+height = 28
+
+[panels.b]
+title = "Distributed inflow"
+foot = 0
+
+[[panels.b.parts]]
+kind = "placeholder"
+name = "Hillslopes along the channel"
+top = 0
+height = 28
+
+[panels.c]
+title = "Upstream inflow"
+
+[[panels.c.parts]]
+kind = "data"
+top = 0
+height = 16
+x = { label = "", min = 0, max = 4, step = 1 }
+y = { label = "Flow (m^{3} s^{−1})", min = 0, max = 1, step = 0.5, decimals = 1, range = [0, 1.25] }
+[[panels.c.parts.series]]
+id = "inflow"
+data = { file = "inputs.csv", source = "derived" }
+x = "t"
+y = "inflow"
+color = "flow_line"
+line = "smooth"
+shade_color = "flow_fill"
+straight = true
+
+[panels.d]
+title = "Rainfall excess"
+
+[[panels.d.parts]]
+kind = "data"
+top = 0
+height = 16
+x = { label = "", min = 0, max = 4, step = 1 }
+y = { label = "Rain (mm)", min = 0, max = 4, step = 2, range = [0, 4.2] }
+[[panels.d.parts.series]]
+id = "rain"
+data = { file = "inputs.csv", source = "derived" }
+x = "t"
+y = "rain"
+color = "rain_line"
+line = "smooth"
+shade_color = "rain_fill"
+straight = true
+
+[panels.e]
+title = "Channel response"
+
+[[panels.e.parts]]
+kind = "data"
+top = 0
+height = 18
+x = { label = "", min = 0, max = 4, step = 1, labels = ["", "", "", "", ""] }
+y = { label = "10^{−3} s^{−1}", min = 0, max = 0.4, step = 0.2, decimals = 1, range = [0, 0.5] }
+[[panels.e.parts.series]]
+id = "un"
+data = { file = "response.csv", source = "derived" }
+x = "t"
+y = "un_conc"
+color = "neutral"
+line = "smooth"
+label = "u_{n,conc}"
+
+[[panels.e.parts]]
+kind = "data"
+top = 19.2
+height = 18
+x = { label = "Time (h)", min = 0, max = 4, step = 1 }
+y = { label = "Flow (m^{3} s^{−1})", min = 0, max = 0.6, step = 0.3, decimals = 1, range = [0, 0.75] }
+[[panels.e.parts.series]]
+id = "flow"
+data = { file = "response.csv", source = "derived" }
+x = "t"
+y = "q_conc"
+color = "flow_line"
+line = "smooth"
+shade_color = "flow_fill"
+
+[panels.f]
+title = "Hillslope and channel response"
+
+[[panels.f.parts]]
+kind = "data"
+top = 0
+height = 18
+x = { label = "", min = 0, max = 4, step = 1, labels = ["", "", "", "", ""] }
+y = { label = "10^{−3} s^{−1}", min = 0, max = 0.4, step = 0.2, decimals = 1, range = [0, 0.5] }
+[[panels.f.parts.series]]
+id = "un"
+data = { file = "response.csv", source = "derived" }
+x = "t"
+y = "un_dist"
+color = "neutral"
+line = "smooth"
+label = "u_{n,distrib}"
+[[panels.f.parts.series]]
+id = "uh"
+data = { file = "response.csv", source = "derived" }
+x = "t"
+y = "uh"
+color = "#2f9467"
+line = "smooth"
+label = "u_{h,distrib}"
+straight = true
+
+[[panels.f.parts]]
+kind = "data"
+top = 19.2
+height = 18
+x = { label = "Time (h)", min = 0, max = 4, step = 1 }
+y = { label = "Flow (m^{3} s^{−1})", min = 0, max = 0.6, step = 0.3, decimals = 1, range = [0, 0.75] }
+[[panels.f.parts.series]]
+id = "flow"
+data = { file = "response.csv", source = "derived" }
+x = "t"
+y = "q_dist"
+color = "flow_line"
+line = "smooth"
+shade_color = "flow_fill"

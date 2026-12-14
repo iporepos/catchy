@@ -1,0 +1,137 @@
+# C12-mtx-scale: scale context: hillslope, vertical column and temporal scales.
+# FIRST PASS (2026-12-14).
+# Size comes from the note. The note has no layout (2026-12-14); evaluated from the draft:
+# three parts side by side, (a), (b) and (c).
+
+[figure]
+id = "C12-mtx-scale"
+layout = "1R3C"
+
+# SCHEMATIC, no data. The hillslope of (a) is a 3D drawing, left for later. Symbols follow the
+# book: p for rainfall and i for infiltration (the draft has P and f).
+
+[panels.a]
+title = "Hillslope"
+placeholder = true
+
+[panels.b]
+title = "Vertical column"
+[[panels.b.parts]]
+kind = "scene"
+top = 0
+height = 50.8
+texts = [["Groundwater", 0.3, 0.045]]
+symbols = [["p", 0.28, 0.93, "end"], ["e_{c}", 0.52, 0.94, "end"], ["e_{s}", 0.6, 0.94], ["e_{t}", 0.74, 0.94], ["S_{c}, S_{sn}", 0.46, 0.79, "middle"], ["p' + M", 0.33, 0.7], ["F", 0.52, 0.635, "middle"], ["q_{s}", 0.86, 0.745, "middle"], ["i", 0.42, 0.54], ["θ", 0.5, 0.38, "bar"], ["r_{mp}", 0.26, 0.155, "end"], ["r_{g}", 0.47, 0.155], ["L", 0.09, 0.4]]
+tables = [[0.1, 0.115]]
+areas = [{ top = [[0, 0.115], [1, 0.115]], foot = [[0, 0], [1, 0]], color = "groundwater_fill", straight = true }]
+boxes = [
+    [0.24, 0.75, 0.72, 0.85, "#2f9467", "#ffffff"],
+    [0.24, 0.61, 0.72, 0.68, "#2f9467", "#ffffff"],
+    [0.24, 0.2, 0.72, 0.57, "soil_line", "soil"],
+]
+lines = [
+    { points = [[0, 0.68], [0.24, 0.68]], color = "soil_line", line = "smooth", straight = true, hatch = true },
+    { points = [[0.72, 0.68], [1, 0.68]], color = "soil_line", line = "smooth", straight = true, hatch = true },
+    { points = [[0, 0.115], [1, 0.115]], color = "groundwater_line", line = "strong", straight = true },
+    { points = [[0.28, 0.6], [0.28, 0.16]], color = "flow_line", line = "smooth", dash = "0.9,0.9", straight = true },
+]
+arrows = [
+    [0.3, 0.98, 0.3, 0.86, "rain_line"],
+    [0.31, 0.76, 0.31, 0.665, "flow_line"],
+    [0.4, 0.625, 0.4, 0.5, "flow_line"],
+    [0.45, 0.24, 0.45, 0.125, "flow_line"],
+    [0.28, 0.16, 0.28, 0.125, "flow_line"],
+    [0.54, 0.82, 0.54, 0.98, "evaporation"],
+    [0.58, 0.645, 0.58, 0.98, "evaporation"],
+    [0.68, 0.45, 0.68, 0.98, "evaporation"],
+    [0.74, 0.715, 0.98, 0.715, "flow_line"],
+    [0.78, 0.06, 0.98, 0.06, "flow_line"],
+    [0.06, 0.4, 0.06, 0.6, "#4d4d4d"],
+    [0.06, 0.32, 0.06, 0.125, "#4d4d4d"],
+]
+
+# Rain: joined bars for each event, as in the draft, just before the flow peak they cause.
+[panels.c]
+title = "Temporal scales"
+foot = 2.8
+[[panels.c.parts]]
+kind = "plot"
+top = 0.0
+height = 14.4
+at = [0, 0.5]
+inset = 0
+names = ["", "p"]
+name = "Event"
+[[panels.c.parts.curves]]
+pulses = [[0.36, 0.2], [0.4, 0.55], [0.44, 0.9], [0.48, 0.35]]
+width = 0.04
+color = "rain_line"
+line = "detailed"
+fill = "rain_fill"
+[[panels.c.parts]]
+kind = "plot"
+top = 0.0
+height = 14.4
+at = [0.5, 1]
+inset = 3.4
+names = ["", "Q"]
+
+[[panels.c.parts.curves]]
+points = [[0, 0.03], [0.35, 0.03], [0.42, 0.15], [0.5, 0.82], [0.58, 0.4], [0.7, 0.14], [0.85, 0.05], [1, 0.03]]
+color = "flow_line"
+fill = "flow_fill"
+line = "smooth"
+[[panels.c.parts]]
+kind = "plot"
+top = 18.2
+height = 14.4
+at = [0, 0.5]
+inset = 0
+names = ["", "p"]
+name = "Multiple events"
+[[panels.c.parts.curves]]
+pulses = [[0.16, 0.2], [0.185, 0.5], [0.21, 0.25], [0.375, 0.1], [0.4, 0.22], [0.57, 0.18], [0.595, 0.42], [0.62, 0.15], [0.8, 0.28], [0.825, 0.68], [0.85, 0.36], [0.875, 0.14]]
+width = 0.025
+color = "rain_line"
+line = "detailed"
+fill = "rain_fill"
+[[panels.c.parts]]
+kind = "plot"
+top = 18.2
+height = 14.4
+at = [0.5, 1]
+inset = 3.4
+names = ["", "Q"]
+
+[[panels.c.parts.curves]]
+points = [[0, 0.06], [0.18, 0.06], [0.24, 0.55], [0.32, 0.14], [0.4, 0.1], [0.44, 0.42], [0.52, 0.13], [0.6, 0.11], [0.65, 0.54], [0.76, 0.2], [0.83, 0.12], [0.88, 0.85], [0.94, 0.4], [1, 0.2]]
+color = "flow_line"
+fill = "flow_fill"
+line = "smooth"
+[[panels.c.parts]]
+kind = "plot"
+top = 36.4
+height = 14.4
+at = [0, 0.5]
+inset = 0
+names = ["t", "p"]
+name = "Year"
+[[panels.c.parts.curves]]
+pulses = [[0.07, 0.18], [0.09, 0.34], [0.11, 0.6], [0.13, 0.28], [0.15, 0.14], [0.17, 0.22], [0.19, 0.44], [0.21, 0.5], [0.23, 0.2], [0.25, 0.12], [0.27, 0.3], [0.29, 0.36], [0.31, 0.16], [0.33, 0.08], [0.43, 0.15], [0.45, 0.08], [0.55, 0.1], [0.57, 0.18], [0.68, 0.14], [0.7, 0.3], [0.72, 0.68], [0.74, 0.4], [0.76, 0.2], [0.78, 0.1], [0.8, 0.18], [0.82, 0.3], [0.84, 0.22], [0.86, 0.08], [0.92, 0.15]]
+width = 0.02
+color = "rain_line"
+line = "detailed"
+fill = "rain_fill"
+[[panels.c.parts]]
+kind = "plot"
+top = 36.4
+height = 14.4
+at = [0.5, 1]
+inset = 3.4
+names = ["t", "Q"]
+
+[[panels.c.parts.curves]]
+points = [[0, 0.12], [0.1, 0.2], [0.14, 0.5], [0.18, 0.3], [0.24, 0.62], [0.28, 0.3], [0.33, 0.46], [0.4, 0.16], [0.5, 0.08], [0.6, 0.06], [0.7, 0.07], [0.76, 0.1], [0.81, 0.72], [0.86, 0.4], [0.91, 0.5], [1, 0.22]]
+color = "flow_line"
+fill = "flow_fill"
+line = "smooth"

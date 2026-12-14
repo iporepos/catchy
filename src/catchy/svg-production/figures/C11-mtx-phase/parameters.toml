@@ -1,17 +1,17 @@
 # C11-mtx-phase: precipitation and available energy in phase and out of phase.
-# size and layout come from the note (M, 0 on 2026-12-14): no letters or titles.
 # SCHEMATIC, no data: shapes read from the authors' sketch. The caption fixes one colour: red
 # lines are the effect of deforestation. The reference (with trees) is blue, as in the sketch.
 
 [figure]
 id = "C11-mtx-phase"
-plot_height = 70.4
+# The note has layout 0; panels asked for in chat (2026-12-14). Two, because the draft, the
+# caption and the text all have (a) in phase and (b) out of phase. Size M comes from the note.
+layout = "1R2C"
+plot_height = 64.2      # four rows of 14.25 and three gaps of 2.4
 
-[panels.a]
-left = 3.7
-column_gap = 7.4
-heading = 2.95
-row = 14.4
+# settings shared by both panels
+[shared]
+row = 14.25
 row_gap = 2.4
 end = 18               # months; the energy is a yearly cosine with its maximum at 0 and 12
 trees = "#1f6fb4"
@@ -20,8 +20,10 @@ rain_pale = "#dcdcf6"
 trees_pale = "#d2e2f1"
 removed_pale = "#f3d9d5"
 
-[[panels.a.columns]]
-name = "In phase"
+[panels.a]
+title = "In phase"
+left = 0.36             # puts the axis line exactly under the visible start of the title
+foot = 2.6              # space for the time symbol below
 # Rain and recharge: [start month, values every half month]. Moisture: curve through [month, value].
 # Both recharge lists share their starts; where recharge does not change, blue covers red.
 rain = [[0.0, [0.7, 0.92, 0.78, 1.0, 0.9, 0.5, 0.22, 0.3, 0.55, 0, 0.12, 0, 0.1]], [9.5, [0.15, 0.42, 0.68, 1.0, 0.6, 0.9, 0.55, 0.66, 0.32, 0.2]]]
@@ -31,8 +33,10 @@ recharge = [[1.0, [0, 0.28, 0.12, 0, 0, 0, 0]], [7.5, [0, 0, 0.08, 0]], [11.0, [
 recharge_removed = [[1.0, [0.3, 0.78, 0.4, 0, 0.24, 0.16, 0.08]], [7.5, [0.38, 0.18, 0.2, 0.1]], [11.0, [0.18, 0.34, 0.5, 0.62, 0.46, 0.24, 0.12]]]
 notes = [["Trees removed", 13.4, 0.72]]
 
-[[panels.a.columns]]
-name = "Out of phase"
+[panels.b]
+title = "Out of phase"
+left = 0.22             # same; "O" starts closer to its origin than "I"
+foot = 2.6
 rain = [[4.0, [0.2, 0.26, 0.45, 0.6, 0.76, 1.0, 0.66, 0.5, 0.2, 0.14, 0.28, 0.1]], [15.5, [0.14, 0.26, 0.44, 0.6, 0.72]]]
 moisture = [[0, 0.2], [1.5, 0.42], [3.2, 0.66], [4.2, 0.7], [8.8, 0.7], [10.2, 0.42], [11.4, 0.16], [12.2, 0.1], [13.4, 0.1], [14.4, 0.34], [15.4, 0.68], [16.0, 0.74], [18, 0.74]]
 removed = [[0, 0.28], [1.2, 0.5], [2.4, 0.68], [3.2, 0.7], [9.6, 0.7], [10.8, 0.48], [12.0, 0.2], [12.8, 0.11], [13.2, 0.12], [14.0, 0.36], [15.0, 0.7], [15.6, 0.74], [18, 0.74]]

@@ -2,7 +2,8 @@
 # size and layout come from the note (M, 0 on 2026-12-14): no letters or titles.
 # SCHEMATIC, no data, meant as a base for manual editing. The curves are computed with Eqs.
 # 11.44 to 11.53: moisture falls linearly in time, flux falls linearly with depth, and the
-# pulse keeps its thickness d. Depth is relative to the critical depth zc.
+# pulse keeps its thickness d. Symbols follow the book: i and i0 for the flux (the sketch has
+# f and f0; kept as i by the user, 2026-12-14). Depth is relative to the critical depth zc.
 
 [figure]
 id = "C11-mtx-pulse"

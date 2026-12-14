@@ -1,0 +1,47 @@
+# C12-mtx-connection: net precipitation and recharge to the upper and the deeper aquifer.
+# FIRST PASS (2026-12-14).
+# Size comes from the note. The note has no layout (2026-12-14); evaluated from the draft:
+# three plots on top of each other, called first, second and third panel in the caption.
+
+[figure]
+id = "C12-mtx-connection"
+layout = "3R1C"
+
+# Fills down to the zero floor asked for by the user; the green one has the opacity of the canonical fills.
+# SCHEMATIC, no data. Symbols follow the book: r_u (the draft has r_mp + r_g) and r_g (the draft has r).
+
+[panels.a]
+title = "Net precipitation"
+foot = 2.6
+[[panels.a.parts]]
+kind = "plot"
+top = 0
+height = 15
+names = ["t", "p_{net}"]
+curves = [
+    { steps = [0.07, 0.28, [0.28, 0.5, 1.0, 0.36, 0.3, 0.72, 0.5, 0.24, 0.12]], span = [0, 1], color = "rain_line", line = "detailed", fill = "rain_fill" },
+]
+[panels.b]
+title = "Recharge to upper aquifer"
+foot = 2.6
+[[panels.b.parts]]
+kind = "plot"
+top = 0
+height = 15
+names = ["t", "r_{u}"]
+guides = [[0.28, 0, 1]]
+curves = [
+    { points = [[0, 0], [0.28, 0], [0.295, 0.6], [0.35, 0.48], [0.45, 0.22], [0.55, 0.1], [0.68, 0.03], [0.8, 0], [1, 0]], color = "#2f9467", line = "strong", fill = "#2f946761" },
+]
+[panels.c]
+title = "Recharge to deeper aquifer"
+foot = 2.6
+[[panels.c.parts]]
+kind = "plot"
+top = 0
+height = 15
+names = ["t", "r_{g}"]
+guides = [[0.28, 0, 1], [0.61, 0, 1]]
+curves = [
+    { points = [[0, 0], [0.61, 0], [0.625, 0.3], [0.7, 0.24], [0.82, 0.14], [0.92, 0.07], [1, 0.03]], color = "groundwater_line", line = "strong", fill = "groundwater_fill" },
+]

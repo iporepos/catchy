@@ -1,0 +1,156 @@
+# C12-mtx-spring: discharge of three springs and of an urban sewer.
+# FIRST PASS (2026-12-14).
+# Size comes from the note. The note has no layout (2026-12-14); evaluated from the draft:
+# four rows, (a) to (d) in draft and caption, each with a hydrograph and a photo.
+
+[figure]
+id = "C12-mtx-spring"
+layout = "4R1C"
+# letters and titles stand left of the plots, level with the top of each frame, to save height
+# (asked for by the user on 2026-12-14); every row keeps its month labels
+side_titles = 19.2
+row_gap = 1.0
+
+# INTERIM DATA: no author files; the curves are traced from the draft by trace.py (approximate).
+# The photos are left for later. The authors want other data (Muschalla, Graz) and another photo for
+# (d). Its three parts are named as in the text: GWI, BWF and RDII in the draft.
+# Colours of (d): rain_fill without its transparency (the areas cover each other) and groundwater_solid.
+
+[trace]
+image = "chapter12/T0/C12-mtx-spring_T0.jpeg"
+# columns and rows that hold only the curve; pixels of 1 January of this and the next year;
+# pixels of two discharges and their values (L/s)
+[trace.springs]
+a = { year = 2004, columns = [84, 670], rows = [15, 200], days = [82.3, 669.3], flow = [203, 0, 27, 100] }
+b = { year = 2002, columns = [86, 678], rows = [262, 407], days = [84.5, 688], flow = [410.5, 0, 257, 50] }
+c = { year = 2001, columns = [86, 680], rows = [490, 625], days = [84.5, 679.5], flow = [629.5, 0, 484.5, 20] }
+[trace.sewer]
+columns = [93, 680]
+rows = [692, 866]
+ticks = 698                  # end of the ticks of the upper frame, at every whole day
+legend = [614, 735]          # right of this column, start below this row
+days = [91, 11, 681, 21]     # pixel and day of April, twice
+flow = [868.3, 0, 689, 1.2]  # pixel and m3/s, twice
+seepage = 0.08               # constant in the draft
+
+[panels.a]
+title = "Alpine spring"
+[[panels.a.parts]]
+kind = "data"
+top = 0
+height = 24
+at = [0, 0.69]
+x = { label = "", min = 1, max = 13, step = 2, labels = ["Jan", "Mar", "May", "Jul", "Sep", "Nov", "Jan"], range = [1, 13] }
+y = { label = "Flow (L s^{−1})", min = 0, max = 100, step = 50 }
+[[panels.a.parts.series]]
+id = "flow"
+data = { file = "spring_a.csv", source = "derived" }
+x = "month"
+y = "l_s"
+color = "flow_line"
+shade_color = "flow_fill"
+line = "smooth"
+straight = true
+[[panels.a.parts]]
+kind = "placeholder"
+name = "Photo, Alpine"
+top = 0
+height = 24
+at = [0.69, 1]
+inset = 3
+
+[panels.b]
+title = "Midland spring"
+[[panels.b.parts]]
+kind = "data"
+top = 0
+height = 24
+at = [0, 0.69]
+x = { label = "", min = 1, max = 13, step = 2, labels = ["Jan", "Mar", "May", "Jul", "Sep", "Nov", "Jan"], range = [1, 13] }
+y = { label = "Flow (L s^{−1})", min = 0, max = 50, step = 25 }
+[[panels.b.parts.series]]
+id = "flow"
+data = { file = "spring_b.csv", source = "derived" }
+x = "month"
+y = "l_s"
+color = "flow_line"
+shade_color = "flow_fill"
+line = "smooth"
+straight = true
+[[panels.b.parts]]
+kind = "placeholder"
+name = "Photo, midland"
+top = 0
+height = 24
+at = [0.69, 1]
+inset = 3
+
+[panels.c]
+title = "Flatland spring"
+[[panels.c.parts]]
+kind = "data"
+top = 0
+height = 24
+at = [0, 0.69]
+x = { label = "", min = 1, max = 13, step = 2, labels = ["Jan", "Mar", "May", "Jul", "Sep", "Nov", "Jan"], range = [1, 13] }
+y = { label = "Flow (L s^{−1})", min = 0, max = 20, step = 10 }
+[[panels.c.parts.series]]
+id = "flow"
+data = { file = "spring_c.csv", source = "derived" }
+x = "month"
+y = "l_s"
+color = "flow_line"
+shade_color = "flow_fill"
+line = "smooth"
+straight = true
+[[panels.c.parts]]
+kind = "placeholder"
+name = "Photo, flatland"
+top = 0
+height = 24
+at = [0.69, 1]
+inset = 3
+
+[panels.d]
+title = "Urban sewer"
+[[panels.d.parts]]
+kind = "data"
+top = 0
+height = 24
+at = [0, 0.69]
+x = { label = "Day of April 2020", min = 11, max = 21, step = 2, range = [11, 21] }
+y = { label = "Flow (m^{3} s^{−1})", min = 0, max = 1, step = 0.5, decimals = 1, range = [0, 1.6] }
+[[panels.d.parts.series]]
+id = "total"
+label = "Rainfall response"
+data = { file = "sewer_total.csv", source = "derived" }
+x = "day"
+y = "m3_s"
+color = "#c6bbe2"
+line = "strong"
+fill = true
+[[panels.d.parts.series]]
+id = "waste"
+label = "Wastewater"
+data = { file = "sewer_waste.csv", source = "derived" }
+x = "day"
+y = "m3_s"
+color = "#d9cbb0"
+line = "strong"
+fill = true
+[[panels.d.parts.series]]
+id = "seepage"
+label = "Groundwater seepage"
+data = { file = "sewer_seepage.csv", source = "derived" }
+x = "day"
+y = "m3_s"
+color = "groundwater_solid"
+line = "strong"
+fill = true
+[[panels.d.parts]]
+kind = "placeholder"
+name = "Photo, urban"
+top = 0
+height = 24
+at = [0.69, 1]
+inset = 3

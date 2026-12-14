@@ -100,13 +100,21 @@ def add_group(parent, gid):
     return etree.SubElement(parent, f"{{{NS}}}g", id=gid)
 
 
-def add_path(parent, d, pid=None, fill="none", stroke="none", width=None, join="miter", cap="butt", dash=None):
-    """Adds a path with inline style and returns it; data lines use ``cap="square"``."""
+def add_path(parent, d, pid=None, fill="none", stroke="none", width=None, join="miter", cap="butt", dash=None, opacity=None):
+    """
+    Adds a path with inline style and returns it; data lines use ``cap="square"``.
+
+    A ``fill`` with eight digits (``#rrggbbaa``) carries its own opacity.
+    """
+    if len(fill) == 9 and fill.startswith("#"):
+        fill, opacity = fill[:7], round(int(fill[7:], 16) / 255, 3)
     style = f"fill:{fill};stroke:{stroke}"
     if width is not None:
         style += f";stroke-width:{width};stroke-linecap:{cap};stroke-linejoin:{join}"
     if dash:
         style += f";stroke-dasharray:{dash}"
+    if opacity is not None:
+        style += f";fill-opacity:{opacity}"
     el = etree.SubElement(parent, f"{{{NS}}}path", d=d, style=style)
     if pid:
         el.set("id", pid)
@@ -381,11 +389,13 @@ def draw_panel(parent, letter, panel, series, box, left, style):
     :param parent: Parent SVG element.
     :param letter: Panel letter.
     :type letter: str
-    :param panel: Panel table (``title``, ``x``, ``y``).
+    :param panel: Panel table (``title``, ``x``, ``y``). ``pad`` in ``y`` replaces the inner
+        padding below and above (mm), for data that rest on the frame.
     :type panel: dict
     :param series: Dicts with ``id``, ``x``, ``y``, ``color`` and ``line`` (a ``[lines]`` name),
-        optionally ``dash``, ``straight``, ``fill`` (closed area instead of a line) and
-        ``marker`` (points instead of a line);
+        optionally ``dash``, ``straight``, ``fill`` (closed area instead of a line),
+        ``shade`` (opacity of a fill from the line down to zero; ``shade_color`` gives it another colour) and ``marker`` (points instead of a line, with
+        an optional ``radius`` in mm);
         drawn in order.
     :type series: list of dict
     :param box: Frame line box ``(x, y, width, height)``.
@@ -401,12 +411,13 @@ def draw_panel(parent, letter, panel, series, box, left, style):
     pad, half = p["inner_pad"], p["frame_stroke"] / 2
     ax, ay = panel["x"], panel["y"]
     (ax0, ax1), (ay0, ay1) = get_limits(ax), get_limits(ay)
+    below, above = ay.get("pad", (pad, pad))
 
     def fx(v):
         return x0 + pad + (v - ax0) / (ax1 - ax0) * (w - 2 * pad)
 
     def fy(v):
-        return y0 + h - pad - (v - ay0) / (ay1 - ay0) * (h - 2 * pad)
+        return y0 + h - below - (v - ay0) / (ay1 - ay0) * (h - below - above)
 
     g = add_group(parent, f"plot-{letter}")
     add_path(g, rect_d(x0, y0, w, h), f"background-{letter}", fill=p["background"])
@@ -418,7 +429,7 @@ def draw_panel(parent, letter, panel, series, box, left, style):
 
     for s in series:
         if s.get("marker"):
-            r = style["lines"]["point_radius"]
+            r = s.get("radius", style["lines"]["point_radius"])
             d = " ".join(
                 f"M {a - r:.4f},{b:.4f} a {r},{r} 0 1 0 {2 * r},0 a {r},{r} 0 1 0 {-2 * r},0 Z"
                 for a, b in zip(fx(s["x"]), fy(s["y"]))
@@ -435,6 +446,9 @@ def draw_panel(parent, letter, panel, series, box, left, style):
                 d = cornered_path(fx(x), fy(y), np.searchsorted(x, np.array(s["corners"]) - 1e-9), p["curve_tolerance"])
             else:
                 d, _ = smooth_path(fx(x), fy(y), p["curve_tolerance"])
+            if s.get("shade") or s.get("shade_color"):
+                zero = fy(0)
+                add_path(data, f"{d} L {fx(x[-1]):.4f},{zero:.4f} L {fx(x[0]):.4f},{zero:.4f} Z", f"shade-{s['id']}-{letter}" + (f"-{n + 1}" if n else ""), fill=s.get("shade_color", s["color"]), opacity=s.get("shade"))
             add_path(data, d, f"series-{s['id']}-{letter}" + (f"-{n + 1}" if n else ""), stroke=s["color"],
                      width=style["lines"][s["line"]], join="round", cap="square", dash=s.get("dash"))
 
@@ -449,12 +463,14 @@ def draw_panel(parent, letter, panel, series, box, left, style):
         x = fx(v)
         add_path(grid, f"M {x:.4f},{y0:.4f} V {base:.4f}", stroke=p["grid_color"], width=p["grid_stroke"])
         add_path(ticks, f"M {x:.4f},{base - half:.4f} v {-p['tick_length']}", stroke="#000000", width=p["tick_stroke"])
-        add_text(labels, s, x, base + half + p["tick_label_offset"] + cap, size, family, "middle")
+        if s:
+            add_text(labels, s, x, base + half + p["tick_label_offset"] + cap, size, family, "middle")
     for v, s in get_ticks(ay):
         y = fy(v)
         add_path(grid, f"M {x0:.4f},{y:.4f} H {x0 + w:.4f}", stroke=p["grid_color"], width=p["grid_stroke"])
         add_path(ticks, f"M {x0 + half:.4f},{y:.4f} h {p['tick_length']}", stroke="#000000", width=p["tick_stroke"])
-        add_text(labels, s, x0 - half - p["tick_label_offset"], y + cap / 2, size, family, "end")
+        if s:
+            add_text(labels, s, x0 - half - p["tick_label_offset"], y + cap / 2, size, family, "end")
 
     content = left + p["title_hang"]
     yl = x0 - tick_label_reach(ay, style) - p["axis_label_gap"] - DESCENT * p["axis_label_size"]
@@ -579,7 +595,7 @@ def draw_key(parent, entries, right, top, style, left=None, columns=1, header=No
     Draws a colour key, filled row by row.
 
     :param parent: Parent SVG element.
-    :param entries: Label, colour, ``[lines]`` name and optional dash of each entry.
+    :param entries: Label, colour, ``[lines]`` name, and optionally dash and whether to draw a box (a well) instead of a line.
     :type entries: list of tuple
     :param right: Right edge of the key, used when ``left`` is None.
     :type right: float
@@ -610,7 +626,10 @@ def draw_key(parent, entries, right, top, style, left=None, columns=1, header=No
     for i, (s, color, line, *dash) in enumerate(entries):
         row, c = divmod(i, columns)
         x, yi = x0 + sum(widths[:c]) + 3 * c, y + row * p["key_spacing"]
-        add_path(g, f"M {x:.4f},{yi - CAP * size / 2:.4f} h {p['key_length']}", stroke=color,
-                 width=style["lines"][line], cap="square", dash=dash[0] if dash else None)
+        if len(dash) > 1 and dash[1]:
+            add_path(g, rect_d(x + p["key_length"] / 2 - 0.35, yi - CAP * size, 0.7, CAP * size), stroke=color, width=style["lines"][line])
+        else:
+            add_path(g, f"M {x:.4f},{yi - CAP * size / 2:.4f} h {p['key_length']}", stroke=color,
+                     width=style["lines"][line], cap="square", dash=dash[0] if dash else None)
         add_text(g, s, x + sample, yi, size, family)
     return g

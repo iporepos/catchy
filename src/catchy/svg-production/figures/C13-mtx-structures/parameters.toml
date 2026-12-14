@@ -1,0 +1,64 @@
+# C13-mtx-structures: on-line and off-line storage of flood water.
+# FIRST PASS (2026-12-14).
+# The note has no size and no layout (2026-12-14). Size M: two panels, each with a plan view and a
+# hydrograph. Layout from the draft: on-line and off-line storage. The caption also describes an
+# unregulated reach and floodplain storage, as (a) and (b), which the draft does not have.
+
+[figure]
+id = "C13-mtx-structures"
+size = "M"
+layout = "1R2C"
+
+# SCHEMATIC, computed by make_data.py with the same inflow in both panels. On-line: linear reservoir.
+# Off-line: the flow above a threshold is diverted (alpha) and released when the river falls below
+# it (beta); both volumes are equal. A is upstream and B downstream, B red as in the draft.
+
+[derive]
+inflow = [0.052, 4.5]      # storage time and number of reservoirs
+base = 0.08
+reservoir = 0.17           # storage time of the on-line reservoir
+threshold = 0.62
+
+[panels.a]
+title = "On-line storage"
+foot = 2.6
+
+[[panels.a.parts]]
+kind = "placeholder"
+name = "Plan view"
+top = 0
+height = 28
+
+[[panels.a.parts]]
+kind = "plot"
+top = 31
+height = 26
+names = ["t", "Q"]
+key = [["A, upstream", "flow_line", "smooth"], ["B, downstream", "#c0392b", "smooth"]]
+curves = [
+    { data = { file = "flow.csv", source = "derived" }, x = "t", y = "inflow", color = "flow_line", line = "smooth" },
+    { data = { file = "flow.csv", source = "derived" }, x = "t", y = "online", color = "#c0392b", line = "smooth" },
+]
+
+[panels.b]
+title = "Off-line storage"
+foot = 2.6
+
+[[panels.b.parts]]
+kind = "placeholder"
+name = "Plan view"
+top = 0
+height = 28
+
+[[panels.b.parts]]
+kind = "plot"
+top = 31
+height = 26
+names = ["t", "Q"]
+key = [["A, upstream", "flow_line", "smooth"], ["B, downstream", "#c0392b", "smooth"]]
+curves = [
+    { data = { file = "flow.csv", source = "derived" }, x = "t", y = "inflow", color = "flow_line", line = "smooth" },
+    { data = { file = "flow.csv", source = "derived" }, x = "t", y = "offline", color = "#c0392b", line = "smooth", straight = true },
+]
+measures = [[0.1, 0.301, 0.4, "α"], [0.301, 0.479, 0.72, "β"]]
+guides = [[0.1, 0, 0.62], [0.301, 0, 0.76], [0.479, 0.62, 0.76]]

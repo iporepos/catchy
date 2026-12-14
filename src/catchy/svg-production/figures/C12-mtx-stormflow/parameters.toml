@@ -1,0 +1,250 @@
+# C12-mtx-stormflow: subsurface stormflow, connectivity and nitrate removal on a hillslope.
+# Panels (a), (b) and (c) approved on 2026-12-14; (d) still from the first pass.
+# Size comes from the note. The note has no layout (2026-12-14); evaluated from the draft:
+# a 2 x 2 arrangement, (a) to (d).
+
+[figure]
+id = "C12-mtx-stormflow"
+layout = "2R2C"
+plot_height = 40.0
+columns = [1.35, 1]
+
+# No author data: the lines of (a) are traced from the draft by trace.py, the points of (d) are
+# read by eye (both approximate). The nitrate raster (c) is
+# rebuilt from the colours of the draft by trace_raster.py. The caption and the text cite other letters than the draft:
+# their (b) is the raster and their (c) the Damkoehler plot.
+
+# Input of make_data.py. The real root is in parameters.local.toml (git-ignored).
+[map]
+root = ""                                                # Natural Earth folder
+file = "050M/ne_50m_admin_1_states_provinces.zip"        # Natural Earth 1:50m, public domain
+country = "AUS"
+crs = "EPSG:3577"                                        # Australian Albers, equal area
+merge = { "Australian Capital Territory" = "New South Wales", "Jervis Bay Territory" = "New South Wales" }
+min_area = 1500                                          # km2; smaller islands would be specks
+tolerance = 4                                            # km, about 0.04 mm on the page
+basemap = "050M/NE1_50M_SR_W.zip"                         # Natural Earth I, shaded relief and water
+basemap_tif = "NE1_50M_SR_W/NE1_50M_SR_W.tif"
+cell = 3.5                                               # km, about the resolution of the original
+margin = 900                                             # km of base map around the land
+site = [116.133, -31.833]                                # lon, lat: chapter 12, problem 4C
+
+# Input of trace.py, in pixels of the draft. The draft spaces its ticks slightly unevenly
+# (up to 4 m along the slope, 0.2 m in height); the outer ticks are used.
+[trace]
+image = "chapter12/T0/C12-mtx-stormflow_T0.jpeg"
+columns = [80, 474]
+x = [157, 0, 474, 150]       # pixel, m, pixel, m
+y = [282.5, 0, 91.5, 10]
+starts = { surface = 270, water = 280.5, bedrock = 287 }
+merge = [400, 430]           # the bedrock line hides the water table from the first column; assumed to meet at the second
+sigma = 3.5
+step = 7
+floor = -2.55                # m, bottom of the frame
+channel = [[150, 281], [152.3, 283.4], [153.4, 287.5], [154.8, 291.2], [157, 293.2], [159.6, 291.2], [161.4, 287], [164, 283.2], [168, 281.3]]
+
+# Input of trace_raster.py, in pixels of the draft.
+[raster]
+image = "chapter12/T0/C12-mtx-stormflow_T0.jpeg"
+box = [68, 418, 475, 805]            # left, top, right, bottom
+empty = [401, 416, 476, 485]         # grey block of the draft, read as missing data (authors to confirm)
+bar_rows = [857, 864]
+boxes = [283.5, 430.5, 21]           # centres of the first and last box of the colour bar, and their number
+top_value = 10                       # mg/L
+same_color = 9                       # largest distance (CIE Lab) between boxes of one class
+unclear = 12                         # pixels further than this from every class are filled
+around = [1.5, 2.5]                  # pixels, along time and distance
+speck = 45                           # pixels; smaller patches are remains of letters and dots
+edges = [1.0, 2.5]                   # smoothing of the class limits, pixels along time and distance
+rounds = 150
+x = [139, 0, 476, 150]               # pixel, m, pixel, m
+y = [445.75, 0, 635.25, 3]           # pixel, months after 1 June
+
+[panels.a]
+title = "Hillslope profile"
+x = { label = "Distance from stream (m)", min = 0, max = 150, step = 50, range = [-38, 151] }
+y = { label = "Height above stream (m)", min = 0, max = 10, step = 5, range = [-1.6, 13.2] }
+key = { side = "left" }
+notes = [["Flat", -18, 4.6], ["Steep", 52, 5.6], ["Stream", 0, 3.0], ["B1", -35, 2.3], ["B2", -12, 1.4], ["B3", 13, 1.4], ["B4", 37, 3.7], ["B5", 82, 6.8], ["B6", 139, 12.4]]
+# fills: soil, groundwater of 1 June and, below the perched layer, bedrock down to the frame;
+# colours as in C12-mtx-interaction and C12-mtx-sensitivity
+[[panels.a.series]]
+id = "soil"
+data = { file = "surface_area.csv", source = "derived" }
+x = "x_m"
+y = "y_m"
+color = "soil"
+line = "detailed"
+fill = true
+[[panels.a.series]]
+id = "groundwater"
+data = { file = "water_area.csv", source = "derived" }
+x = "x_m"
+y = "y_m"
+color = "groundwater_fill"
+line = "detailed"
+fill = true
+[[panels.a.series]]
+id = "bedrock-fill"
+data = { file = "bedrock_area.csv", source = "derived" }
+x = "x_m"
+y = "y_m"
+color = "bedrock"
+line = "detailed"
+fill = true
+[[panels.a.series]]
+id = "surface"
+data = { file = "surface.csv", source = "derived" }
+x = "x_m"
+y = "y_m"
+color = "soil_line"
+line = "strong"
+[[panels.a.series]]
+id = "water-june"
+label = "Water table (1 June 2002)"
+data = { file = "water.csv", source = "derived" }
+x = "x_m"
+y = "y_m"
+color = "groundwater_line"
+line = "smooth"
+# The brown line of the draft has no legend there. Read as the base of the perched layer (top of
+# the bedrock), because the water table thins out onto it upslope, as the text says for June.
+[[panels.a.series]]
+id = "bedrock"
+data = { file = "bedrock.csv", source = "derived" }
+x = "x_m"
+y = "y_m"
+color = "soil_line"
+line = "smooth"
+[[panels.a.series]]
+id = "stream-guide"
+points = [[0, -0.2], [0, 2.7]]
+color = "#666666"
+line = "noisy"
+straight = true
+dash = "0.48,0.48"
+[[panels.a.series]]
+id = "well-B1"
+label = "Shallow well"
+key_box = true
+points = [[-36.9, 1.59], [-34.1, 1.59], [-34.1, -1.33], [-36.9, -1.33], [-36.9, 1.59]]
+color = "neutral"
+line = "detailed"
+straight = true
+[[panels.a.series]]
+id = "well-B2"
+points = [[-11.8, 0.75], [-9.0, 0.75], [-9.0, -1.33], [-11.8, -1.33], [-11.8, 0.75]]
+color = "neutral"
+line = "detailed"
+straight = true
+[[panels.a.series]]
+id = "well-B3"
+points = [[9.0, 0.75], [11.8, 0.75], [11.8, -1.33], [9.0, -1.33], [9.0, 0.75]]
+color = "neutral"
+line = "detailed"
+straight = true
+[[panels.a.series]]
+id = "well-B4"
+points = [[36.0, 3.04], [38.8, 3.04], [38.8, -0.86], [36.0, -0.86], [36.0, 3.04]]
+color = "neutral"
+line = "detailed"
+straight = true
+[[panels.a.series]]
+id = "well-B5"
+points = [[81.4, 6.11], [84.3, 6.11], [84.3, 3.25], [81.4, 3.25], [81.4, 6.11]]
+color = "neutral"
+line = "detailed"
+straight = true
+[[panels.a.series]]
+id = "well-B6"
+points = [[147.2, 12.76], [150.0, 12.76], [150.0, 7.05], [147.2, 7.05], [147.2, 12.76]]
+color = "neutral"
+line = "detailed"
+straight = true
+
+# Minimal location map (asked for by the user on 2026-12-14): Natural Earth texture, state borders, site.
+# The site has the red of the Susannah Brook circles in (d), a colour named in the caption.
+[panels.b]
+title = "Location"
+data = { file = "map.csv", source = "derived" }
+pad = 2.0              # mm from the frame to the land
+basemap = { file = "basemap.jpg", source = "derived" }
+extent = "frame"        # chosen by the user; "frame": over the whole frame, "land": on the land only
+border = "#ffffff"
+site_color = "#c0392b"
+site_label = ["Susannah", "Brook"]   # two lines, to stay on land
+
+[panels.c]
+title = "Nitrate concentration"
+# Same frame and distance axis as (a), which it mirrors (asked for by the user). Winter 2002, time
+# runs downwards as in the draft. The draft labels June to September; October and November continue
+# the same scale. Its arrow is left out: neither caption nor text explains it.
+x = { label = "Distance from stream (m)", min = 0, max = 150, step = 50, range = [-38, 151] }
+y = { label = "", min = 0, max = 5, step = 1, labels = ["1 Jun", "1 Jul", "1 Aug", "1 Sep", "1 Oct", "1 Nov"] }
+data = { file = "nitrate.npz", source = "derived" }
+cmap = "lapaz_r"                     # Crameri map, chosen by the user; light is low, dark is high
+zoom = 4                             # finer cells, for smooth colours in print
+# contours of the rebuilt values, not the printed ones (asked for by the user)
+contours = { levels = [2, 3, 4, 5, 6, 7, 8], color = "#d9d9d9", line = "noisy", smooth = 3.0, shortest = 4.0 }   # smooth in raster cells, shortest in mm
+limits = [-4.5, 5.7, 35.2]           # m, zone limits of the draft
+zones = [["Riparian (flat)", -26], ["Stream", 0.6], ["Riparian (steep)", 27], ["Mid-slope", 65], ["Upland", 115]]
+# From 1 to 8: the arrows stand for lower and higher values. The draft goes from 0 to 10, but has a
+# single colour above 7.75.
+[panels.c.bar]
+label = "Nitrate (mg L^{−1})"
+min = 1
+max = 8
+step = 1
+length = 31.9                        # mm, as in templates/maps.svg
+gap = 1.5                            # mm below the axis label
+
+# The caption names the colour: red circles are Susannah Brook. The draft has one symbol per
+# study for the others.
+[panels.d]
+title = "Nitrate removal"
+x = { label = "Damköhler number", min = 0, max = 10, step = 2 }
+y = { label = "Nitrate removal (%)", min = 100, max = 0, step = -20 }
+notes = [["Steep", 2.3, 47], ["Flat", 5.9, 74]]
+[[panels.d.series]]
+id = "unity"
+points = [[1, 0], [1, 100]]
+color = "#666666"
+line = "noisy"
+straight = true
+dash = "0.48,0.48"
+[[panels.d.series]]
+id = "others"
+points = [[0.49, 34.2], [0.39, 40.4], [0.58, 41.9], [0.74, 44.9], [1.08, 60.3], [1.52, 60.3], [2.08, 64.7], [1.74, 76.1], [0.11, 73.9], [0.58, 90.4], [3.15, 80.5], [3.75, 83.5], [3.31, 88.2], [5.13, 94.1], [7.1, 97.8], [8.32, 95.6], [9.08, 97.8]]
+color = "#8c8c8c"
+line = "smooth"
+marker = true
+[[panels.d.series]]
+id = "steep-x"
+points = [[0.08, 44.9], [1.3, 44.9]]
+color = "#c0392b"
+line = "noisy"
+straight = true
+[[panels.d.series]]
+id = "steep-y"
+points = [[0.3, 39.7], [0.3, 51.1]]
+color = "#c0392b"
+line = "noisy"
+straight = true
+[[panels.d.series]]
+id = "flat-x"
+points = [[4.22, 77.6], [7.38, 77.6]]
+color = "#c0392b"
+line = "noisy"
+straight = true
+[[panels.d.series]]
+id = "flat-y"
+points = [[4.81, 69.5], [4.81, 85.7]]
+color = "#c0392b"
+line = "noisy"
+straight = true
+[[panels.d.series]]
+id = "susannah"
+points = [[0.3, 44.9], [4.81, 77.6]]
+color = "#c0392b"
+line = "smooth"
+marker = true

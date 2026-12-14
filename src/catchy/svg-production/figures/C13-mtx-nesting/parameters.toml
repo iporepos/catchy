@@ -1,0 +1,95 @@
+# C13-mtx-nesting: streamflow of nested catchments of 1, 10 and 100 km2.
+# FIRST PASS (2026-12-14).
+# The note has no size and no layout (2026-12-14). Size M: several panels with simple curves. Layout
+# from the draft: map, three hydrographs, flow duration and flood frequency.
+
+[figure]
+id = "C13-mtx-nesting"
+size = "M"
+layout = "2R2C"
+
+# INTERIM: no author files for the Erlauf subcatchments. The hydrographs are computed from one series
+# of storms (positions from the draft) and three response times; the flow duration curves are the
+# sorted hydrographs, so (b) and (c) agree. The flood frequency curves are sketched.
+# Flow is per unit area (mm/d in the draft), on one scale. Return period is T_r as in the book.
+
+[derive]
+storms = [[0.02, 0.2], [0.07, 0.2], [0.17, 1.0], [0.3, 0.2], [0.35, 0.75], [0.41, 0.5], [0.5, 0.95], [0.55, 0.4], [0.6, 0.65], [0.8, 0.4]]
+response = [0.012, 0.035, 0.09]     # storage times of 1, 10 and 100 km2
+slow = 0.5                          # storage time of groundwater
+share = [0.15, 0.25, 0.4]           # part of the rain through groundwater
+
+[panels.a]
+title = "Nested catchments"
+foot = 2.6
+
+[[panels.a.parts]]
+kind = "placeholder"
+name = "Map of the subcatchments"
+top = 0
+height = 46
+
+[panels.b]
+title = "Streamflow"
+foot = 2.6
+
+[[panels.b.parts]]
+kind = "plot"
+top = 0
+height = 14
+names = ["", "Q"]
+name = "1 km^{2}"
+curves = [
+    { data = { file = "flow.csv", source = "derived" }, x = "t", y = "a1", color = "blue", line = "smooth" },
+]
+
+[[panels.b.parts]]
+kind = "plot"
+top = 16
+height = 14
+names = ["", "Q"]
+name = "10 km^{2}"
+curves = [
+    { data = { file = "flow.csv", source = "derived" }, x = "t", y = "a10", color = "flow_line", line = "smooth" },
+]
+
+[[panels.b.parts]]
+kind = "plot"
+top = 32
+height = 14
+names = ["t", "Q"]
+name = "100 km^{2}"
+curves = [
+    { data = { file = "flow.csv", source = "derived" }, x = "t", y = "a100", color = "#2a9d9d", line = "smooth" },
+]
+
+[panels.c]
+title = "Flow duration"
+foot = 2.6
+
+[[panels.c.parts]]
+kind = "plot"
+top = 0
+height = 24
+names = ["P_{r}", "Q"]
+key = [["1 km^{2}", "blue", "smooth"], ["10 km^{2}", "flow_line", "smooth"], ["100 km^{2}", "#2a9d9d", "smooth"]]
+curves = [
+    { data = { file = "duration.csv", source = "derived" }, x = "t", y = "a1", color = "blue", line = "smooth" },
+    { data = { file = "duration.csv", source = "derived" }, x = "t", y = "a10", color = "flow_line", line = "smooth" },
+    { data = { file = "duration.csv", source = "derived" }, x = "t", y = "a100", color = "#2a9d9d", line = "smooth" },
+]
+
+[panels.d]
+title = "Flood frequency"
+foot = 2.6
+
+[[panels.d.parts]]
+kind = "plot"
+top = 0
+height = 24
+names = ["T_{r}", "Q_{p}"]
+curves = [
+    { points = [[0, 0.06], [0.15, 0.2], [0.4, 0.48], [0.7, 0.78], [1, 0.98]], color = "blue", line = "smooth" },
+    { points = [[0, 0.12], [0.15, 0.22], [0.4, 0.42], [0.7, 0.6], [1, 0.72]], color = "flow_line", line = "smooth" },
+    { points = [[0, 0.17], [0.15, 0.24], [0.4, 0.35], [0.7, 0.45], [1, 0.52]], color = "#2a9d9d", line = "smooth" },
+]

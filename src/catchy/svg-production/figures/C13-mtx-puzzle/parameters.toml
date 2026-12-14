@@ -1,0 +1,48 @@
+# C13-mtx-puzzle: streamflow of a small catchment and of a large river basin.
+# FIRST PASS (2026-12-14).
+# The note has no size and no layout (2026-12-14). Size S: one topic, two simple curves. Layout from
+# the draft: two plots on top of each other that the reader must tell apart.
+
+[figure]
+id = "C13-mtx-puzzle"
+size = "S"
+layout = "2R1C"
+
+# SCHEMATIC. The same storms pass a fast store (1 km2) and slow ones (100 000 km2), see make_data.py.
+# The vertical scales differ, so only the shapes can be compared. The authors want measured flows
+# (HOAL and Danube at Vienna, one year); no file yet.
+
+[derive]
+storms = [[0.1, 0.5], [0.21, 0.38], [0.48, 1.0], [0.78, 0.4]]      # from the draft
+small = [[0.03, 0.08], [0.15, 0.05], [0.29, 0.07], [0.36, 0.05], [0.56, 0.06], [0.64, 0.08], [0.71, 0.05], [0.9, 0.07]]
+fast = 0.012
+slow = [0.07, 0.5]         # channels and floodplains, groundwater
+share = 0.5                # part of the rain through groundwater in the large basin
+
+[panels.a]
+title = "Small catchment"
+foot = 2.6
+
+[[panels.a.parts]]
+kind = "plot"
+top = 0
+height = 18
+names = ["t", "Q"]
+name = "1 km^{2}"
+curves = [
+    { data = { file = "flow.csv", source = "derived" }, x = "t", y = "small", color = "flow_line", line = "smooth", fill = "flow_fill" },
+]
+
+[panels.b]
+title = "Large basin"
+foot = 2.6
+
+[[panels.b.parts]]
+kind = "plot"
+top = 0
+height = 18
+names = ["t", "Q"]
+name = "100 000 km^{2}"
+curves = [
+    { data = { file = "flow.csv", source = "derived" }, x = "t", y = "large", color = "flow_line", line = "smooth", fill = "flow_fill" },
+]

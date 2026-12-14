@@ -1,0 +1,121 @@
+# C12-mtx-connectivity: precipitation, saturation area and runoff on a hillslope, with video images.
+# FIRST PASS (2026-12-14).
+# Size comes from the note. The note has no layout (2026-12-14); evaluated from the draft:
+# three time series on the left and two images on the right, called left and right in the caption.
+
+[figure]
+id = "C12-mtx-connectivity"
+layout = "1R2C"
+columns = [1.35, 1]
+
+# INTERIM DATA: no author file; the curves are traced from the draft by trace.py (approximate).
+# The photos are left for later. Colours are the house ones (the draft has blue, brown, green).
+
+[trace]
+image = "chapter12/T0/C12-mtx-connectivity_T0.jpeg"
+hour = [[85.5, 444.5, 624], [0, 12, 18]]      # pixels of the ticks, and their values
+# y: pixels of the ticks and their values; boxes: x1, x2, y1, y2 that hold only the curve
+[[trace.curves]]
+file = "precipitation.csv"
+column = "mm"
+hue = "blue"
+y = [[96, 160, 221.5], [10, 5, 0]]
+boxes = [[88, 443, 120, 220], [447, 732, 60, 220]]
+[[trace.curves]]
+file = "saturation.csv"
+column = "m2"
+hue = "brown"
+y = [[287, 362, 434.5], [200, 100, 0]]
+boxes = [[130, 250, 300, 433], [250, 442, 366, 433], [460, 732, 240, 433]]   # the red arrow hides 12:00 to 12:30
+[[trace.curves]]
+file = "runoff.csv"
+column = "l_s"
+hue = "green"
+y = [[498, 572, 648.5], [0.4, 0.2, 0]]
+boxes = [[130, 443, 600, 652], [447, 732, 450, 652]]
+
+[panels.a]
+title = "Observations"
+[[panels.a.parts]]
+kind = "data"
+top = 0
+height = 21.2
+name = "Cumulative precipitation"
+x = { label = "", min = 0, max = 18, step = 6, range = [0, 21.7] }
+y = { label = "Depth (mm)", min = 0, max = 10, step = 5, range = [0, 13] }
+[[panels.a.parts.series]]
+id = "connect"
+points = [[12, 0], [12, 13]]
+color = "#666666"
+line = "noisy"
+straight = true
+dash = "0.48,0.48"
+[[panels.a.parts.series]]
+id = "precipitation"
+data = { file = "precipitation.csv", source = "derived" }
+x = "hour"
+y = "mm"
+color = "rain_line"
+# no fill under a cumulative curve (asked for by the user)
+line = "smooth"
+straight = true
+[[panels.a.parts]]
+kind = "data"
+top = 27.4
+height = 21.2
+name = "Saturation area"
+x = { label = "", min = 0, max = 18, step = 6, range = [0, 21.7] }
+y = { label = "Area (m^{2})", min = 0, max = 200, step = 100, range = [0, 280] }
+notes = [["Flow paths connect", 8.9, 165]]
+[[panels.a.parts.series]]
+id = "connect"
+points = [[12, 0], [12, 280]]
+color = "#666666"
+line = "noisy"
+straight = true
+dash = "0.48,0.48"
+[[panels.a.parts.series]]
+id = "saturation"
+data = { file = "saturation.csv", source = "derived" }
+x = "hour"
+y = "m2"
+color = "groundwater_line"
+shade_color = "groundwater_fill"
+line = "smooth"
+straight = true
+[[panels.a.parts]]
+kind = "data"
+top = 54.8
+height = 21.2
+name = "Runoff"
+x = { label = "Time of day (h)", min = 0, max = 18, step = 6, range = [0, 21.7] }
+y = { label = "Flow (L s^{−1})", min = 0, max = 0.4, step = 0.2, decimals = 1, range = [0, 0.56] }
+[[panels.a.parts.series]]
+id = "connect"
+points = [[12, 0], [12, 0.56]]
+color = "#666666"
+line = "noisy"
+straight = true
+dash = "0.48,0.48"
+[[panels.a.parts.series]]
+id = "runoff"
+data = { file = "runoff.csv", source = "derived" }
+x = "hour"
+y = "l_s"
+color = "flow_line"
+shade_color = "flow_fill"
+line = "smooth"
+straight = true
+
+[panels.b]
+title = "Saturation patterns"
+[[panels.b.parts]]
+kind = "placeholder"
+name = "Photo, 12:00"
+top = 0
+height = 37
+[[panels.b.parts]]
+kind = "placeholder"
+name = "Photo, 14:00"
+top = 39
+height = 37

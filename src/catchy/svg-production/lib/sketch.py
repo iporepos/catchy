@@ -116,12 +116,12 @@ class Sketch:
             return y0 + u * (h - 3)
         return y0 + h - self.pad[1] - u * (h - self.pad[1] - 1)
 
-    def draw(self, d, color, line, fill=None, dash=None, zero=None):
-        """Adds one data line and, with ``fill``, the area between it and zero."""
+    def draw(self, d, color, line, fill=None, dash=None, zero=None, shade=None):
+        """Adds one data line and, with ``fill``, the area between it and zero (``shade`` is its opacity)."""
         self.count += 1
         if fill:
             x1, x2, base = zero
-            plot.add_path(self.series, f"{d} L {x2:.4f},{base:.4f} L {x1:.4f},{base:.4f} Z", f"area-{self.name}-{self.count}", fill=fill)
+            plot.add_path(self.series, f"{d} L {x2:.4f},{base:.4f} L {x1:.4f},{base:.4f} Z", f"area-{self.name}-{self.count}", fill=fill, opacity=shade)
         width = self.style["lines"][line]
         plot.add_path(self.series, d, f"curve-{self.name}-{self.count}", stroke=color, width=width,
                       join="miter" if line == "detailed" else "round", cap="butt" if dash else "square", dash=dash)

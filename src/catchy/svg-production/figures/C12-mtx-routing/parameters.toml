@@ -1,0 +1,557 @@
+# C12-mtx-routing: kinematic routing of overland flow on a short and a long hillslope.
+# Approved on 2026-12-14.
+# Size comes from the note. The note has no layout (2026-12-14); evaluated from the draft:
+# two columns (160 m and 800 m) and three rows. The caption gives (a), (b), (c) to the rows, so
+# the slope lengths are headings above the columns (asked for by the user on 2026-12-14).
+
+[figure]
+id = "C12-mtx-routing"
+layout = "3R1C"
+# letters and titles stand left of the plots, so the three rows read as one image (asked for by
+# the user on 2026-12-14)
+side_titles = 16.4
+row_gap = 1.0
+
+# The curves are computed by make_data.py from worked example 12.1 (Manning, kinematic celerity)
+# and checked against Table 12.1. The draft's outflow folds back in time where fast flow overtakes
+# slow flow, "not strictly correct" in the text. Here the outflow has the steep front (shock) that
+# the text describes, placed by mass conservation; the fold is kept as a thin dashed line.
+
+[derive]
+slope = 0.04
+roughness = 0.1
+lengths = [160, 800]
+starts = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 100, 105, 110, 115]    # inflow time of each characteristic line (min)
+inflow = [[0, 1], [10, 1], [60, 20], [110, 1], [120, 1]]   # minutes, 1e-3 m2/s
+table = [[60.0, 85.2], [110.0, 193.7], [30.0, 65.4]]       # inflow and outflow time for 800 m, Table 12.1
+
+[panels.a]
+title = "Inflow"
+head = 3.67   # room for the headings
+foot = 0
+[[panels.a.parts]]
+kind = "data"
+top = 0
+height = 20
+at = [0, 0.4895]
+beside = [["L = 160 m", -23.4, 1.131]]
+x = { label = "", min = 0, max = 200, step = 50, labels = ["", "", "", "", ""] }
+y = { label = "Flow (10^{−3} m^{2} s^{−1})", min = 0, max = 20, step = 10, range = [0, 21] }
+[[panels.a.parts.series]]
+id = "inflow"
+data = { file = "inflow.csv", source = "derived" }
+x = "time_min"
+y = "q"
+color = "#7b4fa3"
+line = "smooth"
+straight = true
+shade = 0.15
+[[panels.a.parts]]
+kind = "data"
+top = 0
+height = 20
+at = [0.4895, 1]
+inset = 2
+beside = [["L = 800 m", -23.4, 1.131]]
+x = { label = "", min = 0, max = 200, step = 50, labels = ["", "", "", "", ""] }
+y = { label = "", min = 0, max = 20, step = 10, range = [0, 21], labels = ["", "", ""] }
+[[panels.a.parts.series]]
+id = "inflow"
+data = { file = "inflow.csv", source = "derived" }
+x = "time_min"
+y = "q"
+color = "#7b4fa3"
+line = "smooth"
+straight = true
+shade = 0.15
+
+[panels.b]
+title = "Propagation"
+foot = 0
+# The same parts in both plots, asked for by the user on 2026-12-14: base of the slope, thin flow
+# lines (characteristics, one every 5 min of inflow) that cross freely, and the steep front on top.
+[[panels.b.parts]]
+kind = "data"
+top = 0
+height = 18
+at = [0, 0.4895]
+x = { label = "", min = 0, max = 200, step = 50, labels = ["", "", "", "", ""] }
+notes = [["Slope base", 27, 300]]
+key_down = 9.5   # in the free space below the short slope; it holds for both plots
+y = { label = "Distance (m)", min = 800, max = 0, step = -400 }
+[[panels.b.parts.series]]
+id = "flow-0"
+label = "Flow line"
+data = { file = "characteristics_160.csv", source = "derived" }
+x = "time_0"
+y = "x_m"
+color = "flow_line"
+line = "noisy"
+straight = true
+[[panels.b.parts.series]]
+id = "flow-5"
+data = { file = "characteristics_160.csv", source = "derived" }
+x = "time_5"
+y = "x_m"
+color = "flow_line"
+line = "noisy"
+straight = true
+[[panels.b.parts.series]]
+id = "flow-10"
+data = { file = "characteristics_160.csv", source = "derived" }
+x = "time_10"
+y = "x_m"
+color = "flow_line"
+line = "noisy"
+straight = true
+[[panels.b.parts.series]]
+id = "flow-15"
+data = { file = "characteristics_160.csv", source = "derived" }
+x = "time_15"
+y = "x_m"
+color = "flow_line"
+line = "noisy"
+straight = true
+[[panels.b.parts.series]]
+id = "flow-20"
+data = { file = "characteristics_160.csv", source = "derived" }
+x = "time_20"
+y = "x_m"
+color = "flow_line"
+line = "noisy"
+straight = true
+[[panels.b.parts.series]]
+id = "flow-25"
+data = { file = "characteristics_160.csv", source = "derived" }
+x = "time_25"
+y = "x_m"
+color = "flow_line"
+line = "noisy"
+straight = true
+[[panels.b.parts.series]]
+id = "flow-30"
+data = { file = "characteristics_160.csv", source = "derived" }
+x = "time_30"
+y = "x_m"
+color = "flow_line"
+line = "noisy"
+straight = true
+[[panels.b.parts.series]]
+id = "flow-35"
+data = { file = "characteristics_160.csv", source = "derived" }
+x = "time_35"
+y = "x_m"
+color = "flow_line"
+line = "noisy"
+straight = true
+[[panels.b.parts.series]]
+id = "flow-40"
+data = { file = "characteristics_160.csv", source = "derived" }
+x = "time_40"
+y = "x_m"
+color = "flow_line"
+line = "noisy"
+straight = true
+[[panels.b.parts.series]]
+id = "flow-45"
+data = { file = "characteristics_160.csv", source = "derived" }
+x = "time_45"
+y = "x_m"
+color = "flow_line"
+line = "noisy"
+straight = true
+[[panels.b.parts.series]]
+id = "flow-50"
+data = { file = "characteristics_160.csv", source = "derived" }
+x = "time_50"
+y = "x_m"
+color = "flow_line"
+line = "noisy"
+straight = true
+[[panels.b.parts.series]]
+id = "flow-55"
+data = { file = "characteristics_160.csv", source = "derived" }
+x = "time_55"
+y = "x_m"
+color = "flow_line"
+line = "noisy"
+straight = true
+[[panels.b.parts.series]]
+id = "flow-60"
+data = { file = "characteristics_160.csv", source = "derived" }
+x = "time_60"
+y = "x_m"
+color = "flow_line"
+line = "noisy"
+straight = true
+[[panels.b.parts.series]]
+id = "flow-65"
+data = { file = "characteristics_160.csv", source = "derived" }
+x = "time_65"
+y = "x_m"
+color = "flow_line"
+line = "noisy"
+straight = true
+[[panels.b.parts.series]]
+id = "flow-70"
+data = { file = "characteristics_160.csv", source = "derived" }
+x = "time_70"
+y = "x_m"
+color = "flow_line"
+line = "noisy"
+straight = true
+[[panels.b.parts.series]]
+id = "flow-75"
+data = { file = "characteristics_160.csv", source = "derived" }
+x = "time_75"
+y = "x_m"
+color = "flow_line"
+line = "noisy"
+straight = true
+[[panels.b.parts.series]]
+id = "flow-80"
+data = { file = "characteristics_160.csv", source = "derived" }
+x = "time_80"
+y = "x_m"
+color = "flow_line"
+line = "noisy"
+straight = true
+[[panels.b.parts.series]]
+id = "flow-85"
+data = { file = "characteristics_160.csv", source = "derived" }
+x = "time_85"
+y = "x_m"
+color = "flow_line"
+line = "noisy"
+straight = true
+[[panels.b.parts.series]]
+id = "flow-90"
+data = { file = "characteristics_160.csv", source = "derived" }
+x = "time_90"
+y = "x_m"
+color = "flow_line"
+line = "noisy"
+straight = true
+[[panels.b.parts.series]]
+id = "flow-95"
+data = { file = "characteristics_160.csv", source = "derived" }
+x = "time_95"
+y = "x_m"
+color = "flow_line"
+line = "noisy"
+straight = true
+[[panels.b.parts.series]]
+id = "flow-100"
+data = { file = "characteristics_160.csv", source = "derived" }
+x = "time_100"
+y = "x_m"
+color = "flow_line"
+line = "noisy"
+straight = true
+[[panels.b.parts.series]]
+id = "flow-105"
+data = { file = "characteristics_160.csv", source = "derived" }
+x = "time_105"
+y = "x_m"
+color = "flow_line"
+line = "noisy"
+straight = true
+[[panels.b.parts.series]]
+id = "flow-110"
+data = { file = "characteristics_160.csv", source = "derived" }
+x = "time_110"
+y = "x_m"
+color = "flow_line"
+line = "noisy"
+straight = true
+[[panels.b.parts.series]]
+id = "flow-115"
+data = { file = "characteristics_160.csv", source = "derived" }
+x = "time_115"
+y = "x_m"
+color = "flow_line"
+line = "noisy"
+straight = true
+[[panels.b.parts.series]]
+id = "base"
+points = [[0, 160], [200, 160]]
+color = "#000000"
+line = "smooth"
+straight = true
+[[panels.b.parts.series]]
+id = "front"
+label = "Steep front"
+data = { file = "front_160.csv", source = "derived" }
+x = "time_min"
+y = "x_m"
+color = "blue"
+line = "strong"
+[[panels.b.parts]]
+kind = "data"
+top = 0
+height = 18
+at = [0.4895, 1]
+inset = 2
+x = { label = "", min = 0, max = 200, step = 50, labels = ["", "", "", "", ""] }
+notes = [["Slope base", 27, 735]]
+y = { label = "", min = 800, max = 0, step = -400, labels = ["", "", ""] }
+[[panels.b.parts.series]]
+id = "flow-0"
+data = { file = "characteristics_800.csv", source = "derived" }
+x = "time_0"
+y = "x_m"
+color = "flow_line"
+line = "noisy"
+straight = true
+[[panels.b.parts.series]]
+id = "flow-5"
+data = { file = "characteristics_800.csv", source = "derived" }
+x = "time_5"
+y = "x_m"
+color = "flow_line"
+line = "noisy"
+straight = true
+[[panels.b.parts.series]]
+id = "flow-10"
+data = { file = "characteristics_800.csv", source = "derived" }
+x = "time_10"
+y = "x_m"
+color = "flow_line"
+line = "noisy"
+straight = true
+[[panels.b.parts.series]]
+id = "flow-15"
+data = { file = "characteristics_800.csv", source = "derived" }
+x = "time_15"
+y = "x_m"
+color = "flow_line"
+line = "noisy"
+straight = true
+[[panels.b.parts.series]]
+id = "flow-20"
+data = { file = "characteristics_800.csv", source = "derived" }
+x = "time_20"
+y = "x_m"
+color = "flow_line"
+line = "noisy"
+straight = true
+[[panels.b.parts.series]]
+id = "flow-25"
+data = { file = "characteristics_800.csv", source = "derived" }
+x = "time_25"
+y = "x_m"
+color = "flow_line"
+line = "noisy"
+straight = true
+[[panels.b.parts.series]]
+id = "flow-30"
+data = { file = "characteristics_800.csv", source = "derived" }
+x = "time_30"
+y = "x_m"
+color = "flow_line"
+line = "noisy"
+straight = true
+[[panels.b.parts.series]]
+id = "flow-35"
+data = { file = "characteristics_800.csv", source = "derived" }
+x = "time_35"
+y = "x_m"
+color = "flow_line"
+line = "noisy"
+straight = true
+[[panels.b.parts.series]]
+id = "flow-40"
+data = { file = "characteristics_800.csv", source = "derived" }
+x = "time_40"
+y = "x_m"
+color = "flow_line"
+line = "noisy"
+straight = true
+[[panels.b.parts.series]]
+id = "flow-45"
+data = { file = "characteristics_800.csv", source = "derived" }
+x = "time_45"
+y = "x_m"
+color = "flow_line"
+line = "noisy"
+straight = true
+[[panels.b.parts.series]]
+id = "flow-50"
+data = { file = "characteristics_800.csv", source = "derived" }
+x = "time_50"
+y = "x_m"
+color = "flow_line"
+line = "noisy"
+straight = true
+[[panels.b.parts.series]]
+id = "flow-55"
+data = { file = "characteristics_800.csv", source = "derived" }
+x = "time_55"
+y = "x_m"
+color = "flow_line"
+line = "noisy"
+straight = true
+[[panels.b.parts.series]]
+id = "flow-60"
+data = { file = "characteristics_800.csv", source = "derived" }
+x = "time_60"
+y = "x_m"
+color = "flow_line"
+line = "noisy"
+straight = true
+[[panels.b.parts.series]]
+id = "flow-65"
+data = { file = "characteristics_800.csv", source = "derived" }
+x = "time_65"
+y = "x_m"
+color = "flow_line"
+line = "noisy"
+straight = true
+[[panels.b.parts.series]]
+id = "flow-70"
+data = { file = "characteristics_800.csv", source = "derived" }
+x = "time_70"
+y = "x_m"
+color = "flow_line"
+line = "noisy"
+straight = true
+[[panels.b.parts.series]]
+id = "flow-75"
+data = { file = "characteristics_800.csv", source = "derived" }
+x = "time_75"
+y = "x_m"
+color = "flow_line"
+line = "noisy"
+straight = true
+[[panels.b.parts.series]]
+id = "flow-80"
+data = { file = "characteristics_800.csv", source = "derived" }
+x = "time_80"
+y = "x_m"
+color = "flow_line"
+line = "noisy"
+straight = true
+[[panels.b.parts.series]]
+id = "flow-85"
+data = { file = "characteristics_800.csv", source = "derived" }
+x = "time_85"
+y = "x_m"
+color = "flow_line"
+line = "noisy"
+straight = true
+[[panels.b.parts.series]]
+id = "flow-90"
+data = { file = "characteristics_800.csv", source = "derived" }
+x = "time_90"
+y = "x_m"
+color = "flow_line"
+line = "noisy"
+straight = true
+[[panels.b.parts.series]]
+id = "flow-95"
+data = { file = "characteristics_800.csv", source = "derived" }
+x = "time_95"
+y = "x_m"
+color = "flow_line"
+line = "noisy"
+straight = true
+[[panels.b.parts.series]]
+id = "flow-100"
+data = { file = "characteristics_800.csv", source = "derived" }
+x = "time_100"
+y = "x_m"
+color = "flow_line"
+line = "noisy"
+straight = true
+[[panels.b.parts.series]]
+id = "flow-105"
+data = { file = "characteristics_800.csv", source = "derived" }
+x = "time_105"
+y = "x_m"
+color = "flow_line"
+line = "noisy"
+straight = true
+[[panels.b.parts.series]]
+id = "flow-110"
+data = { file = "characteristics_800.csv", source = "derived" }
+x = "time_110"
+y = "x_m"
+color = "flow_line"
+line = "noisy"
+straight = true
+[[panels.b.parts.series]]
+id = "flow-115"
+data = { file = "characteristics_800.csv", source = "derived" }
+x = "time_115"
+y = "x_m"
+color = "flow_line"
+line = "noisy"
+straight = true
+[[panels.b.parts.series]]
+id = "base"
+points = [[0, 800], [200, 800]]
+color = "#000000"
+line = "smooth"
+straight = true
+[[panels.b.parts.series]]
+id = "front"
+data = { file = "front_800.csv", source = "derived" }
+x = "time_min"
+y = "x_m"
+color = "blue"
+line = "strong"
+
+[panels.c]
+title = "Outflow"
+[[panels.c.parts]]
+kind = "data"
+top = 0
+height = 20
+at = [0, 0.4895]
+x = { label = "Time (min)", min = 0, max = 200, step = 50 }
+y = { label = "Flow (10^{−3} m^{2} s^{−1})", min = 0, max = 20, step = 10, range = [0, 21] }
+[[panels.c.parts.series]]
+id = "outflow"
+data = { file = "outflow_160.csv", source = "derived" }
+x = "time_min"
+y = "q"
+color = "blue"
+line = "smooth"
+straight = true
+shade = 0.15
+[[panels.c.parts.series]]
+id = "overlap"
+data = { file = "overlap_160.csv", source = "derived" }
+x = "time_min"
+y = "q"
+color = "blue"
+line = "noisy"
+straight = true
+dash = "0.6,0.6"
+[[panels.c.parts]]
+kind = "data"
+top = 0
+height = 20
+at = [0.4895, 1]
+inset = 2
+x = { label = "Time (min)", min = 0, max = 200, step = 50 }
+y = { label = "", min = 0, max = 20, step = 10, range = [0, 21], labels = ["", "", ""] }
+[[panels.c.parts.series]]
+id = "outflow"
+data = { file = "outflow_800.csv", source = "derived" }
+x = "time_min"
+y = "q"
+color = "blue"
+line = "smooth"
+straight = true
+shade = 0.15
+[[panels.c.parts.series]]
+id = "overlap"
+label = "Without front"
+data = { file = "overlap_800.csv", source = "derived" }
+x = "time_min"
+y = "q"
+color = "blue"
+line = "noisy"
+straight = true
+dash = "0.6,0.6"

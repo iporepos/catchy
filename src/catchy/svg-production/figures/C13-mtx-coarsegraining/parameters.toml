@@ -1,0 +1,83 @@
+# C13-mtx-coarsegraining: a river basin as subbasins and routing reaches.
+# FIRST PASS (2026-12-14).
+# The note has no size and no layout (2026-12-14). Size L: horizontal, a detailed map and a detailed
+# drawing. Layout from the draft and caption: two parts side by side.
+
+[figure]
+id = "C13-mtx-coarsegraining"
+size = "L"
+layout = "1R2C"
+
+# Both panels are complex drawings left for manual work. The small plots of (b) are schematic and stand
+# at their places in the draft, over the area of the drawing.
+# Symbols follow the book: f_c for the channel response (the draft has U), q_L for the hillslope inflow.
+
+[panels.a]
+title = "Subbasins and routing reaches"
+foot = 0
+
+[[panels.a.parts]]
+kind = "placeholder"
+name = "Map of the river basin"
+top = 0
+height = 50
+
+[panels.b]
+title = "Detail of two subbasins"
+foot = 0
+
+[[panels.b.parts]]
+kind = "placeholder"
+name = "Hillslope, subbasins and stream"
+top = 0
+height = 50
+
+[[panels.b.parts]]
+kind = "plot"
+top = 5
+height = 10
+at = [0.31, 0.5]
+names = ["S_{d}", "F"]
+curves = [
+    { points = [[0, 0], [0.2, 0.06], [0.4, 0.35], [0.6, 0.75], [0.8, 0.95], [1, 1]], color = "neutral", line = "smooth", fill = "#4d4d4d22" },
+]
+
+[[panels.b.parts]]
+kind = "plot"
+top = 15
+height = 9
+at = [0.59, 0.77]
+names = ["t", "Q"]
+curves = [
+    { points = [[0, 0], [0.12, 0.3], [0.28, 1], [0.45, 0.6], [0.65, 0.2], [1, 0]], color = "flow_line", line = "smooth", fill = "flow_fill" },
+]
+
+[[panels.b.parts]]
+kind = "plot"
+top = 30
+height = 10
+at = [0.8, 0.985]
+names = ["t", "Q"]
+curves = [
+    { points = [[0, 0], [0.15, 0.25], [0.35, 0.85], [0.55, 0.6], [0.78, 0.25], [1, 0.08]], color = "flow_line", line = "smooth", fill = "flow_fill" },
+]
+
+[[panels.b.parts]]
+kind = "plot"
+top = 36
+height = 9
+at = [0.1, 0.28]
+names = ["t", "q_{L}"]
+curves = [
+    { points = [[0, 0], [0.08, 0.5], [0.16, 1], [0.28, 0.4], [0.5, 0.12], [1, 0.02]], color = "#c0392b", line = "smooth", fill = "#c0392b40" },
+]
+
+[[panels.b.parts]]
+kind = "plot"
+top = 36
+height = 9
+at = [0.42, 0.6]
+names = ["t", "f_{c}"]
+curves = [
+    { points = [[0, 0], [0.12, 0.35], [0.28, 1], [0.5, 0.55], [0.75, 0.15], [1, 0]], color = "neutral", line = "smooth", fill = "#4d4d4d22" },
+]

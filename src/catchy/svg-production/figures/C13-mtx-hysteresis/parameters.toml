@@ -1,53 +1,61 @@
 # C13-mtx-hysteresis: flood wave and the loop it makes in the rating curve.
-# FIRST PASS (2026-12-14).
-# Size comes from the note (L). The note has no layout (2026-12-14); evaluated from the draft: two parts
-# that share the points A and B.
+# SECOND PASS (2026-12-15).
+# Size and arrangement given by the user (2026-12-15): S instead of the note's L, with the panels stacked,
+# (a) more landscape and (b) closer to a square. The two parts share the points A and B.
 
 [figure]
 id = "C13-mtx-hysteresis"
-layout = "1R2C"
-columns = [1.7, 1]
+size = "S"
+layout = "2R1C"
 
 # SCHEMATIC. The loop is computed by make_data.py: discharge of a wide channel, with the friction slope
 # of Eq. 13.17 raised ahead of the wave and lowered behind it.
-# (a) is a longitudinal section, exaggerated; flow is to the right.
+# (a) is a longitudinal section, flow to the right. Its wave is the stage of (b) placed along the river, so
+# A and B have the same depth in (a) and the same stage in (b), and the water surface falls downstream
+# everywhere (asked for by the user, 2026-12-15: physically consistent). The slopes are exaggerated.
+# The control points, the points A and B and their tangents S_f are those printed by make_data.py.
 
 [derive]
 stage = [0.25, 0.75]       # stage before the wave and its rise
 wave = [0.075, 4.5]        # storage time and number of reservoirs
 effect = 0.14              # strength of the slope effect
-level = 0.62               # stage of the points A and B
+level = 0.62               # stage of the points A and B, the same in (a) and (b)
+bed = [0.62, 0.08]         # bed in (a), from left to right (fractions of the panel)
+depth = 0.18               # depth in (a) for a stage of 1
+front = 0.82               # where the wave begins in (a)
+points = [0, 0.1, 0.2, 0.3, 0.4, 0.47, 0.53, 0.58, 0.63, 0.68, 0.73, 0.78, 0.83, 0.9, 1]   # control points of the surface in (a)
 
 [panels.a]
 title = "Flood wave"
 foot = 2.6
+names = ["x", "z"]         # axes drawn by figure.py (user, 2026-12-15); z is elevation, positive upward
 
 [[panels.a.parts]]
 kind = "scene"
 top = 0
-height = 42
+height = 28
 areas = [
-    { top = [[0, 0.7], [0.15, 0.665], [0.3, 0.655], [0.42, 0.68], [0.52, 0.7], [0.6, 0.67], [0.68, 0.585], [0.76, 0.49], [0.85, 0.435], [1, 0.39]], foot = [[0, 0.46], [0.5, 0.27], [1, 0.08]], color = "flow_fill" },   # water
-    { top = [[0, 0.46], [1, 0.08]], foot = [[0, 0], [1, 0]], color = "soil", straight = true },   # river bed
+    { top = [[0.0, 0.6693], [0.1, 0.6213], [0.2, 0.5803], [0.3, 0.5507], [0.4, 0.5347], [0.47, 0.5263], [0.53, 0.5114], [0.58, 0.485], [0.63, 0.4393], [0.68, 0.3744], [0.73, 0.3026], [0.78, 0.2474], [0.83, 0.2168], [0.9, 0.179], [1.0, 0.125]], foot = [[0, 0.62], [0.5, 0.35], [1, 0.08]], color = "flow_fill" },   # water
+    { top = [[0, 0.62], [1, 0.08]], foot = [[0, 0], [1, 0]], color = "soil", straight = true },   # river bed
 ]
 lines = [
-    { points = [[0, 0.7], [0.15, 0.665], [0.3, 0.655], [0.42, 0.68], [0.52, 0.7], [0.6, 0.67], [0.68, 0.585], [0.76, 0.49], [0.85, 0.435], [1, 0.39]], color = "flow_line", line = "strong" },
-    { points = [[0, 0.46], [1, 0.08]], color = "soil_line", line = "smooth", hatch = true },
-    { points = [[0.22, 0.643], [0.46, 0.679]], color = "#c0392b", line = "smooth" },
-    { points = [[0.61, 0.669], [0.75, 0.501]], color = "#c0392b", line = "smooth" },
+    { points = [[0.0, 0.6693], [0.1, 0.6213], [0.2, 0.5803], [0.3, 0.5507], [0.4, 0.5347], [0.47, 0.5263], [0.53, 0.5114], [0.58, 0.485], [0.63, 0.4393], [0.68, 0.3744], [0.73, 0.3026], [0.78, 0.2474], [0.83, 0.2168], [0.9, 0.179], [1.0, 0.125]], color = "flow_line", line = "strong" },
+    { points = [[0, 0.62], [1, 0.08]], color = "soil_line", line = "smooth", hatch = true },
+    { points = [[0.233, 0.5588], [0.473, 0.5224]], color = "#c0392b", line = "smooth" },
+    { points = [[0.626, 0.4533], [0.756, 0.2637]], color = "#c0392b", line = "smooth" },
 ]
-arrows = [[0.42, 0.9, 0.58, 0.84, "flow_line"]]
-dots = [[0.34, 0.661, "#000000"], [0.68, 0.585, "#000000"]]
-symbols = [["B", 0.33, 0.71, "middle"], ["A", 0.695, 0.6], ["S_{f} < S_{0}", 0.33, 0.79, "middle"], ["S_{f} > S_{0}", 0.73, 0.66], ["S_{0}", 0.5, 0.2, "middle"], ["S_{f}", 0.2, 0.69, "end"]]
+arrows = [[0.46, 0.9, 0.62, 0.814, "flow_line"]]
+dots = [[0.353, 0.5406, "#000000"], [0.691, 0.3585, "#000000"]]
+symbols = [["B", 0.353, 0.601, "middle"], ["A", 0.711, 0.388], ["S_{f} < S_{0}", 0.353, 0.731, "middle"], ["S_{f} > S_{0}", 0.751, 0.488], ["S_{0}", 0.5, 0.22, "middle"]]
 
 [panels.b]
 title = "Rating curve"
-foot = 3.2
+foot = 2.8
 
 [[panels.b.parts]]
 kind = "plot"
 top = 0
-height = 42
+height = 57.4
 x = [0, 1.05]
 y = [0, 1.05]
 names = ["Q", "h"]
@@ -56,6 +64,6 @@ curves = [
     { data = { file = "loop.csv", source = "derived" }, x = "q", y = "h", color = "flow_line", line = "strong" },
 ]
 dots = [[0.56, 0.62, "#000000"], [0.357, 0.62, "#000000"]]
-symbols = [["A", 0.590, 0.55], ["B", 0.327, 0.66, "end"]]
+symbols = [["A", 0.575, 0.565], ["B", 0.34, 0.645, "end"]]
 arrows = [[0.46, 0.43, 0.58, 0.52, "flow_line"], [0.27, 0.6, 0.185, 0.48, "flow_line"]]
-texts = [["Rising", 0.620, 0.430], ["Falling", 0.17, 0.54, "end"]]
+texts = [["Rising", 0.56, 0.43], ["Falling", 0.2, 0.54, "end"]]

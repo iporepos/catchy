@@ -617,3 +617,94 @@
 - Curves are computed by each figure's `make_data.py` with the new `lib/synthetic.py`, so that panels agree (same storms, same volumes). `convolution` uses the book's numbers and the c_k (0.14 m/s) and D (1.98 m2/s) recovered from the authors' fitted distribution at 590 m; the base of the hillslope triangle (7500 s) is assumed. `nesting` and `puzzle` are invented series until there are measurements.
 - Symbols changed to the book's: p (draft P or i), C_Q and P_d (r_c, P), u_h and f_c (Q), u_c (u_f), T_r (T).
 - `lib/parts.py`: `dots`, `markers`, `arrows`, `areas` between curves and curves from derived data. Chapter 12 (13 figures) and five chapter 11 figures rebuilt identical.
+
+## 2026-12-15 07:26 (svg-production: depth notation)
+
+- Decided by the user: z is elevation, positive upward, zero at the ground surface (as in the text of chapters 10 and 11 and the symbol list). A depth axis pointing down is named **−z**.
+- Figures listed for the change (not done yet, "not now"): C11 pulse, cycles, fringe, upscaling (a), derivation (z up, swap q(z) labels), propagation ("Elevation (m)", 0 to −4); vault only: C10-mtx-horizons, C10-mtx-plant, C11-mtx-series (label only). Unchanged: C11-mtx-peak (positive depth, as in the solute text), C10-box-lysimeter (already −z).
+
+## 2026-12-15 11:22 (svg-production: second pass of C13-mtx-nesting)
+
+- `C13-mtx-nesting`, asked for by the user: the map alone in the first column; the second column is wider (47.5 to 64.5) and holds the three hydrographs above (c) and (d), now side by side and square (28.2 mm). Size stays M, 126 x 88 mm. Not approved yet.
+- The hydrographs share one colour (`flow_line`) with a subtle fill (the flow fill at half its opacity).
+- (c) and (d) are parts of panel b with their own `letter` and `title`, drawn by `add_titles` in the figure's `figure.py`; `lib/` is unchanged.
+
+## 2026-12-15 11:26 (svg-production: colours of C13-mtx-nesting)
+
+- `C13-mtx-nesting`, decided by the user: (c) and (d) keep three colours. The 10 km2 curve is now plum (`#a3568f`, proposed, not approved yet), because its light blue is the colour of all the hydrographs in (b).
+
+## 2026-12-15 11:26 (svg-production: only blues in C13-mtx-nesting)
+
+- `C13-mtx-nesting`, decided by the user: colours by catchment size, only blues, replacing the single colour of (b) and the plum and teal of (c) and (d). Light blue (`#97c5ec`) for 1 km2, the canonical `flow_line` for 10 km2, navy (`#1b2c66`) for 100 km2, the same in (b), (c) and (d). The fills are the line colours made transparent. The two new tones are proposed, not approved yet.
+
+## 2026-12-15 11:27 (svg-production: small catchment toward rain in C13-mtx-nesting)
+
+- `C13-mtx-nesting`, asked for by the user: the 1 km2 catchment goes from light blue to a light purple-blue (`#a7a3ea`), toward the canonical rain colour, because the flow of a small catchment is close to rainfall. Same in (b), (c) and (d). Tone not approved yet.
+
+## 2026-12-15 11:28 (svg-production: stronger lines in C13-mtx-nesting)
+
+- `C13-mtx-nesting`, asked for by the user: stronger lines for the first two catchments, in (b), (c) and (d): 1 km2 `#7d74dc`, 10 km2 `#3f76bf` (a stronger `flow_line`; the canonical colour in `style.toml` is unchanged). Fills and navy unchanged. Tones not approved yet.
+
+## 2026-12-15 11:31 (svg-production: C13-mtx-nesting needs real data)
+
+- The caption says "Observed time series" (Erlauf subcatchments, 3 months, HOAL) and the authors' chapter 13 folder has no file named for it. Needed: streamflow at the 1, 10 and 100 km2 gauges for the same 3 months, catchment areas, annual flood peaks or fitted curves, and catchment outlines.
+- Asked for by the user: red text "Schematic plots, missing data" above the hydrographs (group `warning-b` in the SVG). It comes from `warning` under `[panels.b]` in the figure's `parameters.toml`; delete that line when the data arrives.
+
+## 2026-12-15 13:20 (svg-production: map axes in C13-mtx-exchange)
+
+- `C13-mtx-exchange`, asked for by the user: the plan view (a) has x and y arrow axes along its left and bottom edges, to show that it is a map. Drawn by `add_axes` in the figure's `figure.py`; `lib/` is unchanged. Not approved yet.
+- Same figure: no space reserved below (b) to (d), as their t sits inside the plots; the size stays 126 x 76 mm.
+
+## 2026-12-15 13:44 (svg-production: C13-mtx-hysteresis at size S)
+
+- `C13-mtx-hysteresis`, asked for by the user: size S instead of the note's L, with the panels stacked (2R1C). The flood wave is more landscape (77.7 x 28 mm) and the rating curve closer to a square (77.7 x 58 mm). Curves unchanged; labels moved to fit. The caption and the text mention no left or right. Not approved yet. The note still says L.
+
+## 2026-12-15 13:45 (svg-production: axes in C13-mtx-hysteresis)
+
+- `C13-mtx-hysteresis`, asked for by the user: the flood wave (a) has z (elevation, positive upward) and x arrow axes, drawn by `add_axes` in the figure's `figure.py` (same function as in `C13-mtx-exchange`). Size now 83.5 x 104 mm. Not approved yet.
+- In (a) the water at B is about 14% shallower than at A, while (b) puts them at the same stage. Reported; the user said it is fine, so B stays.
+
+## 2026-12-15 13:47 (svg-production: C13-mtx-hysteresis made physically consistent)
+
+- `C13-mtx-hysteresis`, asked for by the user (replaces "B stays" above): the wave in (a) is now the stage curve of (b) placed along the river, computed by `make_data.py`. A and B have the same depth in (a) and the same stage in (b), and the water surface falls downstream everywhere (before, it rose behind the crest, so S_f was negative at B). Slopes: S_0 0.54, S_f 0.15 at B and 1.46 at A, in panel fractions.
+- The slopes in (a) are exaggerated and not those used for the loop in (b). The rating curve is unchanged. The shape departs from the draft: steeper bed, shallower water, no hump. The separate S_f label is gone. Not approved yet.
+
+## 2026-12-15 14:07 (svg-production: special ticks in C13-mtx-nonlinearity)
+
+- `C13-mtx-nonlinearity`, asked for by the user: the special values on the axes of (b) and (d) have standard ticks (inside, 0.9 mm) and tick labels (2.2 px, 1 mm from the axis): K_s,eff and mean K_s; mean P_d and P_d,eff. Drawn by `add_ticks` in the figure's `figure.py` from `ticks_x` and `ticks_y`; `lib/` is unchanged.
+- Added the average of C_Q on the y axis of both, which the draft has and the first pass missed. Size now 126 x 64 mm. Not approved yet.
+
+## 2026-12-15 14:12 (svg-production: sigma in C13-mtx-nonlinearity)
+
+- `C13-mtx-nonlinearity`, asked for by the user: standard measurement lines with σ on each side of the mean in the four plots, with dashed guides at one standard deviation (0.55 and 1.45 of the mean), where the red arrows stand. One standard deviation, and its value of 0.45 of the mean, are our assumptions, for the authors to confirm. Not approved yet.
+- The user turns the red horizontal lines of (b) and (d) into auxiliary dashed lines by hand, up to the y axis: the value of C_Q at the mean. They are unchanged here.
+
+## 2026-12-15 14:34 (svg-production: C13-mtx-skewness at size S, in scale)
+
+- `C13-mtx-skewness`, asked for by the user: size S (83.5 x 114 mm), five stacked panels with letters, one time axis long enough for the groundwater tail, curves in scale. Vertical scale: one for (a) and (b), another for (c), (d) and (e), so the panel heights differ.
+- Toy values changed so that small curves stay readable: slower hillslope (0.03, 0.06), longer channel times (0.16 and 0.62), groundwater volume 0.5 of the event. Skewness: hillslope 1.94, channels -0.46, small catchment 1.27, large -0.18, large with groundwater 1.28. Not approved yet.
+
+## 2026-12-15 14:43 (svg-production: groundwater of C13-mtx-skewness)
+
+- `C13-mtx-skewness`, asked for by the user: the groundwater is a more centred curve that peaks after the event, under its recession, so (e) is a typical hydrograph with a long right tail. Before, it peaked early and lifted the rising limb. Groundwater is now 1.2 times the event volume (0.5 before).
+- Values now: hillslope (0.03, 0.05), channel times 0.16 and 0.5, groundwater (0.18, 4). These and the skewness below replace those of the entry above: hillslope 1.91, channels -0.46, small 1.07, large -0.16, large with groundwater 1.25. Not approved yet.
+
+## 2026-12-15 14:45 (svg-production: sharper peak in C13-mtx-skewness)
+
+- `C13-mtx-skewness`, asked for by the user: a sharper final hydrograph, through the large catchment. The area function is more peaked (exponents 3 and 0.4) and the large channel time is 0.45; the small catchment uses the same area function, so it is sharper too. Hillslope and groundwater unchanged. Size now 83.5 x 116 mm.
+- Skewness now: channels -0.75, small 1.21, large -0.13, large with groundwater 1.34. Not approved yet.
+
+## 2026-12-15 14:48 (svg-production: smooth recession in C13-mtx-skewness)
+
+- `C13-mtx-skewness`, asked for by the user: groundwater delayed for a smooth recession limb. It is now a slow store (0.3, 1.5) routed through the large catchment's channels, so it starts later (about twice as late) but peaks at about the same time, and then drains steadily. Volume 1.5 times the event.
+- Only moving its peak later was tried and left out: it makes a flat shelf after the event. Checked: the total always falls after the peak and its recession has no hump. Skewness of the large catchment with groundwater 1.27. Size 83.5 x 118 mm. Not approved yet.
+
+## 2026-12-15 14:49 (svg-production: equal heights in C13-mtx-skewness)
+
+- `C13-mtx-skewness`, asked for by the user: the five plots have the same height (15.8 mm, the mean of before, so the figure stays 83.5 x 118 mm). (a) and (b) share one vertical axis, and (c), (d) and (e) share another. Curves unchanged. Not approved yet.
+
+## 2026-12-15 15:09 (svg-production: C13-mtx-structures with four panels)
+
+- `C13-mtx-structures`, size and arrangement from the user: L (172 x 60 mm), four panels side by side in the caption's order (unregulated reach, floodplain storage, on-line reservoir, off-line reservoir). Each has a mini map with x and y axes over the hydrographs of A and B. The maps are first sketches that the user will refine.
+- `figure.py` draws the maps from settings in the `.toml`; one river is shared by the four. `lib/` unchanged. `make_data.py` also computes the reach and the floodplain, from the same inflow.
+- Colours (not locked by the authors): A `flow_line`, B `blue` (was red); green for water into storage and red for water back, as in `C13-mtx-exchange`. Not approved yet.

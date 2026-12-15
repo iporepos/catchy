@@ -12,7 +12,13 @@ layout = "2R2C"
 # SCHEMATIC, computed by make_data.py from Eq. 13.3 of the book. Symbols follow the book: C_Q and P_d
 # (the draft has r_c and P). K_s and P_d are relative to their means. The positions of the guides,
 # arrows and symbols are the values that make_data.py prints.
+# The special values on the axes of (b) and (d) have ticks and tick labels (user, 2026-12-15), drawn by
+# figure.py from ticks_x and ticks_y: value, label, width of the label under its overbar (mm, 0 without
+# one) and shift of the label (mm). The shift keeps the two labels of (d) apart. The average of C_Q on
+# the y axis is in the draft.
 # Arrows: change of C_Q one standard deviation below and above the mean, as in the draft.
+# The measurement lines mark that distance, sigma, in the four plots (user, 2026-12-15). One standard
+# deviation is our reading: the draft has the arrows about evenly around the mean, without a distance.
 
 [derive]
 epsilon = 0.72      # of Eq. 13.3; large enough for the effective P_d to exceed the mean, as in the caption
@@ -30,7 +36,8 @@ top = 0
 height = 14
 x = [0, 2.4]
 names = ["K_{s}", "f"]
-guides = [[1, 0, 1]]
+guides = [[0.55, 0, 0.607], [1, 0, 1], [1.45, 0, 0.607]]
+measures = [[0.55, 1, 0.28, "σ"], [1, 1.45, 0.28, "σ"]]
 curves = [
     { data = { file = "pdf.csv", source = "derived" }, x = "t", y = "f", color = "neutral", line = "smooth", fill = "#4d4d4d22" },
 ]
@@ -45,14 +52,15 @@ top = 0
 height = 14
 x = [0, 2.4]
 names = ["P_{d}", "f"]
-guides = [[1, 0, 1]]
+guides = [[0.55, 0, 0.607], [1, 0, 1], [1.45, 0, 0.607]]
+measures = [[0.55, 1, 0.28, "σ"], [1, 1.45, 0.28, "σ"]]
 curves = [
     { data = { file = "pdf.csv", source = "derived" }, x = "t", y = "f", color = "rain_line", line = "smooth", fill = "rain_fill" },
 ]
 
 [panels.b]
 title = "Runoff coefficient"
-foot = 4.6
+foot = 3.9
 
 [[panels.b.parts]]
 kind = "plot"
@@ -61,19 +69,21 @@ height = 30
 x = [0, 2.4]
 y = [0, 0.42]
 names = ["K_{s}", "C_{Q}"]
-guides = [[1, 0, 0.04], [0.806, 0, 0.0923]]
+guides = [[1, 0, 0.283], [0.806, 0, 0.0923], [0.55, 0.203, 0.283], [1.45, 0.04, 0.283]]
+measures = [[0.55, 1, 0.28, "σ"], [1, 1.45, 0.28, "σ"]]
 arrows = [[0.55, 0.04, 0.55, 0.203, "#c0392b"], [1.45, 0.04, 1.45, 0.0, "#c0392b"]]
-symbols = [["K_{s}", 0.98, -0.0714, "bar"], ["K_{s,eff}", 0.806, -0.0714, "end"]]
+ticks_x = [[0.806, "K_{s,eff}", 0, 0], [1, "K_{s}", 2.0, 0]]
+ticks_y = [[0.0923, "C_{Q}", 2.45, 0]]
 curves = [
     { data = { file = "ks.csv", source = "derived" }, x = "t", y = "c", color = "blue", line = "smooth" },
     { points = [[0.45, 0.04], [1.55, 0.04]], straight = true, color = "#c0392b", line = "detailed" },
-    { points = [[0, 0.0923], [0.806, 0.0923]], straight = true, color = "#666666", line = "noisy", dash = "0.48,0.48" },
+    { points = [[-0.028, 0.0923], [0.806, 0.0923]], straight = true, color = "#666666", line = "noisy", dash = "0.48,0.48" },
 ]
 markers = { data = { file = "ks_dots.csv", source = "derived" }, x = "t", y = "c", color = "blue" }
 
 [panels.d]
 title = "Runoff coefficient"
-foot = 4.6
+foot = 3.9
 
 [[panels.d.parts]]
 kind = "plot"
@@ -82,12 +92,14 @@ height = 30
 x = [0, 2.4]
 y = [0, 0.31]
 names = ["P_{d}", "C_{Q}"]
-guides = [[1, 0, 0.04], [1.1, 0, 0.0616]]
+guides = [[1, 0, 0.212], [1.1, 0, 0.0616], [0.55, 0.04, 0.212], [1.45, 0.136, 0.212]]
+measures = [[0.55, 1, 0.21, "σ"], [1, 1.45, 0.21, "σ"]]
 arrows = [[0.55, 0.04, 0.55, 0.0, "#c0392b"], [1.45, 0.04, 1.45, 0.136, "#c0392b"]]
-symbols = [["P_{d}", 0.83, -0.0527, "bar"], ["P_{d,eff}", 1.1, -0.0527, "start"]]
+ticks_x = [[1, "P_{d}", 2.1, -0.6], [1.1, "P_{d,eff}", 0, 1.1]]
+ticks_y = [[0.0616, "C_{Q}", 2.45, 0]]
 curves = [
     { data = { file = "pd.csv", source = "derived" }, x = "t", y = "c", color = "blue", line = "smooth" },
     { points = [[0.45, 0.04], [1.55, 0.04]], straight = true, color = "#c0392b", line = "detailed" },
-    { points = [[0, 0.0616], [1.1, 0.0616]], straight = true, color = "#666666", line = "noisy", dash = "0.48,0.48" },
+    { points = [[-0.028, 0.0616], [1.1, 0.0616]], straight = true, color = "#666666", line = "noisy", dash = "0.48,0.48" },
 ]
 markers = { data = { file = "pd_dots.csv", source = "derived" }, x = "t", y = "c", color = "blue" }

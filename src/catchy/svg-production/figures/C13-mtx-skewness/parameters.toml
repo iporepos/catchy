@@ -1,47 +1,53 @@
 # C13-mtx-skewness: why the hydrograph is right skewed.
-# FIRST PASS (2026-12-14).
-# The note has no size and no layout (2026-12-14). Size M: five panels with simple curves. Layout from
-# the draft: two responses, their combination below, then groundwater and the sum.
+# SECOND PASS (2026-12-15).
+# Size and arrangement given by the user (2026-12-15): S, five stacked panels with letters and one time
+# axis, long enough for the groundwater tail. All plots have the same height (user, 2026-12-15) and are in
+# scale: (a) and (b) share one vertical axis, (c), (d) and (e) another.
 
 [figure]
 id = "C13-mtx-skewness"
-size = "M"
-layout = "2+1+2"
+size = "S"
+layout = "5R1C"
 
 # SCHEMATIC, computed by make_data.py: (c) is the convolution of (a) and (b), and (e) adds (d) to the
 # large catchment of (c). Red and green as in the draft. Symbols follow the book: u_h is the unit
 # response of hillslopes, f_c that of channels (the draft has Q on every axis).
 
 [derive]
-hillslope = [0.02, 0.045]      # time to peak and storage time of the recession
-small = 0.10                   # longest travel time in the channels
-large = 0.5
-area_function = [1.9, 0.55]    # exponents of s and 1 - s: left skewed
-groundwater = [0.28, 2.0]      # storage time and number of reservoirs
-share = 0.35                   # groundwater volume relative to the large hydrograph
+horizon = 1.7                  # end of the time axis, the same in all panels: the groundwater tail fades out
+hillslope = [0.03, 0.05]       # time to peak and storage time of the recession
+small = 0.16                   # longest travel time in the channels
+large = 0.45
+area_function = [3, 0.4]       # exponents of s and 1 - s: left skewed; peaked, for a sharp large catchment (user, 2026-12-15)
+groundwater = [0.3, 1.5]       # storage time and number of reservoirs; then routed through the large channels, so it starts late and drains steadily: a smooth recession (user, 2026-12-15)
+share = 1.5                    # groundwater volume relative to the event; large enough for a clear tail
 
 [panels.a]
 title = "Hillslope response"
-foot = 2.6
+foot = 0
 
 [[panels.a.parts]]
 kind = "plot"
 top = 0
-height = 18
-names = ["t", "u_{h}"]
+height = 15.8
+x = [0, 1.7]
+y = [0, 15.8]
+names = ["", "u_{h}"]
 curves = [
     { data = { file = "flow.csv", source = "derived" }, x = "t", y = "hillslope", color = "flow_line", line = "smooth", fill = "flow_fill" },
 ]
 
 [panels.b]
 title = "Channel travel times"
-foot = 2.6
+foot = 0
 
 [[panels.b.parts]]
 kind = "plot"
 top = 0
-height = 18
-names = ["t", "f_{c}"]
+height = 15.8
+x = [0, 1.7]
+y = [0, 15.8]
+names = ["", "f_{c}"]
 key = [["Small catchment", "#c0392b", "smooth"], ["Large catchment", "#2f9467", "smooth"]]
 curves = [
     { data = { file = "flow.csv", source = "derived" }, x = "t", y = "channel_small", color = "#c0392b", line = "smooth" },
@@ -50,13 +56,15 @@ curves = [
 
 [panels.c]
 title = "Combined response"
-foot = 2.6
+foot = 0
 
 [[panels.c.parts]]
 kind = "plot"
 top = 0
-height = 20
-names = ["t", "Q"]
+height = 15.8
+x = [0, 1.7]
+y = [0, 9.6]
+names = ["", "Q"]
 key = [["Small catchment", "#c0392b", "smooth"], ["Large catchment", "#2f9467", "smooth"]]
 curves = [
     { data = { file = "flow.csv", source = "derived" }, x = "t", y = "small", color = "#c0392b", line = "smooth" },
@@ -65,14 +73,15 @@ curves = [
 
 [panels.d]
 title = "Groundwater contribution"
-foot = 2.6
+foot = 0
 
 [[panels.d.parts]]
 kind = "plot"
 top = 0
-height = 18
-y = [0, 1.2]
-names = ["t", "Q"]
+height = 15.8
+x = [0, 1.7]
+y = [0, 9.6]
+names = ["", "Q"]
 curves = [
     { data = { file = "flow.csv", source = "derived" }, x = "t", y = "ground", color = "groundwater_line", line = "smooth", fill = "groundwater_fill" },
 ]
@@ -84,12 +93,13 @@ foot = 2.6
 [[panels.e.parts]]
 kind = "plot"
 top = 0
-height = 18
-y = [0, 1.2]
+height = 15.8
+x = [0, 1.7]
+y = [0, 9.6]
 names = ["t", "Q"]
 key = [["With groundwater", "groundwater_line", "smooth"], ["Without", "#2f9467", "smooth"]]
-areas = [{ data = { file = "flow.csv", source = "derived" }, x = "t", top = "total", foot = "large_e", color = "groundwater_fill" }]
+areas = [{ data = { file = "flow.csv", source = "derived" }, x = "t", top = "total", foot = "large", color = "groundwater_fill" }]
 curves = [
     { data = { file = "flow.csv", source = "derived" }, x = "t", y = "total", color = "groundwater_line", line = "smooth" },
-    { data = { file = "flow.csv", source = "derived" }, x = "t", y = "large_e", color = "#2f9467", line = "smooth" },
+    { data = { file = "flow.csv", source = "derived" }, x = "t", y = "large", color = "#2f9467", line = "smooth" },
 ]

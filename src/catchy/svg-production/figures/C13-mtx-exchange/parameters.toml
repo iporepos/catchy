@@ -22,7 +22,8 @@ threshold = 0.5            # bank full discharge
 
 [panels.a]
 title = "Compound channel"
-foot = 0
+foot = 2.6
+names = ["x", "y"]         # axes drawn by figure.py, to show that this is a map (user, 2026-12-15)
 
 [[panels.a.parts]]
 kind = "scene"
@@ -43,7 +44,7 @@ texts = [["Floodplain", 0.02, 0.86], ["Floodplain", 0.02, 0.52], ["Rising limb: 
 
 [panels.b]
 title = "Inflow"
-foot = 2.6
+foot = 0
 
 [[panels.b.parts]]
 kind = "plot"
@@ -61,7 +62,7 @@ texts = [["Bank full", 1, 0.54, "end"]]
 
 [panels.c]
 title = "Outflow"
-foot = 2.6
+foot = 0
 
 [[panels.c.parts]]
 kind = "plot"
@@ -84,7 +85,7 @@ curves = [
 
 [panels.d]
 title = "Contributions"
-foot = 2.6
+foot = 0
 
 [[panels.d.parts]]
 kind = "plot"

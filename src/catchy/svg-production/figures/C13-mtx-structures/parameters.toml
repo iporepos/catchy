@@ -1,64 +1,155 @@
-# C13-mtx-structures: on-line and off-line storage of flood water.
-# FIRST PASS (2026-12-14).
-# The note has no size and no layout (2026-12-14). Size M: two panels, each with a plan view and a
-# hydrograph. Layout from the draft: on-line and off-line storage. The caption also describes an
-# unregulated reach and floodplain storage, as (a) and (b), which the draft does not have.
+# C13-mtx-structures: how a reach, a floodplain and two kinds of reservoir change a flood wave.
+# SECOND PASS (2026-12-15).
+# Size and arrangement given by the user (2026-12-15): L, four panels side by side in the order of the
+# caption, each with a mini map (x and y axes) over the hydrographs of A (upstream) and B (downstream).
+# The draft only has the two reservoirs, (c) and (d); (a) and (b) come from the caption.
+# The maps are first sketches, to be refined by the user.
 
 [figure]
 id = "C13-mtx-structures"
-size = "M"
-layout = "1R2C"
+size = "L"
+layout = "1R4C"
 
-# SCHEMATIC, computed by make_data.py with the same inflow in both panels. On-line: linear reservoir.
-# Off-line: the flow above a threshold is diverted (alpha) and released when the river falls below
-# it (beta); both volumes are equal. A is upstream and B downstream, B red as in the draft.
+# SCHEMATIC, computed by make_data.py with the same inflow in all panels, and the same volume at A and B.
+# (a) linear reservoirs in series. (b) the flow above bank full goes to the floodplain, which releases it
+# slowly. (c) one linear reservoir. (d) the flow above the threshold is diverted (alpha) and released when
+# the river falls below it (beta).
+# Colours are not named in the caption or text. Green: water into storage. Red: water back to the river
+# (as in C13-mtx-exchange), in the maps and between the curves.
 
 [derive]
 inflow = [0.052, 4.5]      # storage time and number of reservoirs
 base = 0.08
+reach = [0.035, 4]         # routing along the reach
+threshold = 0.62           # bank full in (b), start of the diversion in (d)
+floodplain = [0.11, 1.6]
 reservoir = 0.17           # storage time of the on-line reservoir
-threshold = 0.62
+
+# Shared by the four maps, in fractions of the map, y upwards. Drawn by figure.py.
+[map]
+river = [[0, 0.76], [0.25, 0.71], [0.5, 0.52], [0.75, 0.33], [1, 0.28]]
+width = 2.2                # mm
+water = "#b9cde6"          # river of C13-mtx-exchange
+gauges = [["A", 0.09, "flow_line"], ["B", 0.91, "blue"]]
 
 [panels.a]
-title = "On-line storage"
+title = "Unregulated reach"
 foot = 2.6
+names = ["x", "y"]
+
+[panels.a.map]
+flow = [0.3, 0.5, 0.7]     # positions of the flow arrows
 
 [[panels.a.parts]]
-kind = "placeholder"
-name = "Plan view"
+kind = "scene"             # background of the map
 top = 0
-height = 28
+height = 24
 
 [[panels.a.parts]]
 kind = "plot"
-top = 31
-height = 26
+top = 28
+height = 24
 names = ["t", "Q"]
-key = [["A, upstream", "flow_line", "smooth"], ["B, downstream", "#c0392b", "smooth"]]
+key = [["A, upstream", "flow_line", "smooth"], ["B, downstream", "blue", "smooth"]]
 curves = [
     { data = { file = "flow.csv", source = "derived" }, x = "t", y = "inflow", color = "flow_line", line = "smooth" },
-    { data = { file = "flow.csv", source = "derived" }, x = "t", y = "online", color = "#c0392b", line = "smooth" },
+    { data = { file = "flow.csv", source = "derived" }, x = "t", y = "reach", color = "blue", line = "smooth" },
 ]
 
 [panels.b]
-title = "Off-line storage"
+title = "Floodplain storage"
 foot = 2.6
+names = ["x", "y"]
+
+[panels.b.map]
+flow = [0.5]
+areas = [{ top = [[0, 0.97], [0.25, 0.95], [0.5, 0.8], [0.75, 0.58], [1, 0.5]], foot = [[0, 0.5], [0.25, 0.44], [0.5, 0.23], [0.75, 0.08], [1, 0.05]], color = "soil_line", fill = "soil", under = true }]
+cross = [[0.28, 1, "out"], [0.28, -1, "out"], [0.4, 1, "back"], [0.4, -1, "back"], [0.62, 1, "out"], [0.62, -1, "out"], [0.74, 1, "back"], [0.74, -1, "back"]]
+arrows = [[0.57, 0.915, 0.66, 0.915, "#2f9467"], [0.57, 0.805, 0.66, 0.805, "#c0392b"]]
+texts = [["To storage", 0.685, 0.885], ["To river", 0.685, 0.775]]
 
 [[panels.b.parts]]
-kind = "placeholder"
-name = "Plan view"
+kind = "scene"             # background of the map
 top = 0
-height = 28
+height = 24
 
 [[panels.b.parts]]
 kind = "plot"
-top = 31
-height = 26
+top = 28
+height = 24
 names = ["t", "Q"]
-key = [["A, upstream", "flow_line", "smooth"], ["B, downstream", "#c0392b", "smooth"]]
+key = [["A, upstream", "flow_line", "smooth"], ["B, downstream", "blue", "smooth"]]
+areas = [
+    { data = { file = "flow.csv", source = "derived" }, x = "t", top = "floodplain_over_top", foot = "floodplain_over_foot", color = "#2f946761" },
+    { data = { file = "flow.csv", source = "derived" }, x = "t", top = "floodplain_back_top", foot = "floodplain_back_foot", color = "#c0392b61" },
+]
 curves = [
     { data = { file = "flow.csv", source = "derived" }, x = "t", y = "inflow", color = "flow_line", line = "smooth" },
-    { data = { file = "flow.csv", source = "derived" }, x = "t", y = "offline", color = "#c0392b", line = "smooth", straight = true },
+    { data = { file = "flow.csv", source = "derived" }, x = "t", y = "floodplain", color = "blue", line = "smooth" },
 ]
-measures = [[0.1, 0.301, 0.4, "α"], [0.301, 0.479, 0.72, "β"]]
-guides = [[0.1, 0, 0.62], [0.301, 0, 0.76], [0.479, 0.62, 0.76]]
+
+[panels.c]
+title = "On-line reservoir"
+foot = 2.6
+names = ["x", "y"]
+
+[panels.c.map]
+flow = [0.2, 0.8]
+# the lake starts on the banks at `tail` and ends at the dam
+areas = [{ tail = 0.28, top = [[0.4, 0.79], [0.55, 0.78], [0.735, 0.6]], foot = [[0.36, 0.42], [0.46, 0.24], [0.595, 0.16]], color = "flow_line", fill = "#b9cde6" }]
+dam = [0.745, 0.63, 0.585, 0.13]
+texts = [["Reservoir", 0.4, 0.5], ["Dam", 0.77, 0.63]]
+
+[[panels.c.parts]]
+kind = "scene"             # background of the map
+top = 0
+height = 24
+
+[[panels.c.parts]]
+kind = "plot"
+top = 28
+height = 24
+names = ["t", "Q"]
+key = [["A, upstream", "flow_line", "smooth"], ["B, downstream", "blue", "smooth"]]
+areas = [
+    { data = { file = "flow.csv", source = "derived" }, x = "t", top = "online_over_top", foot = "online_over_foot", color = "#2f946761" },
+    { data = { file = "flow.csv", source = "derived" }, x = "t", top = "online_back_top", foot = "online_back_foot", color = "#c0392b61" },
+]
+curves = [
+    { data = { file = "flow.csv", source = "derived" }, x = "t", y = "inflow", color = "flow_line", line = "smooth" },
+    { data = { file = "flow.csv", source = "derived" }, x = "t", y = "online", color = "blue", line = "smooth" },
+]
+
+[panels.d]
+title = "Off-line reservoir"
+foot = 2.6
+names = ["x", "y"]
+
+[panels.d.map]
+flow = [0.42]
+basin = [[0.08, 0.3], [0.14, 0.47], [0.28, 0.46], [0.42, 0.31], [0.58, 0.2], [0.63, 0.1], [0.5, 0.06], [0.2, 0.09]]
+arrows = [[0.23, 0.665, 0.205, 0.4, "#2f9467"], [0.57, 0.15, 0.72, 0.31, "#c0392b"]]
+texts = [["Reservoir", 0.2, 0.2]]
+symbols = [["α", 0.155, 0.54], ["β", 0.69, 0.14]]
+
+[[panels.d.parts]]
+kind = "scene"             # background of the map
+top = 0
+height = 24
+
+[[panels.d.parts]]
+kind = "plot"
+top = 28
+height = 24
+names = ["t", "Q"]
+key = [["A, upstream", "flow_line", "smooth"], ["B, downstream", "blue", "smooth"]]
+areas = [
+    { data = { file = "flow.csv", source = "derived" }, x = "t", top = "offline_over_top", foot = "offline_over_foot", color = "#2f946761" },
+    { data = { file = "flow.csv", source = "derived" }, x = "t", top = "offline_back_top", foot = "offline_back_foot", color = "#c0392b61" },
+]
+curves = [
+    { data = { file = "flow.csv", source = "derived" }, x = "t", y = "inflow", color = "flow_line", line = "smooth" },
+    { data = { file = "flow.csv", source = "derived" }, x = "t", y = "offline", color = "blue", line = "smooth", straight = true },
+]
+measures = [[0.1, 0.301, 0.35, "α"], [0.301, 0.479, 0.71, "β"]]
+guides = [[0.1, 0, 0.62], [0.301, 0, 0.75], [0.479, 0.62, 0.75]]
